@@ -127,6 +127,11 @@ html[data-theme="dark"] .choice{background:var(--card)}
 html[data-theme="dark"] .tab-link.is-active{color:var(--text)}
 html[data-theme="dark"] .tab-link{color:var(--muted)}
 .logo{min-height:48px;display:inline-flex;align-items:center}
+.logo-sep{width:1px;height:24px;background:var(--line);flex:0 0 auto}
+.logo-mar{image-rendering:pixelated;flex:0 0 auto}
+.logo-sub{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+.logo .logo-am{width:66px;height:10px;color:#92400e;flex:0 0 auto}
+html[data-theme="dark"] .logo .logo-am{color:#f6c95a}
 .header-actions{flex-wrap:wrap;align-items:center;gap:.4rem}
 .nav-toggle{min-height:48px;min-width:48px;display:inline-flex;align-items:center;gap:.35rem}
 .theme-toggle{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;padding:.4rem .7rem}
@@ -183,7 +188,6 @@ html[data-theme="dark"] .art img.diagram{background:#f4efe8;border-color:#33405c
 .lesson-credit-links a{color:var(--note-line);font-weight:700}
 .lesson-deeper{display:inline-flex;align-items:center;min-height:48px;margin-top:.15rem}
 .sim2{display:grid;gap:1rem}.sim2>.quiz{margin:0}
-.term-box{font-family:var(--font-mono);background:#0b1220;color:#6ee7a0;border:1px solid #6b7fa3;border-radius:10px;padding:.7rem .8rem;overflow:auto}
 .lesson-col,.ask-full,body[data-page="practice"] main>*,body[data-page="sim"] main>p{max-width:40rem}
 body[data-page="lesson"] .lesson-grid:not(.has-practice){max-width:40rem;margin:0 auto}
 
@@ -408,11 +412,7 @@ html[data-theme="dark"] .about-link{color:var(--teal-text)}
 .site-footer .about-link,html[data-theme="dark"] .site-footer .about-link{color:#7a160f}
 .about-page h2{margin:0 0 .6rem;font-size:1.3rem;font-weight:800;letter-spacing:-.01em}.home-page section p,.home-page section li{font-size:.97rem}.home-page section>p,.hm-card p,.hm-help p{color:var(--muted)}
 .about-page p,.about-page li{max-width:40rem;overflow-wrap:anywhere}
-.about-devices{margin:.4rem 0 1rem;padding-left:1.2rem}
 .about-page .unverified-note{margin:.4rem 0 1rem}
-@media (max-width:767px){
-  .header-actions .about-link-hdr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-}
 
 /* Careers / Karera */
 .careers-banner{margin:.6rem 0;padding:.75rem .9rem;border:2px solid var(--red-dark);border-radius:12px;background:var(--red-soft);color:var(--ink)}
@@ -488,7 +488,7 @@ html[data-theme="dark"] .cr-safety{border-color:var(--muted)}
 /* Ask Mar is a header button on every screen; icon-only 48x48 on phones (the tab moved out for News). */
 .ask-toggle{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
 @media (max-width:767px){.header-tool.ask-toggle{width:48px;padding:0;justify-content:center;gap:0}}
-@media (max-width:400px){.header-inner .logo-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media (max-width:400px){.header-inner .logo-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.logo{gap:.35rem}.logo img{width:32px;height:32px}.logo-sep{height:20px}}
 .news-updated{margin:0 0 .4rem;font-size:.92rem}
 .news-tip{display:flex;gap:.5rem;align-items:flex-start;margin:.4rem 0 .2rem;padding:.45rem .7rem;font-size:.92rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .news-tip-ic{font-weight:800}
