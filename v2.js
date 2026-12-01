@@ -112,7 +112,7 @@ function setAskOpen(open,focus){document.body.classList.toggle("ask-open",!!open
 function header(){var shell=document.getElementById("shell-header");if(shell)shell.remove();var oldSkip=document.querySelector("body > .skip-link");if(oldSkip)oldSkip.remove();
  if(lsGet("ra-proj","0")==="1")document.body.classList.add("projector");applyTheme(currentTheme());
  var pg=document.body.dataset.page||"home",sect={home:"index.html",lesson:"index.html",sim:"index.html",practice:"index.html",ask:"ask.html",careers:"careers.html",news:"news.html",profile:"profile.html",teacher:"teacher.html",about:"about.html"}[pg]||"index.html";
- var nav=[["about.html","home",T("Home","Tahanan")],["index.html","learn",T("Learn","Aralin")],["news.html","news",T("News","Balita")],["careers.html","careers",T("Careers","Karera")],["profile.html","me",T("Me","Ako")]];
+ var nav=[["index.html","learn",T("Learn","Aralin")],["news.html","news",T("News","Balita")],["about.html","home",T("Home","Tahanan")],["careers.html","careers",T("Careers","Karera")],["profile.html","me",T("Me","Ako")]];
  var langBtn=h("button",{type:"button",class:"nav-toggle header-tool lang-toggle","aria-label":fil?T("Switch to English","Lumipat sa English"):T("Switch to Filipino","Lumipat sa Filipino"),title:fil?"English":"Filipino",onclick:function(){uiState({});lsSet("ra-lang",fil?"en":"fil");location.reload()}},[ico("language",""),h("span",{class:"tool-label","aria-hidden":"true",text:fil?"EN":"FIL"})]);
  var _dark=currentTheme()==="dark";
  var themeLab=_dark?T("Light","Maliwanag"):T("Dark","Madilim");
