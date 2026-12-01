@@ -1,7 +1,18 @@
 {
   "enabled": true,
-  "note": "Daily News tab sources. Set \"enabled\" to false to pause the News tab. Edit \"blocklist\" to hide stories that contain a word or phrase (a * at the end matches any ending). Words with a capital letter, like POGO or AI, only match that exact capitalization. \"shoppingTitles\" drops deal and coupon posts by their title.",
+  "note": "Daily News tab sources. Set \"enabled\" to false to pause the News tab. Edit \"blocklist\" to hide stories that contain a word or phrase (a * at the end matches any ending). Words with a capital letter, like POGO or AI, only match that exact capitalization. \"shoppingTitles\" drops deal and coupon posts by their title. Put a story id in \"hiddenIds\" to hide that one story. \"phKeywords\" marks stories about the Philippines; \"lessonKeywords\" links stories to Red Arrow lessons.",
   "limits": { "days": 7, "perSource": 6, "total": 60, "minPH": 8, "labUpdates": 5 },
+  "hiddenIds": [],
+  "phKeywords": ["Philippines", "Philippine", "Filipino*", "Pinoy*", "Manila", "Metro Manila", "Pangasinan", "Luzon", "Visayas", "Mindanao", "Cebu", "Davao", "DICT", "CICC", "National Privacy Commission", "DepEd", "GCash", "Smart Communications", "Globe Telecom", "Converge ICT", "DITO", "₱"],
+  "lessonKeywords": {
+    "ai3": ["ai rule*", "ai law*", "ai bill*", "ai policy", "ai ethic*", "ai safety", "copyright", "plagiar*", "ghostwrit*", "ai-generated music", "ai ban"],
+    "ai4": ["deepfake*", "hallucinat*", "ai mistake*", "ai error*", "ai-generated", "fake image*", "fake video*", "fake photo*", "misinformation", "fact-check*"],
+    "cy1": ["password*", "passphrase*", "passkey*", "2FA", "two-factor", "login code*", "credential*", "account takeover"],
+    "cy2": ["phish*", "scam*", "smish*", "vish*", "fake text*", "fake call*", "fraud*", "impersonat*", "account takeover"],
+    "cy3": ["social media privacy", "sharing photos", "privacy setting*", "personal data", "data privacy", "data leak*", "location data", "stalkerware"],
+    "it2": ["Wi-Fi", "WiFi", "router*", "broadband", "5G", "fiber", "fibre", "postpaid", "prepaid", "telco*", "Starlink", "satellite internet", "DNS", "network*"],
+    "it4": ["outage*", "was down", "service down", "crash*", "troubleshoot*", "bug fix*", "software update*", "blue screen", "boot loop"]
+  },
   "blocklist": [
     "sex", "sexual", "sexually", "sext*", "porn*", "nude", "nudes", "nudity", "explicit images", "rape*", "molest*", "CSAM", "child abuse", "onlyfans",
     "murder*", "massacre*", "behead*", "decapitat*", "mass shooting", "gunman", "gunmen", "stabbing", "stabbed", "gore", "gory", "torture*", "dismember*", "corpse*", "graphic violence", "mutilat*",

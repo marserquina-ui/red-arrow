@@ -143,3 +143,39 @@ test("the other HTML parsers (xAI, Meta AI, Microsoft AI, ENISA) extract titles,
     assert.deepEqual(N.HTML_PARSERS[p]("<html><body>layout changed</body></html>"), [], p + " returns [] on a changed page");
   }
 });
+
+test("v33: clusters near-duplicates into .more (max 5) and adds phStory, lessons, kind, score", () => {
+  const mk = (n, title, h) => ({ title, link: "https://c.example/" + n, published: new Date(Date.parse("2026-11-24T00:00:00Z") + h * 3600000), excerpt: "", author: "", categories: [] });
+  const items = [mk(1, "GCash users hit by phishing scam texts in Manila", 1), mk(2, "Phishing scam texts hit GCash users in Manila today", 2), mk(3, "Manila GCash users warned of phishing scam texts", 3), mk(4, "Nvidia earnings beat forecasts as AI chip demand grows", 4)];
+  const { news } = run([src("c", { defaultTopics: ["cyber"] })], { c: { ok: true, items } });
+  const lead = news.items.find(i => /GCash/.test(i.title));
+  assert.equal(news.items.length, 2, "three GCash stories become one cluster");
+  assert.equal(lead.more.length, 2);
+  assert.equal(lead.phStory, true, "PH keywords mark a Philippines story even from a US source");
+  assert.ok(lead.lessons.includes("cy2"));
+  assert.equal(lead.kind, "breach");
+  assert.equal(typeof lead.score, "number");
+  const nv = news.items.find(i => /Nvidia/.test(i.title));
+  assert.equal(nv.phStory, false);
+  assert.equal(nv.kind, "markets");
+  assert.equal(N.classifyKind("Senate bill on AI rules"), "law");
+  assert.equal(N.classifyKind("Officials said the plan works"), "news", "'said' does not match \\bai\\b");
+  assert.equal(N.classifyKind("Xbox price goes up"), "game");
+});
+
+test("v33: hiddenIds hides one story; digest only appears when fresh and today-dated", () => {
+  const items = [{ title: "Starlink expands broadband coverage", link: "https://h.example/1", published: new Date("2026-11-24T05:00:00Z"), excerpt: "", author: "", categories: [] }, { title: "New iPhone update fixes battery bug", link: "https://h.example/2", published: new Date("2026-11-24T06:00:00Z"), excerpt: "", author: "", categories: [] }];
+  const all = run([src("h", { defaultTopics: ["it"] })], { h: { ok: true, items } }).news.items;
+  assert.equal(all.length, 2);
+  const hid = run([src("h", { defaultTopics: ["it"] })], { h: { ok: true, items } }, { hiddenIds: [all[0].id] }).news.items;
+  assert.equal(hid.length, 1);
+  assert.ok(!hid.some(i => i.id === all[0].id));
+  const cfg2 = Object.assign({}, cfg, { sources: [src("h", { defaultTopics: ["it"] })], labs: {} });
+  const fresh = { date: "2026-11-24", items: [{ id: all[0].id, what: "Starlink <b>grows</b>", why: "More homes can get internet." }, { id: "missing", what: "x", why: "y" }] };
+  const withD = N.buildNews(cfg2, { h: { ok: true, items } }, null, NOW, fresh).news;
+  assert.equal(withD.digest.length, 1, "digest entries must point to a story on the page");
+  assert.equal(withD.digest[0].what, "Starlink grows", "digest text is plain");
+  const stale = N.buildNews(cfg2, { h: { ok: true, items } }, null, NOW, { date: "2026-11-20", generated: "2026-11-20T00:00:00Z", items: fresh.items }).news;
+  assert.ok(!("digest" in stale));
+  assert.ok(!("digest" in N.buildNews(cfg2, { h: { ok: true, items } }, null, NOW, null).news));
+});

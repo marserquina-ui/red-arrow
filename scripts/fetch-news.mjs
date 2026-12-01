@@ -234,17 +234,67 @@ export function nearSame(a, b) {
   const setB = new Set(B); let n = 0; for (const w of A) if (setB.has(w)) n++;
   return n / Math.max(A.length, B.length) >= 0.8;
 }
-/* Keep the earliest-published copy; on a tie, the source listed first in news-sources.json. */
+export const KIND_RULES = [
+  ["outage", /\boutage|was down|service down|crash/i],
+  ["breach", /breach|security incident|hack|stolen|stole|cyberattack|unauthori[sz]ed|data theft|vishing|smishing|phish|ransomware|leak|malware|honeypot|vulnerab|exploit/i],
+  ["deepfake", /deepfake|fake (photo|video|image)|sharing photos/i],
+  ["music", /music|\bsongs?\b|tidal|spotify/i],
+  ["game", /\bgames?\b|\bgta\b|xbox|playstation|nintendo|\bsteam\b/i],
+  ["law", /\bbill\b|\blaws?\b|\bcourt|guilty|convict|\btrial\b|attorney|regulat|summit|pardon|investigat|\bbans?\b|lawsuit/i],
+  ["network", /telco|postpaid|\b5g\b|wi-?fi|network|satellite|starlink|broadband/i],
+  ["phone", /\bapps?\b|tiktok|iphone|android|phone|apple tv/i],
+  ["markets", /\bstocks?\b|\bshares\b|\bmarkets?\b|rally|sell-off|investor|nikkei|billion|forecast|earnings|\bipo\b/i],
+  ["chip", /nvidia|\bchips?\b|\bgpus?\b|semiconductor|\bai\b|data cent/i]
+];
+export function classifyKind(title, excerpt = "") {
+  const text = (title || "") + " " + (excerpt || "");
+  for (const [k, re] of KIND_RULES) if (re.test(text)) return k;
+  return "news";
+}
+export function clusterSame(a, b) {
+  if (nearSame(a, b)) return true;
+  const A = titleTokens(a), B = titleTokens(b);
+  if (A.length < 4 || B.length < 4) return false;
+  const setB = new Set(B); let n = 0; for (const w of A) if (setB.has(w)) n++;
+  return n >= 3 && n / Math.min(A.length, B.length) >= 0.55;
+}
+export function scoreItem(it, now = new Date()) {
+  const ageH = Math.max(0, (now.getTime() - Date.parse(it.published || 0)) / 3600000);
+  const recency = Math.max(0, 14 - ageH * 0.12);
+  const ph = it.phStory ? 12 : it.region === "PH" ? 6 : 0;
+  const lessons = Math.min(2, (it.lessons || []).length) * 4;
+  const cluster = Math.min(4, (it.more || []).length) * 3;
+  const safety = (it.topics || []).includes("cyber") ? 2 : 0;
+  return Math.round((recency + ph + lessons + cluster + safety) * 100) / 100;
+}
+/* Keep the earliest-published copy as lead; attach near-duplicate coverage under .more (max 5). */
 export function dedupe(items) {
   const sorted = items.slice().sort((x, y) => (x.published || "").localeCompare(y.published || "") || (x._rank ?? 0) - (y._rank ?? 0));
   const kept = [], urls = new Set();
   for (const it of sorted) {
     const cu = canonicalUrl(it.link);
     if (urls.has(cu)) continue;
-    if (kept.some(k => nearSame(k.title, it.title))) continue;
-    urls.add(cu); kept.push(it);
+    const match = kept.find(k => clusterSame(k.title, it.title));
+    if (match) {
+      urls.add(cu);
+      match.more = match.more || [];
+      if (match.more.length < 5) match.more.push({ title: it.title, link: it.link, source: it.source, published: it.published });
+      continue;
+    }
+    urls.add(cu);
+    kept.push(Object.assign({}, it, { more: [] }));
   }
   return kept;
+}
+export function loadDigest(raw, now = new Date()) {
+  if (!raw || !Array.isArray(raw.items) || !raw.items.length) return null;
+  const todayPH = new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 10);
+  const t = raw.generated ? Date.parse(raw.generated) : NaN;
+  const fresh = raw.date === todayPH || (!isNaN(t) && Math.abs(now.getTime() - t) <= 36 * 3600000);
+  if (!fresh) return null;
+  const clip = s => String(s || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 240);
+  const out = raw.items.filter(d => d && typeof d.id === "string").map(d => ({ id: d.id, what: clip(d.what), why: clip(d.why) })).filter(d => d.what && d.why);
+  return out.length ? out.slice(0, 10) : null;
 }
 export function balance(items, { perSource = 6, total = 60, minPH = 8 } = {}) {
   const newest = items.slice().sort((a, b) => (b.published || "").localeCompare(a.published || ""));
@@ -255,10 +305,25 @@ export function balance(items, { perSource = 6, total = 60, minPH = 8 } = {}) {
   for (const it of capped) { if (chosen.size >= total) break; chosen.add(it); }
   return capped.filter(i => chosen.has(i));
 }
+/* Adds phStory, lessons (lesson ids), kind (icon) and score to each story. Pure; also used to upgrade an existing news.json. */
+export function enrichItems(items, cfg, now = new Date()) {
+  const phMatch = makeMatcher(cfg.phKeywords || []);
+  const lessonMatchers = Object.entries(cfg.lessonKeywords || {}).map(([id, words]) => [id, makeMatcher(words)]);
+  return items.map(it => {
+    const text = it.title + " \n " + (it.excerpt || "");
+    const phStory = phMatch(text); // about the Philippines, whatever the outlet
+    const lessons = lessonMatchers.filter(([, m]) => m(text)).map(([id]) => id).slice(0, 3);
+    const kind = classifyKind(it.title, it.excerpt);
+    const more = Array.isArray(it.more) ? it.more.slice(0, 5) : [];
+    const out = Object.assign({}, it, { phStory, lessons, kind, more });
+    out.score = scoreItem(out, now);
+    return out;
+  });
+}
 function idFor(link) { return createHash("sha1").update(canonicalUrl(link)).digest("hex").slice(0, 12); }
 
 /* ---------- build news.json from fetch results (pure, testable) ---------- */
-export function buildNews(cfg, results, prev, now = new Date()) {
+export function buildNews(cfg, results, prev, now = new Date(), digestRaw = null) {
   const generated = now.toISOString();
   if (cfg.enabled === false) return { version: 1, generated, paused: true, items: [], labs: [], sources: [] };
   const L = Object.assign({ days: 7, perSource: 6, total: 60, minPH: 8, labUpdates: 5 }, cfg.limits || {});
@@ -268,6 +333,7 @@ export function buildNews(cfg, results, prev, now = new Date()) {
   const blocked = makeMatcher(cfg.blocklist || []);
   const markers = cfg.sponsoredMarkers;
   const shopping = makeMatcher(cfg.shoppingTitles || []);
+  const hiddenSet = new Set(cfg.hiddenIds || []);
   const prevItems = (prev && prev.items) || [], prevLabs = (prev && prev.labs) || [];
   const stats = { dropped: { old: 0, sponsored: 0, blocked: 0, nonTech: 0, undated: 0, dupes: 0 }, perSource: {} };
   let pool = [];
@@ -295,9 +361,10 @@ export function buildNews(cfg, results, prev, now = new Date()) {
     pool = pool.concat(got);
     srcOut.push({ id: s.id, name: s.name, home: s.homepage, region: s.region, status: r.ok ? "ok" : "error", count: 0 });
   });
-  const deduped = dedupe(pool);
-  stats.dropped.dupes = pool.length - deduped.length;
-  const items = balance(deduped, L);
+  const visible = hiddenSet.size ? pool.filter(i => !hiddenSet.has(i.id)) : pool;
+  const deduped = dedupe(visible);
+  stats.dropped.dupes = visible.length - deduped.length;
+  const items = enrichItems(balance(deduped, L), cfg, now);
   for (const so of srcOut) so.count = items.filter(i => i._sid === so.id).length;
   // Labs
   const labs = [];
@@ -318,7 +385,12 @@ export function buildNews(cfg, results, prev, now = new Date()) {
     for (const s of srcs) stats.perSource[s.id] = { status: results[s.id] && results[s.id].ok ? "ok" : "error", fetched: results[s.id] && results[s.id].ok ? results[s.id].items.length : 0, kept: 0, error: results[s.id] && !results[s.id].ok ? results[s.id].error : "" };
   }
   const clean = items.map(({ _rank, _sid, _carried, ...rest }) => rest);
-  return { news: { version: 1, generated, paused: false, items: clean, labs, sources: srcOut }, stats };
+  const digest = loadDigest(digestRaw, now);
+  const outNews = { version: 1, generated, paused: false, items: clean, labs, sources: srcOut };
+  const ids = new Set(clean.map(i => i.id));
+  const dg = digest && digest.filter(d => ids.has(d.id));
+  if (dg && dg.length) outNews.digest = dg;
+  return { news: outNews, stats };
 }
 
 /* ---------- fetching ---------- */
@@ -360,7 +432,8 @@ async function main() {
   // Each source is fetched once; a few at a time so the run stays polite and short.
   const queue = cfg.sources.slice();
   await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const s = queue.shift(); results[s.id] = await fetchSource(s); } }));
-  const { news, stats } = buildNews(cfg, results, prev);
+  let digestRaw = null; try { digestRaw = JSON.parse(await readFile(path.join(root, "news-digest.json"), "utf8")); } catch {}
+  const { news, stats } = buildNews(cfg, results, prev, new Date(), digestRaw);
   const json = JSON.stringify(news);
   if (Buffer.byteLength(json) > 80 * 1024) console.warn("WARNING: news.json is over 80 KB");
   await writeFile(outFile, json + "\n");
