@@ -24,7 +24,9 @@ var DEMOS = {
   "cb-stats-moe": [[[], "n = 400: SE = 0.024, margin = 0.048, 95% CI 0.552 to 0.648", "0.552 to 0.648"], [["n = 100"], "margin = 0.096", "0.096 for"], [["n = 1600"], "margin = 0.024", "0.024 for 1,600"]],
   "cb-linalg-transform": [[["Scale S"], "v = (4, 3)", "= (4, 3)"], [["Reset", "Rotate R"], "v = (−1, 2)", "= (−1, 2)"], [["Reset", "Shear H"], "v = (3, 1)", "= (3, 1)"], [["Reset", "Rotate R", "Scale S"], "R, then S: v = (−2, 6)", "= (−2, 6)"]],
   "cb-calc-gd": [[[], "η = 0.25, step 0: c = 0, loss = 33.67", "≈ 33.67"], [["Step"], "step 1: c = 2.5, loss = 14.92", "33.67, 14.92"], [["Step"], "step 2: c = 3.75, loss = 10.23", "14.92, 10.23"], [["η = 1.1", "Step", "Step"], "step 2: c = −2.2, loss = 60.51", "44.67, 60.51"], [["η = 0.5", "Step"], "step 1: c = 5, loss = 8.67", "≈ 8.67"]],
-  "cb-py-trace": [[[], "total = 0 (before the loop)", null], [["Next line", "Next line"], "r = 12, total = 12", "0 → 12 → 12 → 19 → 39"], [["Next line", "Next line", "Next line", "Next line", "Next line", "Next line", "Next line"], "Loop done. print(total) shows 39", "0 → 12 → 12 → 19 → 39"], [["Reset"], "total = 0 (before the loop)", null]]
+  "cb-py-trace": [[[], "total = 0 (before the loop)", null], [["Next line", "Next line"], "r = 12, total = 12", "0 → 12 → 12 → 19 → 39"], [["Next line", "Next line", "Next line", "Next line", "Next line", "Next line", "Next line"], "Loop done. print(total) shows 39", "0 → 12 → 12 → 19 → 39"], [["Reset"], "total = 0 (before the loop)", null]],
+  "cb-algo-bsearch": [[[], "Find 52: lo = 0, hi = 14.", null], [["Next comparison"], "Check 1: lo = 0, hi = 14, mid = 7, prices[7] = 38 < 52, so lo = 8.", "mid = 7"], [["Next comparison", "Next comparison"], "Found 52 at index 9 after 3 comparisons.", "(9, 3)"], [["Find 20", "Next comparison", "Next comparison", "Next comparison", "Next comparison"], "Found 20 at index 4 after 4 comparisons.", null], [["Find 61", "Next comparison", "Next comparison", "Next comparison", "Next comparison", "Next comparison"], "61 is not in the list (4 comparisons).", "(-1, 4)"]],
+  "cb-sql-join": [[[], "LEFT JOIN: Aling Nena 3, Mang Tonyo 2, Lola Ising 2, Kuya Ben 0 (4 stores).", "Kuya Ben | 0"], [["INNER JOIN"], "INNER JOIN: Aling Nena 3, Mang Tonyo 2, Lola Ising 2 (3 stores). Kuya Ben has no sales, so he disappears.", "Lola Ising | 2"], [["No ON"], "4 stores × 7 sales = 28 rows", "4 stores × 7 sales = 28 rows"]]
 };
 var fails = [], passes = 0;
 function ok(c, m) { if (c) passes++; else fails.push(m); }
@@ -123,7 +125,7 @@ async function sim(base, wrongFirst) {
   }
   var res = txt(doc.querySelector(".quiz")); ok(/Score: 80\/80/.test(res) && /first-try correct: 8\/8/.test(res), "sim result 8/8: " + res.slice(0, 90));
   var back = [].filter.call(doc.querySelectorAll("a"), function (a) { return /College Bridge/.test(a.textContent); })[0];
-  ok(back && back.getAttribute("href") === "index.html?course=college-bridge", "sim ends with a link back to College Bridge");
+  ok(back && back.getAttribute("href") === "learn.html?course=college-bridge", "sim ends with a link back to College Bridge");
   ok(dom._errs.length === 0, "sim console errors: " + dom._errs.join(" | ")); dom.window.close();
 }
 function courseList(doc) {
@@ -135,7 +137,7 @@ function courseList(doc) {
 }
 async function page(base) {
   var capTitle = plain((view.capstone && view.capstone.title && view.capstone.title[0]) || "");
-  var dom = await open(base + "/index.html?course=college-bridge"), doc = dom.window.document;
+  var dom = await open(base + "/learn.html?course=college-bridge"), doc = dom.window.document;
   try { await until(dom, function (D) { return courseList(D); });
     var list = courseList(doc);
     var links = [].map.call(doc.querySelectorAll(".lbr a"), function (a) { return a.getAttribute("href"); });
@@ -152,10 +154,29 @@ async function page(base) {
     ok(titles[7]===capTitle, "capstone title: "+titles[7]);
     ok(titles[8]==="Unit test", "unit test title: "+titles[8]);
     ok((steps[0].querySelector("a").getAttribute("aria-label") || "").indexOf("1.") === 0, "item aria-label starts with the number");
+    var groups = doc.querySelectorAll("details.lbr-g");
+    ok(groups.length === 6, "six group dropdowns, found " + groups.length);
+    var openG = [].filter.call(groups, function (g) { return g.hasAttribute("open"); });
+    var closedG = [].filter.call(groups, function (g) { return !g.hasAttribute("open"); });
+    ok(openG.length === 2, "groups with an open course start expanded: " + openG.length);
+    ok(closedG.length === 4, "coming-soon groups start collapsed: " + closedG.length);
+    ok([].every.call(openG, function (g) { return /\d+\s+of\s+\d+\s+open/.test(txt(g.querySelector(".lbr-st"))); }), "open groups show N of N open");
+    ok([].every.call(closedG, function (g) { return /Coming soon/.test(txt(g.querySelector(".lbr-st"))); }), "collapsed groups show Coming soon");
+    var nb = +((fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(/"built":(\d+)/) || [])[1] || 0);
+    var courseD = doc.querySelectorAll("details.lbr-open");
+    ok(courseD.length === nb, nb + " built courses have dropdowns: " + courseD.length);
+    var openC = [].filter.call(courseD, function (d) { return d.hasAttribute("open"); });
+    ok(openC.length === 1, "only the first unfinished course starts open: " + openC.length);
+    var soonLis = [].filter.call(doc.querySelectorAll(".lbr-c > li"), function (li) { return !li.querySelector("details"); });
+    ok(soonLis.length > 0 && [].every.call(soonLis, function (li) { return /Coming soon/.test(txt(li)) && !li.querySelector("details"); }), "coming-soon courses have no dropdown, found " + soonLis.length);
+    var closedC = [].filter.call(courseD, function (d) { return !d.hasAttribute("open"); })[0];
+    ok(closedC && closedC.querySelectorAll(".lstep").length === 9, "collapsed course still has 9 items in the DOM");
+    if (closedC) closedC.setAttribute("open", "");
+    ok(closedC && closedC.hasAttribute("open") && closedC.querySelectorAll(".lstep").length === 9, "opening a collapsed course still shows 9 items");
   } catch (e) { ok(false, "College Bridge page did not render: " + e.message); }
   ok(dom._errs.length === 0, "bridge page console errors: " + dom._errs.join(" | ")); dom.window.close();
   var seed = {}; seed[id + "-l1"] = 2; seed[id + "-l2"] = 2; seed[id + "-l3"] = 3;
-  dom = await open(base + "/index.html?course=college-bridge", { m: seed, last: id + "-l3" }); doc = dom.window.document;
+  dom = await open(base + "/learn.html?course=college-bridge", { m: seed, last: id + "-l3" }); doc = dom.window.document;
   try { await until(dom, function (D) { var L = courseList(D); return L && L.querySelector(".is-done"); });
     var list = courseList(doc);
     var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
@@ -167,9 +188,26 @@ async function page(base) {
     ok(txt(steps[0].querySelector(".pn")).indexOf("1") < 0, "done item shows a check instead of the number");
   } catch (e) { ok(false, "College Bridge progress did not render: " + e.message); }
   ok(dom._errs.length === 0, "bridge progress console errors: " + dom._errs.join(" | ")); dom.window.close();
-  dom = await open(base + "/index.html"); doc = dom.window.document;
+  dom = await open(base + "/learn.html"); doc = dom.window.document;
   try { await until(dom, function (D) { return D.querySelector('[data-c="bridge"]'); }); var nb = (fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(/"built":(\d+)/) || [])[1]; ok(new RegExp(nb + " open").test(txt(doc.querySelector('[data-c="bridge"]'))), "home card shows " + nb + " open"); } catch (e) { ok(false, "home did not render"); }
   ok(dom._errs.length === 0, "home console errors: " + dom._errs.join(" | ")); dom.window.close();
+  ok(/location\.replace\("learn\.html"/.test(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")), "index.html redirects ?course= bookmarks to learn.html");
+  dom = await open(base + "/index.html"); doc = dom.window.document;
+  try { await until(dom, function (D) { return D.querySelector("nav.tabbar a.is-active"); });
+    var active = doc.querySelector("nav.tabbar a.is-active");
+    ok(active && /Home/.test(txt(active)), "index.html highlights the Home tab: " + txt(active));
+    var learnTab = [].filter.call(doc.querySelectorAll("nav.tabbar a"), function (a) { return /Learn/.test(txt(a)); })[0];
+    ok(learnTab && learnTab.getAttribute("href") === "learn.html", "Learn tab points to learn.html");
+    ok(doc.body.getAttribute("data-page") === "about", "index.html is the Home page");
+    ok(!doc.querySelector(".lbridge") && !doc.querySelector("[data-c=bridge]"), "index.html without ?course= is not Learn");
+  } catch (e) { ok(false, "Home landing did not render: " + e.message); }
+  ok(dom._errs.length === 0, "home landing console errors: " + dom._errs.join(" | ")); dom.window.close();
+  dom = await open(base + "/about.html"); doc = dom.window.document;
+  try { await until(dom, function (D) { return D.querySelector("nav.tabbar a.is-active"); });
+    var active = doc.querySelector("nav.tabbar a.is-active");
+    ok(active && /Home/.test(txt(active)), "about.html still works and highlights Home: " + txt(active));
+  } catch (e) { ok(false, "about.html did not render: " + e.message); }
+  ok(dom._errs.length === 0, "about.html console errors: " + dom._errs.join(" | ")); dom.window.close();
   dom = await open(base + "/lesson.html?id=ai-l05"); try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length; }); ok(true, ""); } catch (e) { ok(false, "existing AI lesson ai-l05 no longer renders"); }
   ok(dom._errs.length === 0, "ai-l05 console errors: " + dom._errs.join(" | ")); dom.window.close();
   dom = await open(base + "/sim.html?id=soc"); try { await until(dom, function (D) { return D.querySelector(".choices"); }); ok(true, ""); } catch (e) { ok(false, "existing sim soc no longer renders"); }

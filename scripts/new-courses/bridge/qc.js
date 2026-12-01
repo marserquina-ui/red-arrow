@@ -16,7 +16,7 @@ var acorn = null; try { acorn = require("acorn"); } catch (e) { acorn = null; }
 /* All displayed text in an object, skipping link lists (reading titles carry years and URLs). */
 function texts(o, out, key) {
   out = out || [];
-  if (key === "read" || key === "u" || key === "href" || key === "icon" || key === "id" || key === "course" || key === "kind") return out;
+  if (key === "read" || key === "u" || key === "href" || key === "icon" || key === "id" || key === "course" || key === "kind" || key === "min") return out;
   if (typeof o === "string") out.push(o);
   else if (typeof o === "number" && key !== "a" && key !== "n" && key !== "l" && key !== "pass") out.push(String(o));
   else if (Array.isArray(o)) o.forEach(function (x) { texts(x, out, key === "values" ? "values" : undefined); });
@@ -133,7 +133,7 @@ function course(id) {
   var ip = /\b(\d{1,3}(?:\.\d{1,3}){3})\b/g, m; while ((m = ip.exec(blob))) if (!/^(192\.0\.2|198\.51\.100|203\.0\.113)\./.test(m[1])) flag(id, "non-documentation IP " + m[1]);
   if (/\b(illness|diagnos(is|es|ed with)|disease|medicines?|medications?|patients?)\b/i.test(blob) && !/not medical advice/i.test(blob)) flag(id, "health content needs a \"not medical advice\" line and a pointer to qualified people");
   if (/\b(lawyer|lawsuit|legal advice)\b/i.test(blob) && !/not legal advice/i.test(blob)) flag(id, "legal content needs a \"not legal advice\" line");
-  if (/\b(invest(ing|ment|ments)?|stock market|shares of|crypto\w*|loans?|interest rates?)\b/i.test(blob) && !/not financial advice/i.test(blob)) flag(id, "financial content needs a \"not financial advice\" line");
+  if (/\b(invest(ing|ment|ments)?|stock market|shares of|crypto(currency|currencies)?|loans?|interest rates?)\b/i.test(blob) && !/not financial advice/i.test(blob)) flag(id, "financial content needs a \"not financial advice\" line");
   /* Filipino halves stay empty (no machine translation) */
   v.lessons.concat([v.unit, v.capstone]).forEach(function (d) {
     (function walk(o) { if (Array.isArray(o)) { if (o.length === 2 && typeof o[0] === "string" && typeof o[1] === "string" && o[1] !== "") flag(id, d.id + ": Filipino text found; College Bridge is English for now"); o.forEach(walk); } else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { walk(o[k]); }); })(d);

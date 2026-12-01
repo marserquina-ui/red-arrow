@@ -1,4 +1,4 @@
-/* Learn tab, index.html only (v31, redesigned v38) */
+/* Learn tab, learn.html only (v31, redesigned v38) */
 .home [hidden]{display:none!important}
 .lhero{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;margin:.5rem 0 .25rem}
 .lh1{margin:0;font-size:2.2rem}
@@ -62,3 +62,13 @@ html[data-theme="dark"] .mrow img.ui-ic{filter:invert(1) brightness(1.15)}
 .lunit-m .lbadge{vertical-align:middle}
 .lteach{margin:1.5rem 0 1rem;padding:12px 14px;border-radius:16px}.lteach h2{margin-top:0}
 @media (min-width:768px){.course-grid{grid-template-columns:1fr 1fr}.lpv{max-width:44rem}}
+
+/* College Bridge group/course dropdowns */
+.lbr-g>summary,.lbr-open>summary{list-style:none;cursor:pointer;display:block;min-height:48px;padding:.4rem 1.8rem .4rem 0;position:relative}
+.lbr-g>summary::-webkit-details-marker,.lbr-open>summary::-webkit-details-marker,.lbr-g>summary::marker,.lbr-open>summary::marker{display:none;content:""}
+.lbr-g>summary::after,.lbr-open>summary::after{content:"";position:absolute;right:.2rem;top:50%;width:.5rem;height:.5rem;margin-top:-.35rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.lbr-g[open]>summary::after,.lbr-open[open]>summary::after{margin-top:-.1rem;transform:rotate(225deg)}
+.lbr-g>summary:focus-visible,.lbr-open>summary:focus-visible{outline:2px solid var(--kicker);outline-offset:3px;border-radius:8px}
+.lbr-g>summary h3{margin:0;font-size:1.05rem}
+.lbr-st{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin:.15rem 0 0}
+.lbr-open>summary .lbar{margin:.35rem 0 0}

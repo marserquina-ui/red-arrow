@@ -17,8 +17,8 @@ module.exports = {
       blurb: ["Write, test and fix small programs.", "Sumulat, mag-test at mag-ayos ng maliliit na program."],
       courses: [
         { id: "cb-py", title: "Python foundations", status: "built" },
-        { id: "cb-algo", title: "Algorithms and complexity", status: "planned" },
-        { id: "cb-sql", title: "Databases and SQL", status: "planned" },
+        { id: "cb-algo", title: "Algorithms and complexity", status: "built" },
+        { id: "cb-sql", title: "Databases and SQL", status: "built" },
         { id: "cb-test", title: "Testing and debugging", status: "planned" }
       ] },
     { id: "data", name: "Working with data", fil: "Paggamit ng data",

@@ -91,7 +91,7 @@ W.RA2DeepRender=function(m,id,A){
   var hd=d.deeper.hands;if(hd){gd.appendChild(h("h3",{text:"🛠️ "+T("Hands-on","Gawain")+" "+String(hd.h||"").replace(/<[^>]+>/g,"")}));gd.appendChild(blk(hd.t));checks(gd,hd.ck)}
   m.appendChild(gd);
   if(d.teacher)m.appendChild(teacher());
-  if(d.next){m.appendChild(nextBtn())}else{var nx=A.nextAfter(id);m.appendChild(h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:nx?A.href(nx):"index.html",text:nx?T("Next activity","Susunod na gawain"):T("Done","Tapos")})]))}
+  if(d.next){m.appendChild(nextBtn())}else{var nx=A.nextAfter(id);m.appendChild(h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:nx?A.href(nx):"learn.html",text:nx?T("Next activity","Susunod na gawain"):T("Done","Tapos")})]))}
  }
  /* ---- unit test: answer all, then score and explanations ---- */
  else if(d.qs){
@@ -112,7 +112,7 @@ W.RA2DeepRender=function(m,id,A){
      it.fb.appendChild(H("div",{class:right?"fb-good":"fb-soft"},"<strong>"+(right?T("Right. ","Tama. "):T("Answer: ","Sagot: ")+"ABCD".charAt(q.a)+". ")+"</strong>"+X(q.why)));
      var key=lessonKey(d.m,q.l);if(right&&key&&(D.lessons[key]||d.m==="cb"))A.up(key,4)});
    A.st.pts+=ok*10;A.save(A.st);var pass=ok>=d.pass;res.innerHTML="";
-   res.appendChild(h("div",{class:"quiz"},[h("h2",{text:ok+"/"+d.qs.length+" · "+(pass?T("You passed!","Pasado ka!"):T("Not yet — review and try again.","Hindi pa — balikan at subukan ulit."))}),h("p",{class:"muted",text:T("Explanations are under each question.","Nasa ilalim ng bawat tanong ang paliwanag.")}),h("div",{class:"quiz-actions"},[h("button",{type:"button",class:"btn btn-outline",text:T("Try again","Subukan ulit"),onclick:function(){location.reload()}}),h("a",{class:"btn btn-solid",href:"index.html",text:T("Back to courses","Bumalik sa mga kurso")})])]));
+   res.appendChild(h("div",{class:"quiz"},[h("h2",{text:ok+"/"+d.qs.length+" · "+(pass?T("You passed!","Pasado ka!"):T("Not yet — review and try again.","Hindi pa — balikan at subukan ulit."))}),h("p",{class:"muted",text:T("Explanations are under each question.","Nasa ilalim ng bawat tanong ang paliwanag.")}),h("div",{class:"quiz-actions"},[h("button",{type:"button",class:"btn btn-outline",text:T("Try again","Subukan ulit"),onclick:function(){location.reload()}}),h("a",{class:"btn btn-solid",href:"learn.html",text:T("Back to courses","Bumalik sa mga kurso")})])]));
    sub.remove();res.focus()}});
   m.appendChild(left);m.appendChild(h("div",{class:"quiz-actions"},[sub]));m.appendChild(res);
  }
@@ -121,7 +121,7 @@ W.RA2DeepRender=function(m,id,A){
   A.up(id,1);
   d.sec.forEach(function(s){var c=h("section",{class:"card deep-sec"});c.appendChild(H("h2",{},s.h));if(X(s.t))c.appendChild(blk(s.t));
    s.sub.forEach(function(u){c.appendChild(H("h3",{},u.h));c.appendChild(blk(u.t))});m.appendChild(c)});
-  var go=d.next?nextBtn():h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:"index.html",text:T("Back to courses","Bumalik sa mga kurso")})]);
+  var go=d.next?nextBtn():h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:"learn.html",text:T("Back to courses","Bumalik sa mga kurso")})]);
   var na=go.querySelector("a");if(na)na.addEventListener("click",function(){A.up(id,2)});
   m.appendChild(go);
  }

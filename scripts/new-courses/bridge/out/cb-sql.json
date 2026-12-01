@@ -1,0 +1,2061 @@
+{
+ "id": "cb-sql",
+ "title": "Databases and SQL",
+ "group": "Programming with Python",
+ "lessons": [
+  {
+   "id": "cb-sql-l1",
+   "m": "cb",
+   "course": "cb-sql",
+   "n": 1,
+   "title": [
+    "Tables, keys and schemas",
+    ""
+   ],
+   "min": "16",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>Red Arrow College Bridge · Programming with Python.</strong> College-level, in English. Paper is enough: every lesson works with a notebook and a basic calculator. Read slowly, work every example yourself, and check your numbers before you look at the answer.</p>",
+     ""
+    ],
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>explain what a relational database adds over a spreadsheet</li><li>read a table's rows, columns and primary key</li><li>write a CREATE TABLE statement with types and constraints</li><li>connect tables with foreign keys</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🗃️",
+     "h": "Why a database",
+     "t": [
+      "<p>A spreadsheet is fine for one person and a few hundred rows. A <strong>database</strong> lets many users and programs read and change the same data safely, checks the data against rules, and answers questions over millions of rows in moments. GKash-style apps, school records and barangay registries all sit on databases.</p><p>A <strong>relational</strong> database stores data in tables and answers questions written in <strong>SQL</strong> (Structured Query Language). We'll use SQLite, which is free, runs offline and is built into Python.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📋",
+     "h": "Rows, columns and keys",
+     "t": [
+      "<p>A <strong>table</strong> has named <strong>columns</strong>, each with a type, and <strong>rows</strong>, one per record. A <strong>primary key</strong> is a column whose value is unique for every row, so each row can be found exactly. Our made-up stores table:</p><table><tr><th>id</th><th>name</th><th>barangay</th></tr><tr><td>1</td><td>Aling Nena</td><td>Poblacion</td></tr><tr><td>2</td><td>Mang Tonyo</td><td>San Roque</td></tr><tr><td>3</td><td>Lola Ising</td><td>Poblacion</td></tr><tr><td>4</td><td>Kuya Ben</td><td>Bonuan</td></tr></table><p>Names can repeat in real life; ids can't. That's why the key is an id.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧱",
+     "h": "Creating a table",
+     "t": [
+      "<p>A <strong>schema</strong> describes each table. Constraints let the database reject bad data:</p><pre class=\"code sql\">CREATE TABLE products (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL UNIQUE,\n  price INTEGER NOT NULL CHECK (price &gt; 0)\n);</pre><p><code>NOT NULL</code> means the value is required, <code>UNIQUE</code> forbids duplicates, and <code>CHECK</code> tests a rule. Prices are whole pesos here; real systems often store centavos as integers (Python foundations, Lesson 1).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔗",
+     "h": "Linking tables",
+     "t": [
+      "<p>Sales refer to stores and products by id, using <strong>foreign keys</strong>:</p><pre class=\"code sql\">CREATE TABLE sales (\n  id INTEGER PRIMARY KEY,\n  store_id INTEGER NOT NULL REFERENCES stores(id),\n  product_id INTEGER NOT NULL REFERENCES products(id),\n  qty INTEGER NOT NULL,\n  day TEXT NOT NULL\n);</pre><p>One store has many sales: a <strong>one-to-many</strong> relationship. Products are rice (₱52/kg), egg (₱9), load (₱20) and pandesal (₱5). The sales table has 7 rows over 2 days.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🤖",
+     "h": "Databases behind AI",
+     "t": [
+      "<p>AI systems are fed by databases: training data is usually pulled from tables with SQL, model predictions are logged back into tables, and feature stores keep the inputs a model needs. Data analysis with pandas works on the same row-and-column idea.</p><p>Bad data in, bad model out. Constraints and keys are the first line of defense, long before any machine learning starts.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What makes a column a good primary key?",
+      ""
+     ],
+     "ch": [
+      [
+       "It's the first column in the table",
+       "It holds the most important text",
+       "Its values are sorted alphabetically",
+       "Its value is unique for every row"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "A primary key must identify exactly one row, so its values can't repeat (or be missing).",
+      ""
+     ],
+     "pk": [
+      "A) Column position doesn't matter. · B) Names can repeat, so they make poor keys. · C) Sorting has nothing to do with being a key.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "In the sales table, which column links a sale to what was sold?",
+      ""
+     ],
+     "ch": [
+      [
+       "store_id",
+       "product_name",
+       "product_id",
+       "qty"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "product_id is a foreign key referring to products(id).",
+      ""
+     ],
+     "pk": [
+      "A) store_id links to the store, not the product. · B) There's no product_name column; sales stores the product's id. · D) qty is the quantity sold.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which insert would the products table reject?",
+      ""
+     ],
+     "ch": [
+      [
+       "A product with price 0",
+       "A product named \"sugar\"",
+       "A product with price 70",
+       "A product with id 5"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "CHECK (price > 0) rejects a price of 0.",
+      ""
+     ],
+     "pk": [
+      "B) \"sugar\" is a new, unique name. · C) 70 is above 0, so it passes the check. · D) 5 is a new id.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Your barangay library wants to track books and borrowers. Design two tables and one linking table. For each, list the columns, the primary key and at least one constraint, and explain how they connect.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I listed books and borrowers tables with id primary keys",
+      "My checkouts table has foreign keys to both",
+      "I added at least one NOT NULL or CHECK constraint",
+      "I explained the one-to-many links"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Normalization",
+     "t": [
+      "<p>Why not put the store's name and barangay in every sales row? Because then a renamed store must be fixed in many rows, and missing one leaves the data contradicting itself (an <strong>update anomaly</strong>). <strong>Normalization</strong> stores each fact once and links to it by key. The cost is that questions need joins (Lesson 4); the gain is data that can't disagree with itself.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Mang Tonyo renames his store. With our normalized design, how many rows must change?",
+       ""
+      ],
+      "ch": [
+       [
+        "2",
+        "1",
+        "7",
+        "4"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "His name lives once, in the stores table. His 2 sales rows only hold store_id 2.",
+       ""
+      ],
+      "pk": [
+       "A) 2 is his number of sales rows, which only store his id. · C) 7 is every sale. · D) 4 is every store.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Draw the three tables (stores, products, sales) as boxes with their columns. Draw an arrow from each foreign key to the key it references. Then list, from the data in Steps 2 and 4, which store and product each of the first three sales refers to.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My arrows go from store_id and product_id to the ids",
+       "I marked each primary key",
+       "Sale 1: Aling Nena, rice",
+       "Sale 3: Mang Tonyo, rice"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-sql-l2",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-sql-l2",
+   "m": "cb",
+   "course": "cb-sql",
+   "n": 2,
+   "title": [
+    "Asking questions with SELECT",
+    ""
+   ],
+   "min": "16",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>choose columns with SELECT</li><li>filter rows with WHERE, AND, OR and LIKE</li><li>sort with ORDER BY and limit with LIMIT</li><li>explain why SQL is declarative</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "❓",
+     "h": "SELECT and FROM",
+     "t": [
+      "<p>A query says which columns you want from which table:</p><pre class=\"code sql\">SELECT name, price FROM products ORDER BY id;</pre><pre class=\"out\">name | price\nrice | 52\negg | 9\nload | 20\npandesal | 5</pre><p><code>SELECT *</code> means all columns. Keywords aren't case-sensitive, but writing them in capitals makes queries easier to read.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔍",
+     "h": "Filtering with WHERE",
+     "t": [
+      "<p><code>WHERE</code> keeps only rows that meet a condition. Combine conditions with <code>AND</code> and <code>OR</code>; text goes in single quotes.</p><pre class=\"code sql\">SELECT name, price FROM products\nWHERE price &gt;= 9 AND price &lt; 50\nORDER BY price;</pre><pre class=\"out\">name | price\negg | 9\nload | 20</pre><p>Rice (₱52) fails <code>price &lt; 50</code>; pandesal (₱5) fails <code>price &gt;= 9</code>.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔤",
+     "h": "Matching text",
+     "t": [
+      "<p><code>LIKE</code> matches patterns: <code>%</code> stands for any run of characters.</p><pre class=\"code sql\">SELECT name FROM stores\nWHERE name LIKE 'L%' OR barangay = 'Bonuan'\nORDER BY name;</pre><pre class=\"out\">name\nKuya Ben\nLola Ising</pre><p>Lola Ising matches 'L%'; Kuya Ben is in Bonuan. In SQLite, <code>LIKE</code> ignores upper and lower case for plain English letters.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔢",
+     "h": "Sorting and limiting",
+     "t": [
+      "<p><code>ORDER BY</code> sorts (add <code>DESC</code> for largest first); <code>LIMIT</code> keeps the first few rows.</p><pre class=\"code sql\">SELECT name, price FROM products\nORDER BY price DESC LIMIT 2;</pre><pre class=\"out\">name | price\nrice | 52\nload | 20</pre><p>Without <code>ORDER BY</code>, SQL promises <em>no</em> particular order. When rows can tie, add a second sort column so the order is always the same.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧭",
+     "h": "Say what, not how",
+     "t": [
+      "<p>SQL is <strong>declarative</strong>: you describe the result, and the database decides how to find it, perhaps scanning every row, perhaps using an index (Lesson 6). Python is <strong>imperative</strong>: you write the steps.</p><pre class=\"code sql\">SELECT id, qty FROM sales\nWHERE day = '2026-11-02'\nORDER BY qty;</pre><pre class=\"out\">id | qty\n1 | 5\n3 | 8\n2 | 30</pre><p>Dates stored as 'YYYY-MM-DD' text sort correctly as plain text, which is why that format is popular.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Which products does <code>SELECT name FROM products WHERE price &lt; 10 ORDER BY name;</code> return?",
+      ""
+     ],
+     "ch": [
+      [
+       "egg, pandesal",
+       "pandesal, egg",
+       "egg only",
+       "rice, load"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Egg (₱9) and pandesal (₱5) cost under ₱10; ORDER BY name puts egg first.",
+      ""
+     ],
+     "pk": [
+      "B) That's sorted by price, not by name. · C) Pandesal at ₱5 is also under ₱10. · D) Those cost ₱10 or more.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which query returns the two cheapest products?",
+      ""
+     ],
+     "ch": [
+      [
+       "ORDER BY price DESC LIMIT 2",
+       "ORDER BY price LIMIT 2",
+       "WHERE price LIMIT 2",
+       "LIMIT 2 ORDER BY price"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Sort ascending (cheapest first), then keep 2 rows.",
+      ""
+     ],
+     "pk": [
+      "A) DESC puts the most expensive first. · C) WHERE needs a condition; price alone isn't one here. · D) LIMIT must come after ORDER BY in SQL.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "How many rows does <code>SELECT * FROM stores WHERE barangay = 'Poblacion';</code> return?",
+      ""
+     ],
+     "ch": [
+      [
+       "1",
+       "2",
+       "4",
+       "3"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Aling Nena and Lola Ising are both in Poblacion.",
+      ""
+     ],
+     "pk": [
+      "A) Lola Ising is also in Poblacion. · C) Only 2 of the 4 stores are in Poblacion. · D) Mang Tonyo is in San Roque.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Write three SELECT queries for the store database: (1) every product costing more than ₱15, most expensive first; (2) the names of stores in Poblacion; (3) the 3 biggest sales by quantity. For each, write the result you expect from the Lesson 1 data.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "(1) WHERE price > 15 ORDER BY price DESC gives rice, load",
+      "(2) gives Aling Nena and Lola Ising",
+      "(3) ORDER BY qty DESC LIMIT 3 gives quantities 40, 30, 12",
+      "Each query lists only the columns it needs"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Order is not guaranteed",
+     "t": [
+      "<p>A relational table is a <em>set</em> of rows with no built-in order. Results often come out in insert order, which tricks people into relying on it, until an index or an update changes it. Pandesal and load both earn ₱200 in Lesson 4; \"ORDER BY revenue DESC\" alone may list them either way. \"ORDER BY revenue DESC, name\" fixes the order.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Which query reliably lists products from most to least expensive, breaking ties by name?",
+       ""
+      ],
+      "ch": [
+       [
+        "ORDER BY price DESC, name",
+        "ORDER BY name, price DESC",
+        "ORDER BY price, name DESC",
+        "ORDER BY price DESC only"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "Sort by price (largest first); among equal prices, sort by name.",
+       ""
+      ],
+      "pk": [
+       "B) That sorts by name first, so price only matters among equal names. · C) That puts the cheapest first. · D) Ties would then come out in no guaranteed order.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Without a computer, write the result of <code>SELECT store_id, qty FROM sales WHERE qty &gt; 6 ORDER BY qty DESC;</code> using the 7 sales: (1, 1, 5), (1, 2, 30), (2, 1, 8), (2, 3, 4), (3, 4, 40), (3, 2, 12), (1, 3, 6) as (store_id, product_id, qty).</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I kept only qty above 6",
+       "My rows are 40, 30, 12, 8 in that order",
+       "Their store_ids are 3, 1, 3, 2",
+       "I dropped qty 6 because 6 > 6 is false"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-sql-l3",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-sql-l3",
+   "m": "cb",
+   "course": "cb-sql",
+   "n": 3,
+   "title": [
+    "Aggregates and grouping",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>summarize with COUNT, SUM, AVG and MAX</li><li>group rows with GROUP BY</li><li>filter groups with HAVING instead of WHERE</li><li>explain how aggregates treat NULL</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🧮",
+     "h": "Aggregate functions",
+     "t": [
+      "<p>An <strong>aggregate</strong> turns many rows into one value:</p><pre class=\"code sql\">SELECT COUNT(*) AS n, SUM(qty) AS items, MAX(qty) AS biggest\nFROM sales;</pre><pre class=\"out\">n | items | biggest\n7 | 105 | 40</pre><p><code>AS</code> gives a result column a readable name. <code>AVG</code> and <code>MIN</code> work the same way: one row out.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🗂️",
+     "h": "GROUP BY",
+     "t": [
+      "<p><code>GROUP BY</code> splits rows into groups and applies the aggregate to each:</p><pre class=\"code sql\">SELECT store_id, COUNT(*) AS n, SUM(qty) AS items\nFROM sales GROUP BY store_id ORDER BY store_id;</pre><pre class=\"out\">store_id | n | items\n1 | 3 | 41\n2 | 2 | 12\n3 | 2 | 52</pre><p>Store 4 (Kuya Ben) has no sales, so no group appears for it. Lesson 4 shows how to include it.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🚦",
+     "h": "HAVING versus WHERE",
+     "t": [
+      "<p><code>WHERE</code> filters rows <em>before</em> grouping; <code>HAVING</code> filters groups <em>after</em>. Aggregates can't go in WHERE:</p><pre class=\"code sql\">SELECT store_id, SUM(qty) AS items FROM sales\nWHERE SUM(qty) &gt; 20 GROUP BY store_id;</pre><pre class=\"out\">Error: misuse of aggregate: SUM()</pre><pre class=\"code sql\">SELECT store_id, SUM(qty) AS items FROM sales\nGROUP BY store_id HAVING SUM(qty) &gt; 20\nORDER BY store_id;</pre><pre class=\"out\">store_id | items\n1 | 41\n3 | 52</pre>",
+      ""
+     ]
+    },
+    {
+     "icon": "📅",
+     "h": "Grouping by day",
+     "t": [
+      "<p>Any column can define groups. Totals per day:</p><pre class=\"code sql\">SELECT day, SUM(qty) AS items FROM sales\nGROUP BY day ORDER BY day;</pre><pre class=\"out\">day | items\n2026-11-02 | 43\n2026-11-03 | 62</pre><p>Averages can show many decimals, so round them for reports: <code>ROUND(AVG(price), 2)</code> gives 21.5 for our four products.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🕳️",
+     "h": "Aggregates and NULL",
+     "t": [
+      "<p><code>NULL</code> means \"unknown or missing.\" <code>COUNT(*)</code> counts rows; <code>COUNT(column)</code> counts only non-NULL values; <code>SUM</code> and <code>AVG</code> skip NULLs. If Kuya Ben's barangay were unknown, <code>COUNT(*)</code> would still say 4 stores but <code>COUNT(barangay)</code> would say 3.</p><p>Skipping NULLs quietly can bias an average (Statistics and inference): always check how many values were missing.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What does <code>SELECT COUNT(*) FROM sales WHERE store_id = 1;</code> return?",
+      ""
+     ],
+     "ch": [
+      [
+       "41",
+       "7",
+       "1",
+       "3"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Store 1 has 3 sales rows.",
+      ""
+     ],
+     "pk": [
+      "A) 41 is SUM(qty) for store 1. · B) 7 counts every sale. · C) 1 is the store_id, not a count.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which query lists each product_id whose total quantity is above 10?",
+      ""
+     ],
+     "ch": [
+      [
+       "GROUP BY product_id HAVING SUM(qty) &gt; 10",
+       "WHERE SUM(qty) &gt; 10 GROUP BY product_id",
+       "GROUP BY product_id WHERE SUM(qty) &gt; 10",
+       "HAVING qty &gt; 10 with no GROUP BY clause at all"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Group first, then filter the groups with HAVING.",
+      ""
+     ],
+     "pk": [
+      "B) Aggregates aren't allowed in WHERE. · C) WHERE must come before GROUP BY, and it can't hold an aggregate. · D) Without GROUP BY, there's only one group, and qty isn't summed.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Quantities are 5, NULL and 10. What does AVG(qty) return?",
+      ""
+     ],
+     "ch": [
+      [
+       "5",
+       "15",
+       "NULL",
+       "7.5"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "AVG skips the NULL: (5 + 10)/2 = 7.5.",
+      ""
+     ],
+     "pk": [
+      "A) 5 treats NULL as 0: (5 + 0 + 10)/3. · B) 15 is the SUM. · C) One NULL doesn't make the whole average NULL.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>The store association wants, for each store_id, the number of sales and the largest single quantity, but only for stores with at least 3 sales. Write the query and the result you expect.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I used GROUP BY store_id",
+      "I used COUNT(*) and MAX(qty)",
+      "I filtered with HAVING COUNT(*) >= 3",
+      "My expected result is store 1: 3 sales, biggest 30"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "The order SQL thinks in",
+     "t": [
+      "<p>SQL is written SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY, but it's evaluated roughly as: FROM (which rows exist), WHERE (filter rows), GROUP BY (form groups), HAVING (filter groups), SELECT (compute output), ORDER BY (sort), LIMIT. That's why WHERE can't use an aggregate (groups don't exist yet) and why ORDER BY can use a SELECT alias.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Which total does <code>SELECT SUM(qty) FROM sales WHERE day = '2026-11-03' AND qty &gt; 5;</code> return?",
+       ""
+      ],
+      "ch": [
+       [
+        "58",
+        "62",
+        "52",
+        "40"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "On 2026-11-03 the quantities are 4, 40, 12 and 6. Those above 5: 40 + 12 + 6 = 58.",
+       ""
+      ],
+      "pk": [
+       "B) 62 includes the 4, which isn't above 5. · C) 52 leaves out the 6, which is above 5. · D) 40 is only the largest one.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>By hand, group the 7 sales by product_id and compute COUNT(*) and SUM(qty) for each. Then apply HAVING SUM(qty) > 10 and write the final rows.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "product 1: 2 sales, 13 items",
+       "product 2: 2 sales, 42; product 3: 2 sales, 10; product 4: 1 sale, 40",
+       "HAVING keeps products 1, 2 and 4",
+       "Product 3 is dropped because 10 > 10 is false"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-sql-l4",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-sql-l4",
+   "m": "cb",
+   "course": "cb-sql",
+   "n": 4,
+   "title": [
+    "Joining tables",
+    ""
+   ],
+   "min": "18",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>write inner joins with ON conditions and table aliases</li><li>compute revenue across three tables</li><li>use LEFT JOIN to keep rows with no match</li><li>spot a missing join condition</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🔗",
+     "h": "Inner join",
+     "t": [
+      "<p>A <strong>join</strong> combines rows from two tables where a condition matches. Short <strong>aliases</strong> (s, st) keep it readable:</p><pre class=\"code sql\">SELECT s.id, st.name, s.qty\nFROM sales s JOIN stores st ON st.id = s.store_id\nWHERE s.day = '2026-11-02'\nORDER BY s.id;</pre><pre class=\"out\">id | name | qty\n1 | Aling Nena | 5\n2 | Aling Nena | 30\n3 | Mang Tonyo | 8</pre><p>Each sale is paired with the one store whose id equals its store_id.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "💰",
+     "h": "Revenue across three tables",
+     "t": [
+      "<p>Revenue needs quantity (sales), price (products) and store name (stores):</p><pre class=\"code sql\">SELECT st.name, SUM(s.qty * p.price) AS revenue\nFROM sales s\nJOIN stores st ON st.id = s.store_id\nJOIN products p ON p.id = s.product_id\nGROUP BY st.id ORDER BY revenue DESC;</pre><pre class=\"out\">name | revenue\nAling Nena | 650\nMang Tonyo | 496\nLola Ising | 308</pre><p>Check Aling Nena by hand: 5 × 52 + 30 × 9 + 6 × 20 = 260 + 270 + 120 = 650.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "⬅️",
+     "h": "LEFT JOIN keeps everyone",
+     "t": [
+      "<p>An inner join drops stores with no sales. A <strong>LEFT JOIN</strong> keeps every row from the left table and fills missing matches with NULL:</p><pre class=\"code sql\">SELECT st.name, COUNT(s.id) AS sales\nFROM stores st LEFT JOIN sales s ON s.store_id = st.id\nGROUP BY st.id ORDER BY st.id;</pre><pre class=\"out\">name | sales\nAling Nena | 3\nMang Tonyo | 2\nLola Ising | 2\nKuya Ben | 0</pre><p><code>COUNT(s.id)</code> counts only real matches, so Kuya Ben gets 0. The demo shows inner and left joins side by side.</p>",
+      ""
+     ],
+     "demo": "cb-sql-join"
+    },
+    {
+     "icon": "🕵️",
+     "h": "Finding what's missing",
+     "t": [
+      "<p>A LEFT JOIN plus <code>IS NULL</code> finds rows with no match, such as stores that sold nothing:</p><pre class=\"code sql\">SELECT st.name\nFROM stores st LEFT JOIN sales s ON s.store_id = st.id\nWHERE s.id IS NULL;</pre><pre class=\"out\">name\nKuya Ben</pre><p>The same pattern finds students with no submitted work or households never visited by a health worker: useful for follow-up.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "💥",
+     "h": "The missing ON trap",
+     "t": [
+      "<p>Listing two tables without a join condition pairs every row with every row, a <strong>cross join</strong>:</p><pre class=\"code sql\">SELECT COUNT(*) AS rows FROM stores, sales;</pre><pre class=\"out\">rows\n28</pre><p>4 stores × 7 sales = 28 rows, most of them meaningless. Totals computed from them are badly inflated. If a result has far more rows than expected, check every join for its ON condition.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What is Mang Tonyo's revenue? His sales: 8 rice (₱52) and 4 load (₱20).",
+      ""
+     ],
+     "ch": [
+      [
+       "₱12",
+       "₱72",
+       "₱416",
+       "₱496"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "8 × 52 + 4 × 20 = 416 + 80 = 496.",
+      ""
+     ],
+     "pk": [
+      "A) 12 is the number of items, not pesos. · B) 72 adds the two prices. · C) 416 is only the rice.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which join keeps stores that have no sales?",
+      ""
+     ],
+     "ch": [
+      [
+       "stores LEFT JOIN sales",
+       "sales JOIN stores",
+       "sales LEFT JOIN stores",
+       "stores JOIN sales"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "LEFT JOIN keeps every row of the left table, here stores.",
+      ""
+     ],
+     "pk": [
+      "B) An inner join drops stores with no sales. · C) That keeps every sale, not every store. · D) An inner join drops stores with no sales.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A query joins 4 stores and 7 sales with no ON condition. How many rows?",
+      ""
+     ],
+     "ch": [
+      [
+       "7",
+       "11",
+       "28",
+       "4"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "Every store pairs with every sale: 4 × 7 = 28.",
+      ""
+     ],
+     "pk": [
+      "A) 7 is what a correct join on store_id gives. · B) 11 = 4 + 7 adds instead of multiplying. · D) 4 is just the stores.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Write a query that lists each product's name and total revenue, most first, with ties broken by name. Predict the result from the data, and explain why the tiebreaker matters for two of the products.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I joined sales and products on p.id = s.product_id",
+      "I used SUM(s.qty * p.price) with GROUP BY p.id",
+      "I ordered by revenue DESC, then name",
+      "Rice 676, egg 378, load 200, pandesal 200: load and pandesal tie"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Join cardinality",
+     "t": [
+      "<p>Before running a join, predict the row count. Joining sales to stores on store_id gives one row per sale (7), because each sale has exactly one store. Joining stores to sales gives one row per sale too, plus one per store with no sales if it's a LEFT JOIN (7 + 1 = 8). If the count surprises you, a key is duplicated or a condition is missing.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "How many rows does <code>stores st LEFT JOIN sales s ON s.store_id = st.id</code> produce (before grouping)?",
+       ""
+      ],
+      "ch": [
+       [
+        "7",
+        "8",
+        "4",
+        "28"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "7 sales each match one store, and Kuya Ben adds 1 row with NULLs: 8.",
+       ""
+      ],
+      "pk": [
+       "A) 7 is the inner join, which drops Kuya Ben. · C) 4 is one per store, after grouping. · D) 28 is the cross join with no ON.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Compute each store's revenue by hand using the 7 sales and the prices, and check against Step 2. Then compute total revenue for all stores (it should be ₱1,454) and say which store earned the biggest share.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "Aling Nena 650, Mang Tonyo 496, Lola Ising 308",
+       "650 + 496 + 308 = 1,454",
+       "Aling Nena has the biggest share, about 44.7%",
+       "Kuya Ben earned 0"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-sql-l5",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-sql-l5",
+   "m": "cb",
+   "course": "cb-sql",
+   "n": 5,
+   "title": [
+    "Changing data safely",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>add, change and remove rows with INSERT, UPDATE and DELETE</li><li>always scope changes with WHERE</li><li>undo mistakes with a transaction</li><li>let constraints reject bad data</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "➕",
+     "h": "INSERT",
+     "t": [
+      "<p>Add a row by naming the columns. An INTEGER PRIMARY KEY you leave out gets the next free id:</p><pre class=\"code sql\">INSERT INTO stores (name, barangay) VALUES ('Ate Joy', 'Lucap');\nSELECT * FROM stores WHERE id = 5;</pre><pre class=\"out\">id | name | barangay\n5 | Ate Joy | Lucap</pre>",
+      ""
+     ]
+    },
+    {
+     "icon": "✏️",
+     "h": "UPDATE with WHERE",
+     "t": [
+      "<p><code>UPDATE</code> changes existing rows. The <code>WHERE</code> clause decides which ones:</p><pre class=\"code sql\">UPDATE products SET price = 55 WHERE name = 'rice';\nSELECT name, price FROM products WHERE id = 1;</pre><pre class=\"out\">name | price\nrice | 55</pre><p>Without WHERE, every row changes. Before running an UPDATE or DELETE, run the same WHERE as a SELECT to see exactly which rows it will touch.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "↩️",
+     "h": "Transactions",
+     "t": [
+      "<p>A <strong>transaction</strong> groups changes so they all happen or none do. <code>BEGIN</code> starts one; <code>COMMIT</code> saves it; <code>ROLLBACK</code> undoes it.</p><pre class=\"code sql\">BEGIN;\nDELETE FROM sales;\nSELECT COUNT(*) AS n FROM sales;</pre><pre class=\"out\">n\n0</pre><pre class=\"code sql\">ROLLBACK;\nSELECT COUNT(*) AS n FROM sales;</pre><pre class=\"out\">n\n7</pre><p>Oops caught in time: all 7 sales are back. Banks and e-wallets rely on transactions so money never half-moves.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🛡️",
+     "h": "Constraints say no",
+     "t": [
+      "<p>The rules from Lesson 1 reject bad data before it gets in:</p><pre class=\"code sql\">INSERT INTO products (name, price) VALUES ('sugar', 0);</pre><pre class=\"out\">Error: CHECK constraint failed: price &gt; 0</pre><pre class=\"code sql\">INSERT INTO products (name, price) VALUES ('egg', 10);</pre><pre class=\"out\">Error: UNIQUE constraint failed: products.name</pre><p>A rejected insert is a good outcome: the bug is caught at the door instead of quietly spoiling reports.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔐",
+     "h": "Foreign keys in SQLite",
+     "t": [
+      "<p>SQLite only enforces foreign keys after <code>PRAGMA foreign_keys = ON;</code> (other databases enforce them by default). With it on, a sale for a store that doesn't exist is refused:</p><pre class=\"code sql\">PRAGMA foreign_keys = ON;\nINSERT INTO sales (store_id, product_id, qty, day)\nVALUES (9, 1, 2, '2026-11-04');</pre><pre class=\"out\">Error: FOREIGN KEY constraint failed</pre><p>Turn it on at the start of every connection. Error wording can differ slightly between SQLite versions.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What does <code>UPDATE products SET price = 60;</code> do?",
+      ""
+     ],
+     "ch": [
+      [
+       "Sets every product's price to 60",
+       "Sets only rice's price to 60",
+       "Adds 60 to every product's current price",
+       "Fails, because the WHERE clause is missing"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Without WHERE, UPDATE changes every row.",
+      ""
+     ],
+     "pk": [
+      "B) Nothing in the statement mentions rice. · C) SET price = 60 replaces; it doesn't add. · D) WHERE is optional, which is exactly why this is dangerous.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "After <code>BEGIN; DELETE FROM sales WHERE store_id = 2; ROLLBACK;</code>, how many sales rows are there?",
+      ""
+     ],
+     "ch": [
+      [
+       "5",
+       "7",
+       "2",
+       "0"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "ROLLBACK undoes everything since BEGIN, so all 7 rows remain.",
+      ""
+     ],
+     "pk": [
+      "A) 5 would remain only if the delete were committed. · C) 2 is how many rows the delete would remove. · D) Only store 2's rows were targeted, and the rollback restored them anyway.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Why might a database reject <code>INSERT INTO products (name, price) VALUES ('load', 25);</code>?",
+      ""
+     ],
+     "ch": [
+      [
+       "25 is too high a price for this table",
+       "The id value must always be typed by hand",
+       "'load' exists and names are UNIQUE",
+       "Text values must be in double quotes"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "name is declared UNIQUE, and 'load' is already in the table.",
+      ""
+     ],
+     "pk": [
+      "A) CHECK only requires price > 0. · B) INTEGER PRIMARY KEY fills itself in. · D) SQL text values use single quotes.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>You must raise the price of egg from ₱9 to ₱10. Write the exact safe sequence of statements you'd run, including how you'd check which rows will change and how you'd undo it if something looks wrong.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I first ran SELECT ... WHERE name = 'egg' to preview",
+      "I used BEGIN before the UPDATE",
+      "My UPDATE has WHERE name = 'egg'",
+      "I checked the result, then COMMIT (or ROLLBACK if wrong)"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "ACID",
+     "t": [
+      "<p>Database transactions promise <strong>ACID</strong>: <strong>A</strong>tomic (all or nothing), <strong>C</strong>onsistent (constraints hold before and after), <strong>I</strong>solated (two transactions at once don't see each other's half-done work), and <strong>D</strong>urable (once committed, it survives a crash or brownout). That last one matters on Pangasinan's power grid during typhoon season.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A brownout hits halfway through a transaction that moves stock between two stores. After restart, what does a correct database show?",
+       ""
+      ],
+      "ch": [
+       [
+        "Only the first store's change",
+        "Both changes, finished automatically",
+        "A random mix of the two changes",
+        "Neither change, as if it never ran"
+       ],
+       []
+      ],
+      "a": 3,
+      "why": [
+       "Atomicity: an uncommitted transaction is rolled back completely.",
+       ""
+      ],
+      "pk": [
+       "A) Half-done work is exactly what atomicity prevents. · B) Uncommitted work isn't finished for you. · C) Recovery is predictable, not random.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Write a transaction that moves 5 eggs of stock from store 1 to store 3 in a made-up stock table (columns store_id, product_id, qty). Include a CHECK that would stop stock from going negative, and say what happens if store 1 has only 3 eggs.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "Two UPDATEs inside BEGIN ... COMMIT",
+       "Each UPDATE has a WHERE on store_id and product_id",
+       "CHECK (qty >= 0) on the stock column",
+       "With only 3 eggs, the first UPDATE fails and I ROLLBACK"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-sql-l6",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-sql-l6",
+   "m": "cb",
+   "course": "cb-sql",
+   "n": 6,
+   "title": [
+    "Indexes, NULLs and SQL from Python",
+    ""
+   ],
+   "min": "18",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>read EXPLAIN QUERY PLAN and add an index</li><li>explain an index with binary search</li><li>handle NULL with IS NULL</li><li>run SQL from Python safely with placeholders</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📇",
+     "h": "Indexes",
+     "t": [
+      "<p>Without help, finding rows for one day means checking every row: a <strong>scan</strong>, O(<em>n</em>). An <strong>index</strong> keeps a sorted copy of a column with pointers to the rows, so the database can search it like binary search (Algorithms and complexity): O(log <em>n</em>).</p><pre class=\"code sql\">EXPLAIN QUERY PLAN\nSELECT * FROM sales WHERE day = '2026-11-03';</pre><pre class=\"out\">SCAN sales</pre><pre class=\"code sql\">CREATE INDEX idx_sales_day ON sales(day);\nEXPLAIN QUERY PLAN\nSELECT * FROM sales WHERE day = '2026-11-03';</pre><pre class=\"out\">SEARCH sales USING INDEX idx_sales_day (day=?)</pre>",
+      ""
+     ]
+    },
+    {
+     "icon": "⚖️",
+     "h": "Index tradeoffs",
+     "t": [
+      "<p>Indexes speed up reads but cost space and slow down writes, because every INSERT and UPDATE must also update the index. Index the columns you search or join on often (like store_id and day), not every column.</p><p>With 7 rows, a scan is instant. With 10 million sales, a scan reads 10 million rows; an index search needs about 24 steps, since 2²⁴ is just over 16 million.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🕳️",
+     "h": "NULL is not a value",
+     "t": [
+      "<p>NULL means unknown, so comparing with it gives unknown, not true. <code>= NULL</code> never matches; use <code>IS NULL</code>:</p><pre class=\"code sql\">UPDATE stores SET barangay = NULL WHERE id = 4;\nSELECT COUNT(*) AS eq,\n  (SELECT COUNT(*) FROM stores WHERE barangay IS NULL) AS is_null\nFROM stores WHERE barangay = NULL;</pre><pre class=\"out\">eq | is_null\n0 | 1</pre><p>This <strong>three-valued logic</strong> (true, false, unknown) trips up even experienced programmers.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🐍",
+     "h": "SQL from Python",
+     "t": [
+      "<p>Python's built-in <code>sqlite3</code> module runs SQL. Always pass values with <code>?</code> <strong>placeholders</strong>; the database treats them strictly as data:</p><pre class=\"code\">import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE stores (id INTEGER PRIMARY KEY, name TEXT)\")\ncon.execute(\"INSERT INTO stores (name) VALUES (?)\", (\"Nena's Store\",))\nrow = con.execute(\"SELECT id, name FROM stores WHERE name = ?\",\n                  (\"Nena's Store\",)).fetchone()\nprint(row)</pre><pre class=\"out\">(1, \"Nena's Store\")</pre><p>The apostrophe in Nena's is stored safely as ordinary text.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🛡️",
+     "h": "Never glue text into SQL",
+     "t": [
+      "<p>Building a query by joining strings with user input, for example <code>\"... WHERE name = '\" + name + \"'\"</code>, breaks on ordinary names with apostrophes and lets crafted input change what the query does. That weakness is called <strong>SQL injection</strong>, and it is behind many real data leaks.</p><p>The defense is simple and complete for values: use placeholders every time, give each app account only the permissions it needs, and validate input. Defending AI systems goes further into secure design.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "EXPLAIN QUERY PLAN shows \"SCAN sales\" for a query on store_id. What does that mean?",
+      ""
+     ],
+     "ch": [
+      [
+       "It found the matching rows using an index",
+       "It reads every row to find matches",
+       "The query has a syntax error in it",
+       "The sales table must be empty right now"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "SCAN means a full pass over the table: O(n).",
+      ""
+     ],
+     "pk": [
+      "A) Index use shows as SEARCH ... USING INDEX. · C) A syntax error would stop the query; the plan ran. · D) A plan describes how, not how many rows exist.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which condition finds stores whose barangay is unknown?",
+      ""
+     ],
+     "ch": [
+      [
+       "WHERE barangay = NULL",
+       "WHERE barangay = ''",
+       "WHERE barangay IS NULL",
+       "WHERE barangay = 'NULL'"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "NULL compared with = is unknown, never true. IS NULL tests for it.",
+      ""
+     ],
+     "pk": [
+      "A) = NULL never matches any row. · B) '' is an empty string, a real (known) value. · D) 'NULL' is a four-letter word, not a missing value.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "What's the safe way to look up a store name typed by a user in Python?",
+      ""
+     ],
+     "ch": [
+      [
+       "Add quotes around it with +",
+       "Pass it with a ? placeholder",
+       "Remove all spaces from the text first",
+       "Convert it to uppercase first"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Placeholders send the value as data, so it can never change the SQL itself.",
+      ""
+     ],
+     "pk": [
+      "A) Gluing text into SQL is how injection happens. · C) Removing spaces doesn't stop malicious or broken input. · D) Uppercase doesn't make text safe.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>A classmate's attendance app builds SQL by joining strings with student names, and it crashes for a student named D'Souza. Explain why, what bigger risk the same mistake creates, and show the safe version of the lookup line in Python.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said the apostrophe ends the SQL text early",
+      "I named the risk: SQL injection, input changing the query",
+      "My fix uses a ? placeholder with a tuple of values",
+      "I didn't write any attack example, only the defense"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Composite indexes",
+     "t": [
+      "<p>An index can cover several columns, like (store_id, day). It's sorted by store_id first, then day, like a phone book sorted by surname then first name. It speeds up queries filtering on store_id alone, or store_id and day together, but not day alone. Choose column order based on how you actually query.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "With 1,000,000 sales and an index on day, about how many steps does a lookup need?",
+       ""
+      ],
+      "ch": [
+       [
+        "About 1,000,000",
+        "About 500,000",
+        "About 20",
+        "About 1,000"
+       ],
+       []
+      ],
+      "a": 2,
+      "why": [
+       "Like binary search: 2²⁰ is just over a million, so about 20 steps.",
+       ""
+      ],
+      "pk": [
+       "A) That's a full scan, without an index. · B) That's an average linear search. · D) 1,000 = √1,000,000 isn't how indexes work.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper, then lab)",
+     "t": [
+      "<p>On paper, write the Python lines that add a sale with placeholders for store_id, product_id, qty and day. Lab path: run it against an in-memory database, then query it back with a placeholder.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My INSERT has four ? placeholders",
+       "I passed a tuple of four values",
+       "My SELECT uses WHERE ... = ?",
+       "I turned on PRAGMA foreign_keys = ON first"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "sim.html?id=cb-sql-sim",
+    "label": "Try the sim"
+   }
+  }
+ ],
+ "unit": {
+  "id": "cb-sql-unit",
+  "m": "cb",
+  "course": "cb-sql",
+  "title": [
+   "Databases and SQL: unit test (10 questions)",
+   ""
+  ],
+  "pass": 8,
+  "intro": [
+   "<p>There are 10 questions about the made-up store database from the lessons. Each has four choices and one right answer. You pass with 8 right.</p>",
+   ""
+  ],
+  "qs": [
+   {
+    "q": [
+     "Which column is the primary key of the products table?",
+     ""
+    ],
+    "ch": [
+     [
+      "name",
+      "price",
+      "store_id",
+      "id"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "id INTEGER PRIMARY KEY.<br><span class='deep-pk'>Why not the others: A) name is UNIQUE but not the primary key. · B) Prices can repeat. · C) store_id is in the sales table.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "How many rows does <code>SELECT name FROM products WHERE price &gt; 10;</code> return?",
+     ""
+    ],
+    "ch": [
+     [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "Rice (52) and load (20).<br><span class='deep-pk'>Why not the others: A) Load (20) also qualifies. · B) Egg (9) and pandesal (5) don't. · D) Only 2 of the 4 qualify.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "What does <code>SELECT price FROM products ORDER BY price LIMIT 1;</code> return?",
+     ""
+    ],
+    "ch": [
+     [
+      "52",
+      "9",
+      "20",
+      "5"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "The cheapest price: pandesal's ₱5.<br><span class='deep-pk'>Why not the others: A) 52 is the highest price. · B) 9 is the second cheapest. · C) 20 is the second highest.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "What does <code>SELECT SUM(qty) FROM sales WHERE store_id = 3;</code> return?",
+     ""
+    ],
+    "ch": [
+     [
+      "2",
+      "52",
+      "40",
+      "105"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "Lola Ising sold 40 + 12 = 52 items.<br><span class='deep-pk'>Why not the others: A) 2 is her number of sales rows. · C) 40 is just her biggest sale. · D) 105 is everyone's total.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "Which clause filters groups after aggregation?",
+     ""
+    ],
+    "ch": [
+     [
+      "WHERE",
+      "HAVING",
+      "ORDER BY",
+      "LIMIT"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "HAVING runs after GROUP BY.<br><span class='deep-pk'>Why not the others: A) WHERE filters rows before grouping. · C) ORDER BY sorts. · D) LIMIT cuts the row count.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "What is Lola Ising's revenue? 40 pandesal (₱5) and 12 egg (₱9).",
+     ""
+    ],
+    "ch": [
+     [
+      "₱308",
+      "₱52",
+      "₱14",
+      "₱200"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "40 × 5 + 12 × 9 = 200 + 108 = 308.<br><span class='deep-pk'>Why not the others: B) 52 is items, not pesos. · C) 14 adds the prices. · D) 200 is only the pandesal.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "Which query lists every store, even ones with no sales?",
+     ""
+    ],
+    "ch": [
+     [
+      "stores LEFT JOIN sales",
+      "stores JOIN sales",
+      "sales JOIN stores",
+      "sales LEFT JOIN stores"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "LEFT JOIN keeps all rows of the left table.<br><span class='deep-pk'>Why not the others: B) Inner joins drop unmatched stores. · C) Inner joins drop unmatched stores. · D) That keeps all sales, not all stores.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "What happens after <code>BEGIN; UPDATE products SET price = 1; ROLLBACK;</code>?",
+     ""
+    ],
+    "ch": [
+     [
+      "Every price is 1",
+      "Prices are unchanged",
+      "Only the first price is 1",
+      "The table is emptied"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "ROLLBACK undoes the update.<br><span class='deep-pk'>Why not the others: A) That would need COMMIT. · C) UPDATE without WHERE touches every row, but it was rolled back. · D) UPDATE never deletes rows.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 5
+   },
+   {
+    "q": [
+     "Which finds rows where barangay is missing?",
+     ""
+    ],
+    "ch": [
+     [
+      "barangay IS NULL",
+      "barangay = NULL",
+      "barangay = 'NULL'",
+      "barangay = ''"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "Only IS NULL tests for a missing value.<br><span class='deep-pk'>Why not the others: B) = NULL never matches. · C) 'NULL' in quotes is ordinary text. · D) '' is an empty string, a value.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 6
+   },
+   {
+    "q": [
+     "Why add an index on sales(day)?",
+     ""
+    ],
+    "ch": [
+     [
+      "It makes every INSERT into sales faster",
+      "It frees up storage space in the database",
+      "Day lookups become searches, not scans",
+      "It sorts all SELECT output by day for you"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "With an index, filtering by day can use a binary-search-like lookup instead of reading every row.<br><span class='deep-pk'>Why not the others: A) Inserts get slightly slower: the index must be updated too. · B) Indexes take extra space. · D) Output order still needs ORDER BY.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 6
+   }
+  ]
+ },
+ "sim": {
+  "title": "Fix the sari-sari sales reports",
+  "title_fil": "",
+  "badge": "Query Doctor",
+  "badge_fil": "",
+  "after": "You fixed a revenue sum, a missing ON, a WHERE that needed HAVING, a store that vanished from a join, an = NULL, a runaway UPDATE, text glued into SQL and a slow scan.",
+  "bridge": true,
+  "course": "cb-sql",
+  "ui": {
+   "kind": "lab-panel",
+   "tapOnly": true,
+   "panels": [
+    {
+     "title": "Revenue report",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "SQL",
+       "SELECT SUM(qty) AS revenue FROM sales"
+      ],
+      [
+       "Result",
+       "revenue"
+      ],
+      [
+       "",
+       "105"
+      ]
+     ]
+    },
+    {
+     "title": "Store report rows",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "SQL",
+       "SELECT COUNT(*) AS rows FROM stores, sales"
+      ],
+      [
+       "Result",
+       "rows"
+      ],
+      [
+       "",
+       "28"
+      ]
+     ]
+    },
+    {
+     "title": "Busy stores",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "SQL",
+       "SELECT store_id, SUM(qty) AS items FROM sales WHERE SUM(qty) > 20 GROUP BY store_id"
+      ],
+      [
+       "Result",
+       "Error: misuse of aggregate: SUM()"
+      ]
+     ]
+    },
+    {
+     "title": "Monthly store list",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "SQL",
+       "SELECT st.name, COUNT(*) AS sales FROM stores st JOIN sales s ON s.store_id = st.id GROUP BY st.id ORDER BY st.id"
+      ],
+      [
+       "Result",
+       "name | sales"
+      ],
+      [
+       "",
+       "Aling Nena | 3"
+      ],
+      [
+       "",
+       "Mang Tonyo | 2"
+      ],
+      [
+       "",
+       "Lola Ising | 2"
+      ]
+     ]
+    },
+    {
+     "title": "Cleanup check",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Setup",
+       "UPDATE stores SET barangay = NULL WHERE id = 4"
+      ],
+      [
+       "SQL",
+       "SELECT COUNT(*) AS n FROM stores WHERE barangay = NULL"
+      ],
+      [
+       "Result",
+       "n"
+      ],
+      [
+       "",
+       "0"
+      ]
+     ]
+    },
+    {
+     "title": "Price change gone wrong",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "SQL",
+       "BEGIN; UPDATE products SET price = 60; SELECT name, price FROM products ORDER BY id"
+      ],
+      [
+       "Result",
+       "name | price"
+      ],
+      [
+       "",
+       "rice | 60"
+      ],
+      [
+       "",
+       "egg | 60"
+      ],
+      [
+       "",
+       "load | 60"
+      ],
+      [
+       "",
+       "pandesal | 60"
+      ]
+     ]
+    },
+    {
+     "title": "Search box log",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Python",
+       "name = \"Nena's Store\""
+      ],
+      [
+       "Python",
+       "con.execute(\"SELECT id FROM stores WHERE name = '\" + name + \"'\")"
+      ],
+      [
+       "Result",
+       "Error: near \"s\": syntax error"
+      ]
+     ]
+    },
+    {
+     "title": "Daily report plan",
+     "cols": [
+      "Label",
+      "Text"
+     ],
+     "rows": [
+      [
+       "SQL",
+       "EXPLAIN QUERY PLAN SELECT * FROM sales WHERE day = '2026-11-03'"
+      ],
+      [
+       "Result",
+       "SCAN sales"
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "q": "The weekly report says total revenue is 105 pesos. The owners know it's much more. What's wrong?",
+    "choices": [
+     "It sums quantities, not qty × price",
+     "SUM can't add up more than 100 rows at once",
+     "The sales table is missing several rows"
+    ],
+    "a": 0,
+    "hints": [
+     "What does qty measure?",
+     "Lesson 4: revenue across tables."
+    ],
+    "explain": "105 is the number of items sold. Revenue needs each qty times its product's price: the joined query gives 1,454.",
+    "why": [
+     "",
+     "SUM adds any number of rows.",
+     "All 7 sales are there; the formula is wrong."
+    ]
+   },
+   {
+    "q": "A per-store report returns 28 rows for 7 sales. The query is shown. What's the bug?",
+    "choices": [
+     "The join has no ON condition",
+     "COUNT(*) double-counts every row",
+     "There really are 28 sales, not 7"
+    ],
+    "a": 0,
+    "hints": [
+     "4 stores × 7 sales = ?",
+     "Lesson 4: the missing ON trap."
+    ],
+    "explain": "FROM stores, sales without a condition pairs every store with every sale. Join ON s.store_id = st.id.",
+    "why": [
+     "",
+     "COUNT(*) counts the rows it's given, correctly; the rows are wrong.",
+     "The sales table has 7 rows."
+    ]
+   },
+   {
+    "q": "A query to list stores that sold more than 20 items fails with the error shown. What's the fix?",
+    "choices": [
+     "Use COUNT(qty) instead of SUM(qty)",
+     "Move the condition to HAVING",
+     "Put the WHERE clause after GROUP BY"
+    ],
+    "a": 1,
+    "hints": [
+     "When does WHERE run, before or after grouping?",
+     "Lesson 3: HAVING versus WHERE."
+    ],
+    "explain": "WHERE filters rows before groups exist, so it can't use SUM. GROUP BY store_id HAVING SUM(qty) > 20 works.",
+    "why": [
+     "COUNT is also an aggregate; same error.",
+     "",
+     "WHERE must come before GROUP BY, and it still can't use aggregates."
+    ]
+   },
+   {
+    "q": "The store list in the monthly report only shows 3 stores, but the association has 4. What's wrong?",
+    "choices": [
+     "Kuya Ben's store row was deleted",
+     "Use LEFT JOIN to keep Kuya Ben",
+     "GROUP BY quietly removes one store"
+    ],
+    "a": 1,
+    "hints": [
+     "Does Kuya Ben have any sales?",
+     "Lesson 4: LEFT JOIN keeps everyone."
+    ],
+    "explain": "Kuya Ben has no sales, so the inner join finds no match for him. stores LEFT JOIN sales keeps him with 0 sales.",
+    "why": [
+     "He's still in the stores table.",
+     "",
+     "Groups only form from rows that exist after the join."
+    ]
+   },
+   {
+    "q": "Kuya Ben's barangay was erased (set to NULL). A cleanup query looking for stores with no barangay returns 0. What's the fix?",
+    "choices": [
+     "Use = 'NULL' with quotes around it",
+     "Use COUNT(barangay) instead of COUNT(*)",
+     "Use IS NULL instead of = NULL"
+    ],
+    "a": 2,
+    "hints": [
+     "What is NULL = NULL?",
+     "Lesson 6: three-valued logic."
+    ],
+    "explain": "Any comparison with NULL is unknown, so = NULL matches nothing. WHERE barangay IS NULL finds Kuya Ben.",
+    "why": [
+     "'NULL' is a text value, not a missing one.",
+     "COUNT(barangay) skips NULLs, so it counts the wrong rows.",
+     ""
+    ]
+   },
+   {
+    "q": "Someone meant to raise rice to ₱60 but every price became 60. Luckily they ran it inside BEGIN. What now?",
+    "choices": [
+     "COMMIT, then fix each price by hand",
+     "DELETE the products table and retype it",
+     "ROLLBACK, then UPDATE with a WHERE"
+    ],
+    "a": 2,
+    "hints": [
+     "Has anything been saved yet?",
+     "Lesson 5: transactions."
+    ],
+    "explain": "ROLLBACK restores the old prices. Then run UPDATE products SET price = 60 WHERE name = 'rice', checking with a SELECT first.",
+    "why": [
+     "Committing makes the mistake permanent and the hand fixes error-prone.",
+     "Deleting loses data that ROLLBACK can save in one step.",
+     ""
+    ]
+   },
+   {
+    "q": "A search box crashes when someone types the store name Nena's Store. The code glues the name into the SQL text. What's the right fix?",
+    "choices": [
+     "Remove apostrophes from all names",
+     "Pass the name with a ? placeholder",
+     "Wrap the whole query in try/except"
+    ],
+    "a": 1,
+    "hints": [
+     "Where does the apostrophe end up in the SQL?",
+     "Lesson 6: never glue text into SQL."
+    ],
+    "explain": "The apostrophe ends the SQL string early, so the query breaks. Placeholders keep any name as plain data, and also block SQL injection.",
+    "why": [
+     "Real names have apostrophes; changing people's names isn't a fix.",
+     "",
+     "Hiding the error leaves the query unsafe."
+    ]
+   },
+   {
+    "q": "The daily report runs slowly on the full year of data. The query plan is shown. What will help most?",
+    "choices": [
+     "Create an index on sales(day)",
+     "Use SELECT * instead of columns",
+     "Add ORDER BY day to the query"
+    ],
+    "a": 0,
+    "hints": [
+     "What does SCAN mean?",
+     "Lesson 6: indexes."
+    ],
+    "explain": "SCAN reads every row. CREATE INDEX idx_sales_day ON sales(day) turns it into SEARCH sales USING INDEX, an O(log n) lookup.",
+    "why": [
+     "",
+     "Selecting more columns does more work, not less.",
+     "Sorting adds work; it doesn't help find rows."
+    ]
+   }
+  ]
+ },
+ "capstone": {
+  "id": "cb-sql-cap",
+  "m": "cb",
+  "course": "cb-sql",
+  "title": [
+   "Capstone: design and query a small school database",
+   ""
+  ],
+  "sec": [
+   {
+    "h": "What you will do",
+    "t": [
+     "<p>Design a database for a harmless school activity (a book exchange, club attendance, or a tree-planting log). Create 2 or 3 linked tables with keys and constraints, add made-up data, and answer five real questions with SQL. Use no real student names or personal data.</p>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Pick a path",
+    "t": [
+     "",
+     ""
+    ],
+    "sub": [
+     {
+      "h": "Paper path",
+      "t": [
+       "<p>Write the CREATE TABLE statements and 10 to 15 rows of data on paper. Write five queries and work out each result by hand, showing the rows a join or GROUP BY produces.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Phone path",
+      "t": [
+       "<p>Keep each table as a sheet in a phone spreadsheet. Write the SQL on paper, then check each result with spreadsheet filters and totals.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Lab path",
+      "t": [
+       "<p>Build the database in SQLite from Python with sqlite3, turn on foreign keys, and run all five queries with placeholders where values come from variables. Show one constraint rejecting bad data.</p>",
+       ""
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Deliverables",
+    "t": [
+     "<ul><li>Your schema with keys and at least three constraints</li><li>Your made-up data (10 or more rows)</li><li>Five queries: one WHERE, one GROUP BY with HAVING, one inner join, one LEFT JOIN, one aggregate across a join</li><li>Each query's result, by hand or from the computer</li><li>A paragraph on one design choice and one safety habit</li></ul>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Scorecard (20 points, pass at 14)",
+    "t": [
+     "<table><tr><th>Part</th><th>Points</th></tr><tr><td>Schema has sensible keys and constraints</td><td>4</td></tr><tr><td>Queries are correct and readable</td><td>4</td></tr><tr><td>Results are correct</td><td>4</td></tr><tr><td>Joins and grouping are used appropriately</td><td>4</td></tr><tr><td>Design and safety paragraph is specific</td><td>4</td></tr></table>",
+     ""
+    ],
+    "sub": []
+   }
+  ],
+  "next": {
+   "href": "practice.html?id=cb-sql-unit",
+   "label": "Unit test"
+  }
+ },
+ "teacher": {
+  "title": "Databases and SQL",
+  "lessons": [
+   {
+    "goal": "Students read and design simple relational schemas with keys and constraints, and explain normalization.",
+    "answers": "<p><strong>Written:</strong> books(id, title NOT NULL), borrowers(id, name NOT NULL), checkouts(id, book_id → books, borrower_id → borrowers, due TEXT NOT NULL). <strong>Deeper:</strong> 1 row. <strong>Hands-on:</strong> sale 1 is Aling Nena's rice; sale 3 is Mang Tonyo's rice.</p>",
+    "mistakes": [
+     "Using a name as a primary key",
+     "Copying the same fact into many rows",
+     "Forgetting NOT NULL on required columns"
+    ],
+    "ext": "Explain first, second and third normal form with a small example table that violates each.",
+    "read": [
+     {
+      "t": "SQLite documentation: CREATE TABLE",
+      "u": "https://www.sqlite.org/lang_createtable.html"
+     },
+     {
+      "t": "Stanford Online (free): Databases courses by Jennifer Widom",
+      "u": "https://www.edx.org/certificates/professional-certificate/stanfordonline-databases"
+     }
+    ]
+   },
+   {
+    "goal": "Students write SELECT queries with filtering, pattern matching, sorting and limits, and never rely on unordered results.",
+    "answers": "<p><strong>Written:</strong> rice, load; Aling Nena, Lola Ising; quantities 40, 30, 12. <strong>Deeper:</strong> ORDER BY price DESC, name. <strong>Hands-on:</strong> (3, 40), (1, 30), (3, 12), (2, 8).</p>",
+    "mistakes": [
+     "Using double quotes for text values",
+     "Expecting a particular order without ORDER BY",
+     "Putting LIMIT before ORDER BY"
+    ],
+    "ext": "Use LIKE and the _ wildcard to find names with exactly 5 letters, and explain how SQLite's case rules differ for non-English letters.",
+    "read": [
+     {
+      "t": "SQLite documentation: SELECT",
+      "u": "https://www.sqlite.org/lang_select.html"
+     },
+     {
+      "t": "SQLBolt: interactive SQL lessons (free)",
+      "u": "https://sqlbolt.com/"
+     }
+    ]
+   },
+   {
+    "goal": "Students summarize data with aggregates and GROUP BY, use HAVING correctly, and account for NULLs.",
+    "answers": "<p><strong>Written:</strong> SELECT store_id, COUNT(*) AS n, MAX(qty) FROM sales GROUP BY store_id HAVING COUNT(*) >= 3; gives 1 | 3 | 30. <strong>Deeper:</strong> 58. <strong>Hands-on:</strong> products 1, 2 and 4 remain.</p>",
+    "mistakes": [
+     "Putting aggregates in WHERE",
+     "Assuming groups appear for rows that don't exist",
+     "Treating NULL as 0"
+    ],
+    "ext": "Compute, in one query, each store's share of total quantity using a subquery for the overall SUM.",
+    "read": [
+     {
+      "t": "SQLite documentation: Built-in Aggregate Functions",
+      "u": "https://www.sqlite.org/lang_aggfunc.html"
+     },
+     {
+      "t": "SQLBolt: lessons on aggregates and GROUP BY (free)",
+      "u": "https://sqlbolt.com/"
+     }
+    ]
+   },
+   {
+    "goal": "Students write inner and left joins, compute values across tables, and catch missing join conditions by predicting row counts.",
+    "answers": "<p><strong>Written:</strong> rice 676, egg 378, load 200, pandesal 200; without a tiebreaker the last two can swap. <strong>Deeper:</strong> 8. <strong>Hands-on:</strong> total ₱1,454; Aling Nena about 44.7%.</p>",
+    "mistakes": [
+     "Forgetting the ON condition",
+     "Using an inner join when every row must appear",
+     "Counting NULL matches with COUNT(*) instead of COUNT(column)"
+    ],
+    "ext": "Write the revenue-per-store query so Kuya Ben appears with 0 revenue, using LEFT JOINs and COALESCE.",
+    "read": [
+     {
+      "t": "SQLite documentation: SELECT (join operators)",
+      "u": "https://www.sqlite.org/lang_select.html"
+     },
+     {
+      "t": "SQLBolt: lessons on joins (free)",
+      "u": "https://sqlbolt.com/"
+     }
+    ]
+   },
+   {
+    "goal": "Students change data with scoped WHERE clauses, use transactions to protect against mistakes, and rely on constraints.",
+    "answers": "<p><strong>Written:</strong> SELECT preview; BEGIN; UPDATE products SET price = 10 WHERE name = 'egg'; SELECT to check; COMMIT. <strong>Deeper:</strong> neither change. <strong>Hands-on:</strong> the CHECK rejects the negative stock and the transaction is rolled back.</p>",
+    "mistakes": [
+     "UPDATE or DELETE without WHERE",
+     "Forgetting PRAGMA foreign_keys = ON in SQLite",
+     "Treating a constraint error as a bug in the database"
+    ],
+    "ext": "Explain why two people withdrawing from the same e-wallet at the same moment needs isolation, using a step-by-step timeline.",
+    "read": [
+     {
+      "t": "SQLite documentation: Transactions",
+      "u": "https://www.sqlite.org/lang_transaction.html"
+     },
+     {
+      "t": "SQLite documentation: Foreign Key Support",
+      "u": "https://www.sqlite.org/foreignkeys.html"
+     }
+    ]
+   },
+   {
+    "goal": "Students read query plans, add sensible indexes, handle NULL correctly, and use placeholders as the default for any SQL from code.",
+    "answers": "<p><strong>Written:</strong> the apostrophe ends the SQL string; the same flaw enables SQL injection; fix: con.execute(\"SELECT * FROM students WHERE name = ?\", (name,)). <strong>Deeper:</strong> about 20. <strong>Hands-on:</strong> four placeholders and a 4-tuple.</p>",
+    "mistakes": [
+     "Writing = NULL",
+     "Indexing every column",
+     "Building SQL with + and user text"
+    ],
+    "ext": "Explain how a B-tree index differs from a sorted array for inserts, and why databases prefer B-trees.",
+    "read": [
+     {
+      "t": "SQLite documentation: EXPLAIN QUERY PLAN",
+      "u": "https://www.sqlite.org/eqp.html"
+     },
+     {
+      "t": "OWASP SQL Injection Prevention Cheat Sheet (defenses)",
+      "u": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+     }
+    ]
+   }
+  ]
+ }
+}

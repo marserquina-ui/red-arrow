@@ -1,4 +1,4 @@
-/* Red Arrow Hub: Home page (about.html only). Loaded after v2.js; v2.js passes in its helpers.
+/* Red Arrow Hub: Home page (index.html; about.html is the same page). Loaded after v2.js; v2.js passes in its helpers.
    v35: redesign from Mariano's mockup. All art is inline SVG themed by home.css variables (no image requests).
    Counts come from data.js (D) at runtime; Careers facts mirror careers.js (checked November 2026; see v35 notes).
    FIL strings: DRAFT (NATIVE-SPEAKER-REVIEW A26). */
@@ -23,7 +23,7 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
    h("p",{class:"hm-kicker",text:T("Red Arrow High School · San Nicolas, Pangasinan · Since 1946","Red Arrow High School · San Nicolas, Pangasinan · Mula 1946")}),
    h("h1",{},[T("Learn AI, cyber and IT. Free, on your phone, ","Matuto ng AI, cyber at IT. Libre, sa phone mo, "),h("span",{class:"hm-acc",text:T("even offline.","kahit offline.")})]),
    h("p",{class:"hm-lead",text:T("Short lessons, hands-on simulations and quizzes made for Red Arrow High School students.","Maiikling aralin, simulation at quiz na ginawa para sa mga estudyante ng Red Arrow High School.")}),
-   h("div",{class:"hm-actions"},[startBtn(),h("a",{class:"btn btn-outline",href:"index.html",text:T("See all courses","Tingnan ang lahat ng kurso")})]),
+   h("div",{class:"hm-actions"},[startBtn(),h("a",{class:"btn btn-outline",href:"learn.html",text:T("See all courses","Tingnan ang lahat ng kurso")})]),
    h("ul",{class:"hm-stats","aria-label":T("What's inside","Ano ang laman")},[
     h("li",{text:nL+" "+T(nL===1?"lesson":"lessons","na aralin")}),
     h("li",{text:D.modules.length+" "+T(D.modules.length===1?"course":"courses","kurso")}),
@@ -52,7 +52,7 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
  var cards=h("div",{class:"hm-courses"});
  courses.forEach(function(c){var mod=modOf(c[0]);if(!mod)return;
   cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-"+c[0]),h("h3",{text:mod.title||c[1]}),h("p",{text:T(c[2],c[3])}),
-   h("a",{class:"btn btn-outline",href:"index.html?course="+c[0],text:T("Start the course","Simulan ang kurso")}),
+   h("a",{class:"btn btn-outline",href:"learn.html?course="+c[0],text:T("Start the course","Simulan ang kurso")}),
    D.sims[c[4]]?h("a",{class:"hm-try",href:"sim.html?id="+c[4],text:T(c[5],c[6])}):""]))});
  /* ---- how it works + badges ---- */
  var steps=h("ol",{class:"hm-steps"});

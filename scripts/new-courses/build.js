@@ -46,7 +46,7 @@ function buildCourse(c) {
   var pl = positions(lq.length, 4, r), pd = positions(dq.length, 4, r), pu = positions(c.unit.qs.length, 4, r), ps = positions(c.sim.steps.length, 3, r);
   var li = 0;
   function mcq(q, a) { var p = place(q, a, 4); return { q: E(q.q), ch: [p.ch, []], a: p.a, why: E(q.why), pk: E(p.pk) }; }
-  function href(n) { return n <= 6 ? "lesson.html?id=" + id + "-l" + n : n === 7 ? "sim.html?id=" + id + "-sim" : n === 8 ? "practice.html?id=" + id + "-cap" : n === 9 ? "practice.html?id=" + id + "-unit" : "index.html?course=college-bridge"; }
+  function href(n) { return n <= 6 ? "lesson.html?id=" + id + "-l" + n : n === 7 ? "sim.html?id=" + id + "-sim" : n === 8 ? "practice.html?id=" + id + "-cap" : n === 9 ? "practice.html?id=" + id + "-unit" : "learn.html?course=college-bridge"; }
   var nextLabel = { 7: "Try the sim", 8: "Capstone", 9: "Unit test", 10: "Back to College Bridge" };
   c.lessons.forEach(function (L, k) {
     var n = k + 1, lid = id + "-l" + n;
