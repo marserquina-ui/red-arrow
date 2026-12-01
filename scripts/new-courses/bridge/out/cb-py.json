@@ -1,0 +1,2065 @@
+{
+ "id": "cb-py",
+ "title": "Python foundations",
+ "group": "Programming with Python",
+ "lessons": [
+  {
+   "id": "cb-py-l1",
+   "m": "cb",
+   "course": "cb-py",
+   "n": 1,
+   "title": [
+    "Values, types and variables",
+    ""
+   ],
+   "min": "16",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>Red Arrow College Bridge · Programming with Python.</strong> College-level, in English. Paper is enough: every lesson works with a notebook and a basic calculator. Read slowly, work every example yourself, and check your numbers before you look at the answer.</p>",
+     ""
+    ],
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>name Python's basic types: int, float, str and bool</li><li>trace assignments in a variable table</li><li>use /, //, % and ** correctly</li><li>explain why 0.1 + 0.2 isn't exactly 0.3</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🐍",
+     "h": "Programs on paper",
+     "t": [
+      "<p>A <strong>program</strong> is a list of instructions run top to bottom. Python is a popular first language in Philippine college IT and CS programs and in AI work. You don't need a computer to learn its rules: <strong>tracing</strong> means running code by hand, line by line, writing down every value. Lab path students can type each example into Python to check.</p><p>Every value has a <strong>type</strong>:</p><pre class=\"code\">print(type(13), type(13.0))\nprint(type(\"13\"), type(True))</pre><pre class=\"out\">&lt;class 'int'&gt; &lt;class 'float'&gt;\n&lt;class 'str'&gt; &lt;class 'bool'&gt;</pre>",
+      ""
+     ]
+    },
+    {
+     "icon": "📦",
+     "h": "Variables and assignment",
+     "t": [
+      "<p>A <strong>variable</strong> is a name that refers to a value. The <code>=</code> sign means \"make this name refer to this value,\" not \"is equal to.\" The right side is worked out first.</p><pre class=\"code\">load = 50\nload = load - 18\nprint(load)</pre><pre class=\"out\">32</pre><p>Trace it in a table: after line 1, load is 50; line 2 computes 50 − 18 and rebinds load to 32. Names are case-sensitive: <code>Load</code> is a different variable.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "➗",
+     "h": "Arithmetic operators",
+     "t": [
+      "<p><code>/</code> always gives a float. <code>//</code> is <strong>floor division</strong> and <code>%</code> is the <strong>remainder</strong>. <code>**</code> is a power.</p><pre class=\"code\">print(1000 // 75, 1000 % 75)\nprint(7 / 2, 2 ** 10)</pre><pre class=\"out\">13 25\n3.5 1024</pre><p>A sari-sari store customer with ₱1,000 can buy 13 items at ₱75 and gets ₱25 change. Python follows the usual order: powers first, then × and ÷, then + and −. Use parentheses when in doubt.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎯",
+     "h": "Floats are approximate",
+     "t": [
+      "<p>Floats store numbers in binary, and most decimals like 0.1 can't be stored exactly.</p><pre class=\"code\">print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))</pre><pre class=\"out\">0.30000000000000004\n0.3</pre><p>This isn't a Python bug; almost every language does it. For money, many systems count whole <strong>centavos</strong> as integers (₱12.50 becomes 1250), which are always exact.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔤",
+     "h": "Strings and conversion",
+     "t": [
+      "<p>A <strong>string</strong> is text in quotes. <code>+</code> joins strings, and an <strong>f-string</strong> puts values inside text. Text that looks like a number is still text until you convert it.</p><pre class=\"code\">name = \"Ana\"\nprint(f\"{name} owes ₱{25 * 3}\")\nprint(\"4\" + \"2\", int(\"42\") + 1)</pre><pre class=\"out\">Ana owes ₱75\n42 43</pre><p>Data read from a keyboard, a form or a file arrives as strings. Forgetting to convert is one of the most common beginner bugs.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What does <code>print(17 // 5, 17 % 5)</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "3.4 2",
+       "3 0.4",
+       "2 3",
+       "3 2"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "17 = 5 × 3 + 2, so 17 // 5 is 3 and 17 % 5 is 2.",
+      ""
+     ],
+     "pk": [
+      "A) 3.4 is 17 / 5. Floor division drops the fraction. · B) The remainder is a whole number of leftover units, 2, not 0.4. · C) The order is swapped: quotient first, then remainder.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "What does <code>print(10 / 2)</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "5",
+       "10/2",
+       "5.00",
+       "5.0"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "The / operator always gives a float, so the result prints as 5.0.",
+      ""
+     ],
+     "pk": [
+      "A) 5 is what 10 // 2 prints. · B) Python computes the expression; it doesn't print it as text. · C) Python doesn't add a second zero.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Trace it: <code>x = 3</code>, then <code>x = x * 2 + 1</code>, then <code>print(x)</code>. What prints?",
+      ""
+     ],
+     "ch": [
+      [
+       "7",
+       "9",
+       "3",
+       "6"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "The right side uses the old x: 3 × 2 + 1 = 7, then x refers to 7.",
+      ""
+     ],
+     "pk": [
+      "B) 9 computes 3 × (2 + 1), but × comes before +. · C) 3 is the old value; the second line changes x. · D) 6 forgets the + 1.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>A classmate's store program adds prices as floats and sometimes prints totals like 99.99999999999999. Explain why this happens and describe a safer way to store and add money in Python.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said floats store most decimals approximately",
+      "I suggested whole centavos as integers",
+      "I showed one price converted, like ₱12.50 → 1250",
+      "I said to format pesos only when printing"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Exact integers, approximate floats",
+     "t": [
+      "<p>Python integers grow as big as memory allows: <code>2 ** 100</code> is exact. Floats keep about 15 to 17 significant digits. Rounding a float can surprise you, because the stored value is slightly off from the decimal you typed. For exact decimals, Python's <code>decimal</code> module helps, and the centavos trick is simpler still.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "What does <code>print(round(2.675, 2))</code> show?",
+       ""
+      ],
+      "ch": [
+       [
+        "2.67",
+        "2.68",
+        "2.7",
+        "3"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "2.675 is stored as slightly less than 2.675, so it rounds down to 2.67.",
+       ""
+      ],
+      "pk": [
+       "B) 2.68 is what you'd get with exact decimals, but the stored float is just below 2.675. · C) 2.7 rounds to 1 place, not 2. · D) 3 rounds to a whole number.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper trace table)",
+     "t": [
+      "<p>Trace this program in a table with one column per variable, one row per line:</p><pre class=\"code\">a = 7\nb = a // 2\na = a % 2 + b\nprint(a, b)</pre><pre class=\"out\">4 3</pre><p>Lab path: run it and compare with your table.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "After line 2, b = 3",
+       "After line 3, a = 1 + 3 = 4",
+       "My table shows a changing but b staying 3",
+       "My predicted output matches 4 3"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-py-l2",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-py-l2",
+   "m": "cb",
+   "course": "cb-py",
+   "n": 2,
+   "title": [
+    "Decisions and loops",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>write if, elif and else branches</li><li>predict what range() produces</li><li>trace a loop that accumulates a total</li><li>use while with a stopping condition</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🔀",
+     "h": "Branches with if, elif and else",
+     "t": [
+      "<p>An <code>if</code> runs its indented block only when the condition is True. Python checks <code>elif</code> conditions in order and runs the first true one; <code>else</code> catches the rest. Indentation is part of the syntax.</p><pre class=\"code\">rain = 35\nif rain &gt;= 50:\n    print(\"heavy\")\nelif rain &gt;= 20:\n    print(\"moderate\")\nelse:\n    print(\"light\")</pre><pre class=\"out\">moderate</pre>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔢",
+     "h": "for loops and range",
+     "t": [
+      "<p><code>range(start, stop, step)</code> counts from start up to, but <em>not including</em>, stop.</p><pre class=\"code\">for d in range(1, 10, 3):\n    print(d)</pre><pre class=\"out\">1\n4\n7</pre><p>The stop value 10 is never produced. <code>range(5)</code> means 0, 1, 2, 3, 4: five numbers, starting at 0.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "➕",
+     "h": "Accumulating a total",
+     "t": [
+      "<p>A loop that builds up a result starts with a value outside the loop and updates it each time:</p><pre class=\"code\">total = 0\nfor r in [12, 0, 7, 20]:\n    total = total + r\nprint(total)</pre><pre class=\"out\">39</pre><p>Trace: total goes 0 → 12 → 12 → 19 → 39. The demo steps through it line by line.</p>",
+      ""
+     ],
+     "demo": "cb-py-trace"
+    },
+    {
+     "icon": "🔁",
+     "h": "while loops",
+     "t": [
+      "<p>A <code>while</code> loop repeats as long as its condition is True. A student saves ₱15 a day until she has at least ₱100:</p><pre class=\"code\">coins = 0\ndays = 0\nwhile coins &lt; 100:\n    coins += 15\n    days += 1\nprint(days, coins)</pre><pre class=\"out\">7 105</pre><p><code>coins += 15</code> is short for <code>coins = coins + 15</code>. If the loop never changes what the condition checks, it runs forever: an <strong>infinite loop</strong>.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🌧️",
+     "h": "Counting with a condition",
+     "t": [
+      "<p>Combine a loop and an if to count matching items:</p><pre class=\"code\">rainy = 0\nfor r in [12, 0, 7, 20, 31]:\n    if r &gt; 10:\n        rainy += 1\nprint(rainy)</pre><pre class=\"out\">3</pre><p>Watch the comparison: <code>&gt;</code> and <code>&gt;=</code> differ exactly at the boundary. That's where most off-by-one bugs live.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What does <code>for i in range(2, 8, 2): print(i, end=\" \")</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "2 4 6",
+       "2 4 6 8",
+       "2 3 4 5 6 7",
+       "4 6 8"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Start at 2, step 2, stop before 8: 2, 4, 6.",
+      ""
+     ],
+     "pk": [
+      "B) 8 is the stop value, which is never included. · C) That ignores the step of 2. · D) range starts at 2, not after it.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "<code>n = 0</code>; for each x in [5, 12, 8, 15], if <code>x &gt; 8</code> then <code>n += 1</code>. What is n?",
+      ""
+     ],
+     "ch": [
+      [
+       "3",
+       "2",
+       "4",
+       "27"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Only 12 and 15 are greater than 8. 8 itself is not.",
+      ""
+     ],
+     "pk": [
+      "A) 3 counts 8, but 8 > 8 is False. · C) 4 counts every item. · D) 27 adds the matching values instead of counting them.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "<code>k = 1</code>, then <code>while k &lt; 20: k = k * 3</code>, then <code>print(k)</code>. What prints?",
+      ""
+     ],
+     "ch": [
+      [
+       "9",
+       "20",
+       "27",
+       "81"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "k goes 1 → 3 → 9 → 27. At 27 the condition k < 20 is False, so the loop stops.",
+      ""
+     ],
+     "pk": [
+      "A) At 9 the condition is still True, so it multiplies again. · B) 20 is the limit in the condition, not a value k takes. · D) The loop stops at 27 before reaching 81.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Write a short program (on paper) that counts how many days in a list of daily rainfall values were \"heavy\" (50 mm or more). Then trace it for the list [55, 10, 50, 49] and say which comparison operator you used and why.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "My program starts a counter at 0 before the loop",
+      "I used >= 50 so that 50 counts as heavy",
+      "My trace gives 2",
+      "My indentation shows which lines are inside the loop"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Counting loop runs",
+     "t": [
+      "<p>For <code>range(start, stop, step)</code> with a positive step, the number of runs is the number of values start, start + step, … that are still below stop. A quick check: list them. Off-by-one errors (running once too many or too few) are so common they have a name, and the boundary cases (first item, last item, empty list) are where to test.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "How many times does the body of <code>for i in range(3, 15, 4):</code> run?",
+       ""
+      ],
+      "ch": [
+       [
+        "4",
+        "3",
+        "12",
+        "15"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "The values are 3, 7 and 11. The next, 15, is not below the stop 15.",
+       ""
+      ],
+      "pk": [
+       "A) 4 would include 15, but the stop is excluded. · C) 12 = 15 − 3 ignores the step. · D) 15 is the stop value.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper, or the demo)",
+     "t": [
+      "<p>Trace the Step 3 loop for the list [5, 15, 0, 30, 10] in a table with columns r and total, one row per loop run. Then predict the printed total.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My table has 5 rows, one per item",
+       "total goes 5, 20, 20, 50, 60",
+       "The printed total is 60",
+       "I started total at 0 before the loop"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-py-l3",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-py-l3",
+   "m": "cb",
+   "course": "cb-py",
+   "n": 3,
+   "title": [
+    "Lists, dictionaries and strings",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>index and slice lists, including negative indexes</li><li>explain aliasing and copy a list safely</li><li>store and look up data in a dictionary</li><li>split text into words and count them</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📋",
+     "h": "Lists and indexing",
+     "t": [
+      "<p>A <strong>list</strong> holds values in order. Indexes start at <strong>0</strong>; negative indexes count from the end.</p><pre class=\"code\">rain = [12, 0, 7, 20, 31]\nprint(rain[0], rain[-1], len(rain))</pre><pre class=\"out\">12 31 5</pre><p>The last valid index is <code>len(rain) − 1</code>, which is 4. Asking for <code>rain[5]</code> raises an IndexError (Lesson 5).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "✂️",
+     "h": "Slicing",
+     "t": [
+      "<p>A <strong>slice</strong> <code>a[start:stop]</code> copies items from start up to, but not including, stop, the same rule as range.</p><pre class=\"code\">rain = [12, 0, 7, 20, 31]\nprint(rain[1:3], rain[:2], rain[3:])</pre><pre class=\"out\">[0, 7] [12, 0] [20, 31]</pre><p>Leaving out start means \"from the beginning\"; leaving out stop means \"to the end.\"</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔗",
+     "h": "Aliasing",
+     "t": [
+      "<p>Assigning a list to a new name doesn't copy it; both names refer to the <em>same</em> list.</p><pre class=\"code\">a = [1, 2]\nb = a\nb.append(3)\nc = a.copy()\nc.append(4)\nprint(a, c)</pre><pre class=\"out\">[1, 2, 3] [1, 2, 3, 4]</pre><p>Appending through b changed a. Use <code>.copy()</code> when you need an independent list. This is one of the most common surprises in real programs.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📖",
+     "h": "Dictionaries",
+     "t": [
+      "<p>A <strong>dictionary</strong> maps keys to values, like a price list. Lookup by key is fast.</p><pre class=\"code\">price = {\"rice\": 52, \"egg\": 9}\nprice[\"load\"] = 20\nprint(price[\"egg\"] * 3, len(price))\nprint(price.get(\"sugar\", 0))</pre><pre class=\"out\">27 3\n0</pre><p><code>price[\"sugar\"]</code> would raise a KeyError; <code>.get(key, default)</code> returns the default instead.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "💬",
+     "h": "Strings and word counts",
+     "t": [
+      "<p>String methods return new strings: <code>.lower()</code>, <code>.split()</code> and more. Counting words, the start of the naive Bayes filter in Probability for AI, is a dictionary job:</p><pre class=\"code\">words = \"Libre load LIBRE\".lower().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nprint(counts)</pre><pre class=\"out\">{'libre': 2, 'load': 1}</pre>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "<code>nums = [4, 8, 15, 16, 23]</code>. What does <code>print(nums[1:4])</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "[8, 15, 16]",
+       "[4, 8, 15]",
+       "[8, 15, 16, 23]",
+       "[15, 16, 23]"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Index 1 is 8; the slice stops before index 4, so it takes indexes 1, 2, 3.",
+      ""
+     ],
+     "pk": [
+      "B) That's nums[0:3]; indexes start at 0. · C) That includes index 4, but the stop is excluded. · D) That starts at index 2.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "<code>d = {\"a\": 1}</code>, then <code>d[\"b\"] = d[\"a\"] + 5</code>. What does <code>print(len(d), d[\"b\"])</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "1 6",
+       "2 1",
+       "6 2",
+       "2 6"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Adding key \"b\" makes 2 keys, and its value is 1 + 5 = 6.",
+      ""
+     ],
+     "pk": [
+      "A) The new key \"b\" adds a second entry. · B) d[\"b\"] is 6, not d[\"a\"]. · C) The values are printed in the order len(d), then d[\"b\"].",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "<code>a = [1, 2]</code>, <code>b = a</code>, <code>b.append(3)</code>. What does <code>print(a)</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "[1, 2]",
+       "[3]",
+       "[1, 2, 3]",
+       "[1, 2, [3]]"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "b and a name the same list, so appending through b changes a.",
+      ""
+     ],
+     "pk": [
+      "A) That would need b = a.copy(). · B) append adds to the list; it doesn't replace it. · D) append(3) adds the number 3, not a list.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Your barangay's sari-sari store keeps prices in a dictionary. Explain how you'd look up a price, add a new item, and handle an item that isn't in the dictionary yet, with one line of Python for each.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I looked up a price with price[\"rice\"]",
+      "I added an item with price[\"sugar\"] = 70",
+      "I used .get with a default for a missing item",
+      "I explained what a KeyError is"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "List comprehensions",
+     "t": [
+      "<p>A <strong>list comprehension</strong> builds a list in one line: <code>[expression for item in list if condition]</code>. For example, <code>[r for r in rain if r &gt; 10]</code> gives [12, 20, 31], and its sum is 63. Comprehensions are common in data and AI code; read them as \"for each item, if it passes the test, keep this expression.\"</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "What does <code>print([x * x for x in range(4)])</code> show?",
+       ""
+      ],
+      "ch": [
+       [
+        "[0, 1, 4, 9]",
+        "[1, 4, 9, 16]",
+        "[0, 1, 4, 9, 16]",
+        "[0, 2, 4, 6]"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "range(4) is 0, 1, 2, 3, and their squares are 0, 1, 4, 9.",
+       ""
+      ],
+      "pk": [
+       "B) That starts range at 1. · C) That includes 4, but range(4) stops before 4. · D) That doubles instead of squaring.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Make up a 10-word harmless message using some repeated words. Trace the Step 5 word-count loop on paper and write the final dictionary. Then write the list comprehension that keeps only words that appear more than once.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I lowercased the words first",
+       "My dictionary counts add up to 10",
+       "My comprehension uses counts[w] > 1",
+       "I removed duplicates from my final list or explained why they appear"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-py-l4",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-py-l4",
+   "m": "cb",
+   "course": "cb-py",
+   "n": 4,
+   "title": [
+    "Functions",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>define functions with parameters and return values</li><li>tell return from print</li><li>use default and keyword arguments</li><li>check a function with assert</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🛺",
+     "h": "Defining a function",
+     "t": [
+      "<p>A <strong>function</strong> packages steps under a name. A made-up tricycle fare: ₱13 for up to 4 km, plus ₱1.80 per extra km.</p><pre class=\"code\">def fare(km):\n    if km &lt;= 4:\n        return 13\n    return 13 + (km - 4) * 1.8\n\nprint(fare(4), fare(7))</pre><pre class=\"out\">13 18.4</pre><p><code>km</code> is a <strong>parameter</strong>; 4 and 7 are <strong>arguments</strong>. <code>return</code> ends the function and hands back a value.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "↩️",
+     "h": "return versus print",
+     "t": [
+      "<p><code>print</code> shows a value on screen; <code>return</code> gives it back to the code that called the function. A function with no return gives back <code>None</code>.</p><pre class=\"code\">def show(x):\n    print(x * 2)\n\ny = show(5)\nprint(y)</pre><pre class=\"out\">10\nNone</pre><p>If you need the result later (to add, compare or save), return it. Printing inside a helper function is a frequent source of confusing bugs.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎛️",
+     "h": "Defaults and keyword arguments",
+     "t": [
+      "<p>A parameter can have a <strong>default value</strong>, used when the caller leaves it out. Callers can also name arguments.</p><pre class=\"code\">def cost(kg, per_kg=52):\n    return kg * per_kg\n\nprint(cost(2), cost(2, per_kg=55))</pre><pre class=\"out\">104 110</pre><p>Keyword arguments make calls readable: <code>cost(2, per_kg=55)</code> says what 55 means.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🏠",
+     "h": "Scope",
+     "t": [
+      "<p>Variables created inside a function are <strong>local</strong>: they exist only while it runs and don't touch names outside.</p><pre class=\"code\">total = 100\n\ndef add_tax(x):\n    total = x * 1.12\n    return total\n\nprint(round(add_tax(50), 2), total)</pre><pre class=\"out\">56.0 100</pre><p>The <code>total</code> inside is a different variable from the one outside. Passing values in and returning results out keeps functions predictable.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "✅",
+     "h": "Checking with assert",
+     "t": [
+      "<p><code>assert</code> stops the program with an error if a condition is False. A few asserts after writing a function catch mistakes early:</p><pre class=\"code\">def fare(km):\n    if km &lt;= 4:\n        return 13\n    return 13 + (km - 4) * 1.8\n\nassert fare(4) == 13\nassert round(fare(7), 2) == 18.4\nprint(\"all checks passed\")</pre><pre class=\"out\">all checks passed</pre><p>Round floats before comparing them (Lesson 1). Testing and debugging builds on this with real test frameworks.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "<code>def f(x): return x * 2 + 1</code>. What does <code>print(f(f(2)))</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "11",
+       "5",
+       "9",
+       "10"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Inside first: f(2) = 5. Then f(5) = 11.",
+      ""
+     ],
+     "pk": [
+      "B) 5 is only the inner call, f(2). · C) 9 doubles 2 twice and adds 1 once. · D) 10 doubles 5 but forgets the + 1.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "<code>def g(n): print(n * 3)</code>, then <code>y = g(2)</code>, then <code>print(y)</code>. What is on the second line of output?",
+      ""
+     ],
+     "ch": [
+      [
+       "6 again",
+       "None",
+       "The number 0",
+       "The letter y"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "g prints 6 but has no return, so it gives back None, and print(y) shows None.",
+      ""
+     ],
+     "pk": [
+      "A) 6 is printed on the first line, inside g. · C) A missing return gives None, not 0. · D) print(y) shows y's value, not its name.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "<code>def cost(kg, per_kg=52): return kg * per_kg</code>. What does <code>print(cost(3, 50))</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "156",
+       "150",
+       "53",
+       "3"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "The second argument replaces the default: 3 × 50 = 150.",
+      ""
+     ],
+     "pk": [
+      "A) 156 uses the default 52, but 50 was passed. · C) 53 = 3 + 50 adds instead of multiplying. · D) 3 is only the first argument.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Write (on paper) a function <code>change(paid, total)</code> that returns the change a sari-sari store gives, or 0 if the customer paid too little. Write two asserts that test it, including one edge case.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "My function returns, not prints, the change",
+      "It handles paid less than total",
+      "I wrote two asserts with expected values",
+      "One assert tests an edge case, like paid equal to total"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Functions that call themselves",
+     "t": [
+      "<p>A <strong>recursive</strong> function calls itself on a smaller problem until it reaches a <strong>base case</strong>. The factorial n! = n × (n − 1)! with 0! = 1 is the classic example. Every recursion needs a base case, or it runs until Python stops it with a RecursionError. Algorithms and complexity uses recursion heavily.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "<code>def fact(n): return 1 if n == 0 else n * fact(n - 1)</code>. What does <code>print(fact(4))</code> show?",
+       ""
+      ],
+      "ch": [
+       [
+        "10",
+        "24",
+        "4",
+        "120"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "fact(4) = 4 × 3 × 2 × 1 × fact(0) = 24.",
+       ""
+      ],
+      "pk": [
+       "A) 10 = 4 + 3 + 2 + 1 adds instead of multiplying. · C) 4 is only the first factor. · D) 120 is fact(5).",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Trace <code>fare</code> from Step 1 for 2 km, 4 km, 5 km and 10 km. Then write a fifth assert that you think could catch a real bug, and say what bug.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "fare(2) = 13 and fare(4) = 13",
+       "fare(5) = 14.8",
+       "fare(10) = 23.8 (rounded)",
+       "My extra assert targets a boundary, like 4 km"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-py-l5",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-py-l5",
+   "m": "cb",
+   "course": "cb-py",
+   "n": 5,
+   "title": [
+    "Reading errors and handling them",
+    ""
+   ],
+   "min": "16",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>read the last line of a traceback</li><li>name common error types and their causes</li><li>use try/except for expected bad input</li><li>follow a calm debugging routine</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🧾",
+     "h": "Reading a traceback",
+     "t": [
+      "<p>When Python hits an error, it prints a <strong>traceback</strong>. Read it from the bottom: the last line names the error type and a message; the lines above show where it happened.</p><pre class=\"code\">print(\"Total: \" + 39)</pre><pre class=\"out\">TypeError: can only concatenate str (not \"int\") to str</pre><p>The fix: convert the number, as in <code>\"Total: \" + str(39)</code>, or use an f-string. Exact wording can differ a little between Python versions.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🗂️",
+     "h": "Common error types",
+     "t": [
+      "<table><tr><th>Error</th><th>Usual cause</th></tr><tr><td>SyntaxError</td><td>Missing colon, bracket or quote</td></tr><tr><td>NameError</td><td>Misspelled or undefined variable</td></tr><tr><td>TypeError</td><td>Mixing types, like text + number</td></tr><tr><td>IndexError</td><td>List index past the end</td></tr><tr><td>KeyError</td><td>Dictionary key that isn't there</td></tr><tr><td>ValueError</td><td>Right type, wrong content, like float(\"n/a\")</td></tr><tr><td>ZeroDivisionError</td><td>Dividing by zero, often an empty list's average</td></tr></table>",
+      ""
+     ]
+    },
+    {
+     "icon": "🛟",
+     "h": "try and except",
+     "t": [
+      "<p>When bad input is expected (like a missing reading in a log), handle it instead of crashing. Catch only the error you expect:</p><pre class=\"code\">total = 0\nbad = 0\nfor s in [\"12\", \"n/a\", \"7\"]:\n    try:\n        total += float(s)\n    except ValueError:\n        bad += 1\nprint(total, bad)</pre><pre class=\"out\">19.0 1</pre><p>Count or log what you skipped, so bad data doesn't silently disappear.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔍",
+     "h": "A calm debugging routine",
+     "t": [
+      "<p>1. Reproduce the bug with the smallest input you can. 2. Read the last line of the traceback and find the line number. 3. Print the values just before the failing line. 4. Change one thing at a time and rerun. 5. Explain the code out loud, line by line, to a classmate or a rubber duck: saying it often reveals the mistake.</p><p>Bugs are normal. Professional programmers spend a large part of their time debugging.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧱",
+     "h": "Guarding against bad cases",
+     "t": [
+      "<p>Some errors are better prevented than caught. An average of an empty list divides by zero:</p><pre class=\"code\">def mean(xs):\n    if len(xs) == 0:\n        return None\n    return sum(xs) / len(xs)\n\nprint(mean([4, 8]), mean([]))</pre><pre class=\"out\">6.0 None</pre><p>Decide what an empty input should mean and handle it on purpose. Testing and debugging goes deeper into finding cases like this before users do.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "<code>nums = [3, 6, 9]</code>. What happens with <code>print(nums[3])</code>?",
+      ""
+     ],
+     "ch": [
+      [
+       "IndexError: list index out of range",
+       "It prints 9, the last item in the list",
+       "It prints None because index 3 is empty",
+       "KeyError: 3, since there is no key 3"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Valid indexes are 0, 1, 2. Index 3 is past the end.",
+      ""
+     ],
+     "pk": [
+      "B) The last item is nums[2] or nums[-1]. · C) Python raises an error instead of returning None. · D) KeyError is for dictionaries, not lists.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "What happens with <code>int(\"12.5\")</code>?",
+      ""
+     ],
+     "ch": [
+      [
+       "It returns 12, dropping the .5",
+       "It returns 13, rounding up",
+       "It raises a ValueError",
+       "It returns the float 12.5"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "int() only accepts text that looks like a whole number. Use int(float(\"12.5\")) to get 12.",
+      ""
+     ],
+     "pk": [
+      "A) int(12.5) on a float returns 12, but text with a decimal point is rejected. · B) int never rounds up. · D) int never returns a float.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which line prints the text Total: 39 without an error?",
+      ""
+     ],
+     "ch": [
+      [
+       "print(\"Total: \" + 39)",
+       "print(\"Total: \" + str(39))",
+       "print(int(\"Total: \") + 39)",
+       "print(\"Total: \" - 39)"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "str(39) turns the number into text, so + joins two strings.",
+      ""
+     ],
+     "pk": [
+      "A) Joining text and an int raises a TypeError. · C) \"Total: \" isn't a number, so int() raises a ValueError. · D) Strings don't support subtraction: TypeError.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>A classmate's program crashed with \"ZeroDivisionError: division by zero\" while averaging today's readings. Explain what probably happened and describe two different fixes: one that prevents it and one that handles it.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said the list of readings was probably empty",
+      "Prevent: check len(xs) == 0 before dividing",
+      "Handle: try/except ZeroDivisionError with a clear message",
+      "I said what the program should report when there's no data"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Don't catch everything",
+     "t": [
+      "<p>A bare <code>except:</code> catches every error, including typos (NameError) and Ctrl+C. It hides real bugs and makes debugging much harder. Catch the specific error you expect, keep the try block short, and let unexpected errors crash loudly during development, where you'll see them.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Running the Step 3 loop on <code>[\"5\", \"\", \"x1\", \"8\"]</code>, what does <code>print(total, bad)</code> show?",
+       ""
+      ],
+      "ch": [
+       [
+        "13 2",
+        "5.0 3",
+        "13.0 2",
+        "13.0 0"
+       ],
+       []
+      ],
+      "a": 2,
+      "why": [
+       "\"\" and \"x1\" both raise ValueError, so bad = 2. total = 5.0 + 8.0 = 13.0.",
+       ""
+      ],
+      "pk": [
+       "A) Adding floats gives 13.0, not 13. · B) \"8\" converts fine, so only 2 are bad. · D) Empty text can't become a float, so it counts as bad.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper, then lab)",
+     "t": [
+      "<p>Write down, for each line below, the error you expect: <code>[1, 2][2]</code>, <code>{\"a\": 1}[\"b\"]</code>, <code>10 / 0</code>, <code>float(\"abc\")</code>, <code>\"3\" * \"4\"</code>. Lab path: run each and compare with your predictions.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "IndexError for [1, 2][2]",
+       "KeyError for the missing key",
+       "ZeroDivisionError for 10 / 0",
+       "ValueError and TypeError for the last two"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-py-l6",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-py-l6",
+   "m": "cb",
+   "course": "cb-py",
+   "n": 6,
+   "title": [
+    "Working with files and data",
+    ""
+   ],
+   "min": "18",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>read a CSV file with the csv module</li><li>convert text fields to numbers and summarize them</li><li>write results to a file</li><li>split a program into small functions</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📄",
+     "h": "A CSV file",
+     "t": [
+      "<p>A <strong>CSV</strong> (comma-separated values) file is plain text, one record per line. A barangay volunteer logs rainfall in <code>rain.csv</code>:</p><pre class=\"code\" data-file=\"rain.csv\">day,mm\n1,12\n2,0\n3,7\n4,20\n5,31</pre><p>The first line is the <strong>header</strong> with column names. CSV files open in phone spreadsheet apps, which makes them easy to collect and share.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📥",
+     "h": "Reading with the csv module",
+     "t": [
+      "<p><code>with open(...)</code> opens the file and closes it automatically, even if an error happens. <code>csv.DictReader</code> turns each row into a dictionary keyed by the header.</p><pre class=\"code\">import csv\n\nwith open(\"rain.csv\", encoding=\"utf-8\") as f:\n    rows = list(csv.DictReader(f))\nprint(len(rows), rows[0])</pre><pre class=\"out\">5 {'day': '1', 'mm': '12'}</pre><p>Notice the quotes: every value arrives as a <strong>string</strong>.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧮",
+     "h": "Convert, then compute",
+     "t": [
+      "<p>Convert the text to numbers before doing math, then summarize:</p><pre class=\"code\">mm = [float(r[\"mm\"]) for r in rows]\nprint(sum(mm) / len(mm), max(mm))</pre><pre class=\"out\">14.0 31.0</pre><p>The mean daily rainfall is 14.0 mm and the wettest day had 31.0 mm. Forgetting <code>float()</code> would make <code>max</code> compare text, where \"7\" comes after \"31\".</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📤",
+     "h": "Writing results",
+     "t": [
+      "<p>Open a file with <code>\"w\"</code> to write (it replaces any old content). Then read it back to check:</p><pre class=\"code\">with open(\"summary.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(f\"mean {sum(mm) / len(mm)} mm\\n\")\nprint(open(\"summary.txt\", encoding=\"utf-8\").read().strip())</pre><pre class=\"out\">mean 14.0 mm</pre><p>Always set <code>encoding=\"utf-8\"</code>, so names like Doña or Peñaranda survive on every computer.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧩",
+     "h": "Small functions, one job each",
+     "t": [
+      "<p>Split a data program into small functions you can test separately: one reads, one computes, one reports.</p><pre class=\"code\">def mean(xs):\n    return sum(xs) / len(xs)\n\ndef wettest(rows):\n    best = max(rows, key=lambda r: float(r[\"mm\"]))\n    return best[\"day\"]\n\nprint(mean(mm), wettest(rows))</pre><pre class=\"out\">14.0 5</pre><p>This is <strong>decomposition</strong>. Data analysis with pandas does the same jobs in fewer lines, but the ideas are identical.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "After reading rain.csv with DictReader, what is <code>rows[0][\"mm\"]</code>?",
+      ""
+     ],
+     "ch": [
+      [
+       "The number 12",
+       "The number 12.0",
+       "The whole first line",
+       "The text '12'"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "csv gives every field as a string. Convert with float() or int() before doing math.",
+      ""
+     ],
+     "pk": [
+      "A) It's a string until you convert it with int(). · B) It's a string until you convert it with float(). · C) rows[0] is the row; [\"mm\"] picks one field from it.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "<code>m = [12, 0, 7]</code>. What does <code>print(round(sum(m) / len(m), 2))</code> show?",
+      ""
+     ],
+     "ch": [
+      [
+       "6.34",
+       "19",
+       "6.33",
+       "6"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "19/3 = 6.333…, which rounds to 6.33.",
+      ""
+     ],
+     "pk": [
+      "A) 6.333… rounds down at 2 places. · B) 19 is the sum before dividing. · D) 6 is 19 // 3, floor division.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Why read files with <code>with open(...) as f:</code>?",
+      ""
+     ],
+     "ch": [
+      [
+       "It makes the whole file load about twice as fast",
+       "It closes the file even if an error happens",
+       "It converts every value in the file to a number",
+       "It's the only way Python can open a CSV file"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "The with block closes the file when it ends, error or not, so files aren't left open or half-written.",
+      ""
+     ],
+     "pk": [
+      "A) Speed isn't the reason; closing safely is. · C) Values still arrive as strings. · D) open() works without with, but then you must close the file yourself.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Plan (on paper) a small program for your barangay's rainfall log that reports the number of rainy days (more than 10 mm), the mean, and the wettest day. List the functions you'd write, what each takes and returns, and one bad-data case you'd handle.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I listed at least three functions with inputs and outputs",
+      "I converted text to numbers before computing",
+      "I named a bad-data case, like a blank or \"n/a\" reading",
+      "I said where the program reads and writes files"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Why not just split on commas?",
+     "t": [
+      "<p>A field can contain a comma if it's in quotes, like <code>\"Sta. Maria, Bulacan\",31</code>. Splitting the line with <code>.split(\",\")</code> breaks it into 3 pieces, but the csv module correctly reads 2 fields. Real data has quotes, blank lines and odd characters; use the csv module, and in later courses, pandas.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "How many pieces does <code>'\"Sta. Maria, Bulacan\",31'.split(\",\")</code> give?",
+       ""
+      ],
+      "ch": [
+       [
+        "2",
+        "1",
+        "An error",
+        "3"
+       ],
+       []
+      ],
+      "a": 3,
+      "why": [
+       "split doesn't understand quotes, so it also splits at the comma inside the place name.",
+       ""
+      ],
+      "pk": [
+       "A) 2 is what the csv module would correctly read. · B) The line has two commas, so split makes more than 1 piece. · C) split works on any string; it just gets this one wrong.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper or phone)",
+     "t": [
+      "<p>Make your own 7-day <code>rain.csv</code> on paper or in a phone spreadsheet, with one blank reading. Trace the Step 3 code: what happens at the blank? Rewrite the conversion line to skip blanks and count them.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My file has a header and 7 rows",
+       "I said float(\"\") raises a ValueError",
+       "My fix uses try/except or an if check",
+       "My fixed code counts the skipped rows"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "sim.html?id=cb-py-sim",
+    "label": "Try the sim"
+   }
+  }
+ ],
+ "unit": {
+  "id": "cb-py-unit",
+  "m": "cb",
+  "course": "cb-py",
+  "title": [
+   "Python foundations: unit test (10 questions)",
+   ""
+  ],
+  "pass": 8,
+  "intro": [
+   "<p>There are 10 questions. Each has four choices and one right answer. Trace each piece of code on paper. You pass with 8 right.</p>",
+   ""
+  ],
+  "qs": [
+   {
+    "q": [
+     "What does <code>print(23 // 4, 23 % 4)</code> show?",
+     ""
+    ],
+    "ch": [
+     [
+      "5.75 3",
+      "5 0.75",
+      "3 5",
+      "5 3"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "23 = 4 × 5 + 3.<br><span class='deep-pk'>Why not the others: A) 5.75 is 23 / 4. · B) The remainder is 3 whole units. · C) The quotient comes first.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "What does <code>print(\"3\" + \"4\", 3 + 4)</code> show?",
+     ""
+    ],
+    "ch": [
+     [
+      "7 7",
+      "34 34",
+      "34 7",
+      "7 34"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "Strings join; integers add.<br><span class='deep-pk'>Why not the others: A) \"3\" + \"4\" joins text, giving 34. · B) 3 + 4 adds numbers, giving 7. · D) The order is swapped.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "What does <code>print(list(range(1, 7, 2)))</code> show?",
+     ""
+    ],
+    "ch": [
+     [
+      "[1, 3, 5, 7]",
+      "[2, 4, 6]",
+      "[1, 3, 5]",
+      "[1, 2, 3, 4, 5, 6]"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "Start 1, step 2, stop before 7.<br><span class='deep-pk'>Why not the others: A) 7 is the stop value, which is excluded. · B) range starts at 1, not 2. · D) That ignores the step of 2.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "<code>t = 0</code>; for x in [3, 5, 8]: if <code>x % 2 == 1</code> then <code>t += x</code>. What is t?",
+     ""
+    ],
+    "ch": [
+     [
+      "8",
+      "16",
+      "2",
+      "3"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "Only the odd values 3 and 5 are added: 3 + 5 = 8.<br><span class='deep-pk'>Why not the others: B) 16 adds every value. · C) 2 counts the odd values instead of adding them. · D) 3 stops after the first odd value.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "<code>a = [10, 20, 30, 40]</code>. What does <code>print(a[-2], a[1:])</code> show?",
+     ""
+    ],
+    "ch": [
+     [
+      "20 [20, 30, 40]",
+      "30 [20, 30, 40]",
+      "30 [10, 20, 30, 40]",
+      "40 [20, 30]"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "a[-2] is the second from the end, 30. a[1:] starts at index 1.<br><span class='deep-pk'>Why not the others: A) 20 is a[1], not a[-2]. · C) a[1:] skips index 0. · D) a[-1] is 40, and a[1:] goes to the end.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "<code>p = {\"x\": 2}</code>. What does <code>print(p.get(\"y\", 5) + p[\"x\"])</code> show?",
+     ""
+    ],
+    "ch": [
+     [
+      "2",
+      "7",
+      "KeyError: 'y'",
+      "5"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     ".get returns the default 5 for the missing key, and 5 + 2 = 7.<br><span class='deep-pk'>Why not the others: A) That ignores the get default. · C) .get never raises a KeyError. · D) That forgets to add p[\"x\"].</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "<code>def h(a, b=10): return a - b</code>. What does <code>print(h(3), h(3, 1))</code> show?",
+     ""
+    ],
+    "ch": [
+     [
+      "−7 2",
+      "7 2",
+      "−7 −7",
+      "13 4"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "h(3) = 3 − 10 = −7; h(3, 1) = 3 − 1 = 2.<br><span class='deep-pk'>Why not the others: B) 3 − 10 is −7, not 7. · C) The second call passes b = 1. · D) That adds instead of subtracting.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "A function prints its result but has no return. What does code that saves its result get?",
+     ""
+    ],
+    "ch": [
+     [
+      "The printed value",
+      "None",
+      "0",
+      "An error"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "Without return, a function gives back None.<br><span class='deep-pk'>Why not the others: A) Printing shows a value but doesn't return it. · C) A missing return is None, not 0. · D) Calling it works; the result is just None.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "Which error does <code>{\"a\": 1}[\"b\"]</code> raise?",
+     ""
+    ],
+    "ch": [
+     [
+      "KeyError",
+      "IndexError",
+      "ValueError",
+      "NameError"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "The dictionary has no key \"b\".<br><span class='deep-pk'>Why not the others: B) IndexError is for list positions. · C) ValueError is for bad content, like float(\"x\"). · D) NameError is for unknown variable names.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 5
+   },
+   {
+    "q": [
+     "A CSV reading for mm is the text '31'. What does <code>max(\"7\", \"31\")</code> return?",
+     ""
+    ],
+    "ch": [
+     [
+      "'31'",
+      "31",
+      "An error",
+      "'7'"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "Strings compare letter by letter: \"7\" comes after \"3\", so \"7\" is the max. Convert to numbers first.<br><span class='deep-pk'>Why not the others: A) As numbers 31 > 7, but these are strings. · B) max of strings returns a string. · C) Comparing strings is allowed; it just gives a surprising answer.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 6
+   }
+  ]
+ },
+ "sim": {
+  "title": "Fix the barangay rainfall script",
+  "title_fil": "",
+  "badge": "Bug Squasher",
+  "badge_fil": "",
+  "after": "You fixed a type mix-up, an off-by-one loop, floor division, an index past the end, a missing dictionary key, a float comparison, list aliasing and a crash on bad data.",
+  "bridge": true,
+  "course": "cb-py",
+  "ui": {
+   "kind": "lab-panel",
+   "tapOnly": true,
+   "panels": [
+    {
+     "title": "Run log 1: printing the total",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "total = 39"
+      ],
+      [
+       "2",
+       "print(\"Total: \" + total)"
+      ],
+      [
+       "Error",
+       "TypeError: can only concatenate str (not \"int\") to str"
+      ]
+     ]
+    },
+    {
+     "title": "Run log 2: adding the week",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "rain = [12, 0, 7, 20, 31]"
+      ],
+      [
+       "2",
+       "total = 0"
+      ],
+      [
+       "3",
+       "for i in range(1, 5):"
+      ],
+      [
+       "4",
+       "    total += rain[i]"
+      ],
+      [
+       "5",
+       "print(total)"
+      ],
+      [
+       "Output",
+       "58"
+      ]
+     ]
+    },
+    {
+     "title": "Run log 3: the mean",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "rain = [12, 7, 10]"
+      ],
+      [
+       "2",
+       "print(sum(rain) // len(rain))"
+      ],
+      [
+       "Output",
+       "9"
+      ]
+     ]
+    },
+    {
+     "title": "Run log 4: the last day",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "rain = [3, 0, 8, 15, 22, 9, 4]"
+      ],
+      [
+       "2",
+       "print(rain[len(rain)])"
+      ],
+      [
+       "Error",
+       "IndexError: list index out of range"
+      ]
+     ]
+    },
+    {
+     "title": "Run log 5: barangay lookup",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "totals = {\"Poblacion\": 58, \"San Roque\": 41}"
+      ],
+      [
+       "2",
+       "print(totals[\"Brgy Poblacion\"])"
+      ],
+      [
+       "Error",
+       "KeyError: 'Brgy Poblacion'"
+      ]
+     ]
+    },
+    {
+     "title": "Run log 6: drizzle check",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "x = 0.1 + 0.2"
+      ],
+      [
+       "2",
+       "print(x == 0.3, round(x, 2) == 0.3)"
+      ],
+      [
+       "Output",
+       "False True"
+      ]
+     ]
+    },
+    {
+     "title": "Run log 7: cleaning the list",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "raw = [12, -1, 7]"
+      ],
+      [
+       "2",
+       "clean = raw"
+      ],
+      [
+       "3",
+       "clean.remove(-1)"
+      ],
+      [
+       "4",
+       "print(raw)"
+      ],
+      [
+       "Output",
+       "[12, 7]"
+      ]
+     ]
+    },
+    {
+     "title": "Run log 8: reading the log",
+     "cols": [
+      "Line",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "readings = [\"12\", \"n/a\", \"7\"]"
+      ],
+      [
+       "2",
+       "mm = [float(s) for s in readings]"
+      ],
+      [
+       "Error",
+       "ValueError: could not convert string to float: 'n/a'"
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "q": "The script stops with the error shown. What's the right fix for line 2?",
+    "choices": [
+     "print(\"Total: \" + str(total))",
+     "print(\"Total: \" + total + \"\")",
+     "print(int(\"Total: \") + total)"
+    ],
+    "a": 0,
+    "hints": [
+     "Read the last line of the error.",
+     "Lesson 5: text + number."
+    ],
+    "explain": "\"Total: \" is text and total is an int. str(total) makes both sides text. An f-string works too.",
+    "why": [
+     "",
+     "Adding \"\" doesn't help; the text + int join fails first.",
+     "int(\"Total: \") raises a ValueError: that text isn't a number."
+    ]
+   },
+   {
+    "q": "This loop is supposed to add all 5 readings (expected 70). It prints 58. Why?",
+    "choices": [
+     "The list has a wrong value",
+     "sum() would also give 58",
+     "range(1, 5) skips index 0"
+    ],
+    "a": 2,
+    "hints": [
+     "Which indexes does range(1, 5) produce?",
+     "Lesson 2: range starts where you tell it."
+    ],
+    "explain": "range(1, 5) gives 1, 2, 3, 4, so rain[0] = 12 is never added: 70 − 12 = 58. Use range(len(rain)) or loop over the list directly.",
+    "why": [
+     "The values are fine; one is skipped.",
+     "sum(rain) gives 70, the right answer.",
+     ""
+    ]
+   },
+   {
+    "q": "The mean of 3 readings prints as 9, but the expected value is about 9.67. What's wrong?",
+    "choices": [
+     "// should be / for the mean",
+     "round() is cutting the decimals",
+     "The readings are stored as text"
+    ],
+    "a": 0,
+    "hints": [
+     "What does // do?",
+     "29 / 3 = ?"
+    ],
+    "explain": "// is floor division: 29 // 3 = 9. Use / to get 9.666…, then round to 9.67 for display.",
+    "why": [
+     "",
+     "There's no round() call here.",
+     "Text would raise a TypeError in sum(), not give 9."
+    ]
+   },
+   {
+    "q": "The report should show the last day's reading. It crashes. What's the fix?",
+    "choices": [
+     "Use rain[7], since there are 7 days in all",
+     "Use rain[-1] or rain[len(rain) - 1]",
+     "Add a try/except and print nothing at all"
+    ],
+    "a": 1,
+    "hints": [
+     "Indexes run from 0 to len − 1.",
+     "Lesson 3: negative indexes."
+    ],
+    "explain": "A 7-item list has indexes 0 to 6, so rain[7] is past the end. rain[-1] always means the last item.",
+    "why": [
+     "rain[7] is the line that crashes.",
+     "",
+     "Hiding the error throws away the reading you need."
+    ]
+   },
+   {
+    "q": "Looking up a barangay's total crashes. The dictionary is shown. What's the best fix?",
+    "choices": [
+     "Add 1 to the index used on the dictionary",
+     "Use the exact key, \"Poblacion\", or .get",
+     "Convert the whole dictionary to a list first"
+    ],
+    "a": 1,
+    "hints": [
+     "Compare the key typed with the keys stored.",
+     "Lesson 3: KeyError and .get."
+    ],
+    "explain": "The key \"Brgy Poblacion\" isn't in the dictionary; \"Poblacion\" is. Use the stored key, or .get(name, 0) to handle names that aren't there.",
+    "why": [
+     "Dictionaries use keys, not numbered positions.",
+     "",
+     "A list would lose the names you look up by."
+    ]
+   },
+   {
+    "q": "A check for 0.3 mm of drizzle says False, even though the two readings add to 0.3. What should the code do?",
+    "choices": [
+     "Compare with round() or math.isclose",
+     "Use = instead of == in the comparison",
+     "Store both readings as strings instead"
+    ],
+    "a": 0,
+    "hints": [
+     "Print 0.1 + 0.2 and look closely.",
+     "Lesson 1: floats are approximate."
+    ],
+    "explain": "0.1 + 0.2 is 0.30000000000000004, so == 0.3 is False. round(x, 2) == 0.3 or math.isclose(x, 0.3) is True.",
+    "why": [
+     "",
+     "= assigns; written as if x = 0.3: it is a SyntaxError, not a comparison.",
+     "Strings can't be added as numbers."
+    ]
+   },
+   {
+    "q": "The script keeps the raw readings and a cleaned copy. After cleaning, the raw list changed too. Why?",
+    "choices": [
+     "remove() deletes from every list in Python",
+     "clean = raw makes an alias; use raw.copy()",
+     "The raw list was read from the file twice"
+    ],
+    "a": 1,
+    "hints": [
+     "Do raw and clean name one list or two?",
+     "Lesson 3: aliasing."
+    ],
+    "explain": "clean = raw makes both names refer to the same list, so removing from clean also removes from raw. raw.copy() makes an independent list.",
+    "why": [
+     "remove() only changes the one list it's called on; here that list has two names.",
+     "",
+     "The output shows one list with two names, not a second read."
+    ]
+   },
+   {
+    "q": "A volunteer typed n/a for a missing day, and the whole script crashed. What's the best fix?",
+    "choices": [
+     "Delete all of that volunteer's data entries",
+     "Catch every error with a bare except: block",
+     "Catch ValueError, skip the row and count it"
+    ],
+    "a": 2,
+    "hints": [
+     "Which line fails, and with what error?",
+     "Lesson 5: try/except, narrowly."
+    ],
+    "explain": "float(\"n/a\") raises a ValueError. Wrap the conversion in try/except ValueError, skip that reading and count it, so the report says how many were missing.",
+    "why": [
+     "The other readings are good data.",
+     "A bare except would also hide real bugs, like typos.",
+     ""
+    ]
+   }
+  ]
+ },
+ "capstone": {
+  "id": "cb-py-cap",
+  "m": "cb",
+  "course": "cb-py",
+  "title": [
+   "Capstone: a rainfall log reporter",
+   ""
+  ],
+  "sec": [
+   {
+    "h": "What you will do",
+    "t": [
+     "<p>Build a small program that reads a week or more of rainfall readings (your own observations with a rain gauge made from a bottle, or made-up data) and reports the number of rainy days, the mean, the wettest day and how many bad readings were skipped. Use what every lesson taught: types, loops, lists and dictionaries, functions with asserts, error handling and files.</p>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Pick a path",
+    "t": [
+     "",
+     ""
+    ],
+    "sub": [
+     {
+      "h": "Paper path",
+      "t": [
+       "<p>Write the full program on paper with at least three functions. Trace it by hand on your data, including one blank reading, and show the final printed report.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Phone path",
+      "t": [
+       "<p>Keep the data as a CSV in a phone spreadsheet app. Write the program on paper, then check every number it should print against spreadsheet formulas.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Lab path",
+      "t": [
+       "<p>Type and run the program in Python. Add at least three asserts for your functions, including an empty-data case, and write the report to summary.txt.</p>",
+       ""
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Deliverables",
+    "t": [
+     "<ul><li>Your CSV data (7 or more rows, with at least one bad reading)</li><li>The program, with at least three functions</li><li>A trace table or a screenshot of the run</li><li>Three asserts and what each one checks</li><li>A paragraph on one bug you hit and how you found it</li></ul>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Scorecard (20 points, pass at 14)",
+    "t": [
+     "<table><tr><th>Part</th><th>Points</th></tr><tr><td>Program reads and converts the data correctly</td><td>4</td></tr><tr><td>Results (rainy days, mean, wettest) are correct</td><td>4</td></tr><tr><td>Bad readings are handled and counted</td><td>4</td></tr><tr><td>Functions are small, named well and tested</td><td>4</td></tr><tr><td>Bug story is honest and specific</td><td>4</td></tr></table>",
+     ""
+    ],
+    "sub": []
+   }
+  ],
+  "next": {
+   "href": "practice.html?id=cb-py-unit",
+   "label": "Unit test"
+  }
+ },
+ "teacher": {
+  "title": "Python foundations",
+  "lessons": [
+   {
+    "goal": "Students name types, trace assignment, use integer and float operators correctly, and handle text-to-number conversion.",
+    "answers": "<p><strong>Written:</strong> binary floats are approximate; store centavos as ints. <strong>Deeper:</strong> 2.67. <strong>Hands-on:</strong> 4 3.</p>",
+    "mistakes": [
+     "Reading = as \"equals\" instead of \"refers to\"",
+     "Using / when // was meant",
+     "Adding strings that look like numbers"
+    ],
+    "ext": "Use the decimal module to add ₱0.10 and ₱0.20 exactly, and explain why Decimal(\"0.1\") differs from Decimal(0.1).",
+    "read": [
+     {
+      "t": "The Python Tutorial (official docs), Section 3: An Informal Introduction to Python",
+      "u": "https://docs.python.org/3/tutorial/introduction.html"
+     },
+     {
+      "t": "The Python Tutorial, Floating-Point Arithmetic: Issues and Limitations",
+      "u": "https://docs.python.org/3/tutorial/floatingpoint.html"
+     }
+    ]
+   },
+   {
+    "goal": "Students trace branches and loops, predict range(), and avoid off-by-one and infinite-loop bugs.",
+    "answers": "<p><strong>Written:</strong> count with >= 50; the trace for [55, 10, 50, 49] gives 2. <strong>Deeper:</strong> 3. <strong>Hands-on:</strong> 5, 20, 20, 50, 60.</p>",
+    "mistakes": [
+     "Including the stop value of range",
+     "Using > when >= was meant",
+     "Forgetting to update the variable a while loop checks"
+    ],
+    "ext": "Rewrite the Step 4 savings loop with a for loop and range, and explain when a while loop is the better choice.",
+    "read": [
+     {
+      "t": "The Python Tutorial (official docs), Section 4: More Control Flow Tools",
+      "u": "https://docs.python.org/3/tutorial/controlflow.html"
+     },
+     {
+      "t": "Downey, Think Python (3rd ed.), free online: conditionals and iteration",
+      "u": "https://allendowney.github.io/ThinkPython/"
+     }
+    ]
+   },
+   {
+    "goal": "Students index, slice, copy and look up data correctly, and build word counts with a dictionary.",
+    "answers": "<p><strong>Written:</strong> price[\"rice\"], price[\"sugar\"] = 70, price.get(\"x\", 0); KeyError for missing keys. <strong>Deeper:</strong> [0, 1, 4, 9]. <strong>Hands-on:</strong> varies; counts must total 10.</p>",
+    "mistakes": [
+     "Starting indexes at 1",
+     "Including the stop index in a slice",
+     "Expecting b = a to copy a list"
+    ],
+    "ext": "Use collections.Counter to count the words in Step 5 and compare its result and speed with the dictionary loop.",
+    "read": [
+     {
+      "t": "The Python Tutorial (official docs), Section 5: Data Structures",
+      "u": "https://docs.python.org/3/tutorial/datastructures.html"
+     },
+     {
+      "t": "Downey, Think Python (3rd ed.), free online: lists, dictionaries and strings",
+      "u": "https://allendowney.github.io/ThinkPython/"
+     }
+    ]
+   },
+   {
+    "goal": "Students define and call functions, keep return and print distinct, use defaults, and test with assert.",
+    "answers": "<p><strong>Written:</strong> return paid − total if paid ≥ total else 0; asserts like change(100, 75) == 25 and change(75, 75) == 0. <strong>Deeper:</strong> 24. <strong>Hands-on:</strong> 13, 13, 14.8, 23.8.</p>",
+    "mistakes": [
+     "Printing inside a function instead of returning",
+     "Confusing parameters with arguments",
+     "Comparing floats with == without rounding"
+    ],
+    "ext": "Write fare with the base fare and per-km rate as default parameters, and test that changing the defaults changes only new calls.",
+    "read": [
+     {
+      "t": "The Python Tutorial (official docs), Section 4.8: Defining Functions",
+      "u": "https://docs.python.org/3/tutorial/controlflow.html"
+     },
+     {
+      "t": "Downey, Think Python (3rd ed.), free online: functions and return values",
+      "u": "https://allendowney.github.io/ThinkPython/"
+     }
+    ]
+   },
+   {
+    "goal": "Students read tracebacks, map error types to causes, handle expected bad input narrowly, and debug methodically.",
+    "answers": "<p><strong>Written:</strong> empty list; guard with a length check, or catch ZeroDivisionError and report \"no data.\" <strong>Deeper:</strong> 13.0 2. <strong>Hands-on:</strong> IndexError, KeyError, ZeroDivisionError, ValueError, TypeError.</p>",
+    "mistakes": [
+     "Reading the traceback from the top instead of the bottom",
+     "Using a bare except",
+     "Silently skipping bad data without counting it"
+    ],
+    "ext": "Use raise ValueError(...) in mean() for empty input instead of returning None, and discuss which design is clearer for callers.",
+    "read": [
+     {
+      "t": "The Python Tutorial (official docs), Section 8: Errors and Exceptions",
+      "u": "https://docs.python.org/3/tutorial/errors.html"
+     },
+     {
+      "t": "Python documentation: Built-in Exceptions",
+      "u": "https://docs.python.org/3/library/exceptions.html"
+     }
+    ]
+   },
+   {
+    "goal": "Students read and write CSV and text files safely, convert fields before computing, and structure a data program as small functions.",
+    "answers": "<p><strong>Written:</strong> e.g. read_rows(path), to_numbers(rows), summarize(values); handle blanks and \"n/a\". <strong>Deeper:</strong> 3. <strong>Hands-on:</strong> float(\"\") raises ValueError; skip with try/except and count.</p>",
+    "mistakes": [
+     "Doing math on strings read from a file",
+     "Splitting CSV lines by hand",
+     "Forgetting encoding=\"utf-8\""
+    ],
+    "ext": "Extend the program to read several monthly CSV files in a folder and report the wettest month, using functions you already wrote.",
+    "read": [
+     {
+      "t": "The Python Tutorial (official docs), Section 7.2: Reading and Writing Files",
+      "u": "https://docs.python.org/3/tutorial/inputoutput.html"
+     },
+     {
+      "t": "Python documentation: csv — CSV File Reading and Writing",
+      "u": "https://docs.python.org/3/library/csv.html"
+     }
+    ]
+   }
+  ]
+ }
+}

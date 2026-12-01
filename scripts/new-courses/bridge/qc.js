@@ -118,6 +118,8 @@ function course(id) {
     if (p && p.chart && p.chart.labels.length !== p.chart.values.length) flag(id, w + ": chart labels and values differ in length");
   });
   balance(id, "sim", sm.steps.map(function (s) { return s.a; }), 3);
+  var pt = (sm.ui.panels || []).map(function (p) { return p && p.title; });
+  if (new Set(pt).size !== pt.length) flag(id, "sim panel titles must differ, so the board visibly changes each step");
   var sf = path.join(ROOT, "bridge", id + "-sim.js"); if (!fs.existsSync(sf)) flag(id, "sim file not built");
   /* demos */
   (c.demos || []).forEach(function (n) { checkDemo(id, n); });

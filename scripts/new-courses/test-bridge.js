@@ -22,7 +22,9 @@ var server = http.createServer(function (req, res) {
 var DEMOS = {
   "cb-prob-bayes": [[[], "PPV = 180/670 = 26.9%", "180/670 ≈ 26.9%"], [["1%"], "= 15.4%", null], [["5%"], "PPV = 450/925 = 48.6%", "450/925 ≈ 48.6%"], [["20%"], "PPV = 1,800/2,200 = 81.8%", "1,800/2,200 ≈ 81.8%"], [["2%"], "= 26.9%", null]],
   "cb-stats-moe": [[[], "n = 400: SE = 0.024, margin = 0.048, 95% CI 0.552 to 0.648", "0.552 to 0.648"], [["n = 100"], "margin = 0.096", "0.096 for"], [["n = 1600"], "margin = 0.024", "0.024 for 1,600"]],
-  "cb-linalg-transform": [[["Scale S"], "v = (4, 3)", "= (4, 3)"], [["Reset", "Rotate R"], "v = (−1, 2)", "= (−1, 2)"], [["Reset", "Shear H"], "v = (3, 1)", "= (3, 1)"], [["Reset", "Rotate R", "Scale S"], "R, then S: v = (−2, 6)", "= (−2, 6)"]]
+  "cb-linalg-transform": [[["Scale S"], "v = (4, 3)", "= (4, 3)"], [["Reset", "Rotate R"], "v = (−1, 2)", "= (−1, 2)"], [["Reset", "Shear H"], "v = (3, 1)", "= (3, 1)"], [["Reset", "Rotate R", "Scale S"], "R, then S: v = (−2, 6)", "= (−2, 6)"]],
+  "cb-calc-gd": [[[], "η = 0.25, step 0: c = 0, loss = 33.67", "≈ 33.67"], [["Step"], "step 1: c = 2.5, loss = 14.92", "33.67, 14.92"], [["Step"], "step 2: c = 3.75, loss = 10.23", "14.92, 10.23"], [["η = 1.1", "Step", "Step"], "step 2: c = −2.2, loss = 60.51", "44.67, 60.51"], [["η = 0.5", "Step"], "step 1: c = 5, loss = 8.67", "≈ 8.67"]],
+  "cb-py-trace": [[[], "total = 0 (before the loop)", null], [["Next line", "Next line"], "r = 12, total = 12", "0 → 12 → 12 → 19 → 39"], [["Next line", "Next line", "Next line", "Next line", "Next line", "Next line", "Next line"], "Loop done. print(total) shows 39", "0 → 12 → 12 → 19 → 39"], [["Reset"], "total = 0 (before the loop)", null]]
 };
 var fails = [], passes = 0;
 function ok(c, m) { if (c) passes++; else fails.push(m); }

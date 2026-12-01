@@ -11,12 +11,12 @@ module.exports = {
         { id: "cb-prob", title: "Probability for AI", status: "built" },
         { id: "cb-stats", title: "Statistics and inference", status: "built" },
         { id: "cb-linalg", title: "Vectors and matrices", status: "built" },
-        { id: "cb-calc", title: "Change and optimization", status: "planned" }
+        { id: "cb-calc", title: "Change and optimization", status: "built" }
       ] },
     { id: "python", name: "Programming with Python", fil: "Programming gamit ang Python",
       blurb: ["Write, test and fix small programs.", "Sumulat, mag-test at mag-ayos ng maliliit na program."],
       courses: [
-        { id: "cb-py", title: "Python foundations", status: "planned" },
+        { id: "cb-py", title: "Python foundations", status: "built" },
         { id: "cb-algo", title: "Algorithms and complexity", status: "planned" },
         { id: "cb-sql", title: "Databases and SQL", status: "planned" },
         { id: "cb-test", title: "Testing and debugging", status: "planned" }

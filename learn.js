@@ -99,7 +99,7 @@ window.RA2Learn=function(m,A){
     h("div",{class:"bar","aria-hidden":"true"},[h("span",{style:"width:"+(ls.length?Math.round(100*dn/ls.length):0)+"%"})]),ol]))});return w}
  function meta4(mod,s){return units(mod).length+" "+T("units","unit")+" · "+countLine(s)}
  /* ---- College Bridge: totals between BRIDGE and END markers; full catalog in bridge/catalog.js (both written by build.js) ---- */
- var BX=/*BRIDGE*/{"groups":6,"courses":24,"built":3,"lessons":144,"sims":24}/*END*/;
+ var BX=/*BRIDGE*/{"groups":6,"courses":24,"built":5,"lessons":144,"sims":24}/*END*/;
  var BRT=["Red Arrow College Bridge","College-level AI courses that prepare you for AI programs at Philippine colleges. Best after Level 2 of the AI track.","Mga kursong pang-kolehiyo sa AI na maghahanda sa iyo para sa mga AI program sa mga kolehiyo sa Pilipinas. Pinakamainam pagkatapos ng Level 2 ng AI track.",BX.groups+" "+T("groups","grupo")+" · "+BX.courses+" "+T("courses","kurso")+" · "+BX.lessons+" "+T("lessons","aralin")+" · "+BX.sims+" "+T("sims","sim")];
  function brHref(it){return it[0]==="lesson"?"lesson.html?id="+it[1]:it[0]==="sim"?"sim.html?id="+it[1]:"practice.html?id="+it[1]}
  function brKind(k){return {lesson:T("Lesson","Aralin"),sim:T("Simulation","Simulasyon"),project:T("Capstone","Capstone"),unit:T("Unit test","Unit test")}[k[0]]}

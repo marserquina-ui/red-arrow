@@ -2,7 +2,7 @@
 
 A check script recomputes every number, asserts answers and key strings, and calls report(),
 which writes <course>.numbers.json: the only numbers qc.js lets the course show."""
-import hashlib, json, math, os, subprocess, sys
+import hashlib, json, math, os, re, subprocess, sys
 from decimal import Decimal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,8 +40,9 @@ class Course:
             self.check(qq["wrong"] == wrong, f"wrong answers {qq['wrong']!r} should be {wrong!r} ({qq['q'][:50]})")
 
     def has(self, blob, *subs):
+        plain = re.sub(r"<[^>]+>", "", blob)
         for s in subs:
-            self.check(s in blob, f"expected {s!r} in the text")
+            self.check(s in blob or s in plain, f"expected {s!r} in the text")
 
     def report(self):
         digest = hashlib.sha256(open(self.src_path, "rb").read()).hexdigest()
@@ -56,7 +57,8 @@ class Course:
 
 
 def canon(s):
-    return format(Decimal(str(s).replace(",", "")).normalize(), "f")
+    """Canonical absolute value: qc.js reads digits without their sign."""
+    return format(abs(Decimal(str(s).replace(",", "").replace("−", "-"))).normalize(), "f")
 
 
 def r(x, d):

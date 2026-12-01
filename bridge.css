@@ -7,3 +7,5 @@
 .lab-bar-fill{display:block;height:100%;background:var(--red)}.lab-bar-v{min-width:2.5rem;text-align:right}
 .deep-demo{border:1px dashed var(--line);border-radius:10px;padding:.6rem;margin-top:.7rem}.deep-demo .bar{margin-top:.4rem}
 .deep-teacher summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}.deep-teacher h3{font-size:1rem;margin:.8rem 0 .3rem}
+.deep-text pre,.deep-demo pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.45;white-space:pre;overflow-x:auto;margin:.5rem 0;padding:.55rem .7rem;border-radius:8px;text-align:left}
+pre.code,pre.out{text-align:left}pre.code{background:var(--track)}pre.out{border-left:3px solid var(--red);background:transparent}.quiz-q code,.deep-text code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
