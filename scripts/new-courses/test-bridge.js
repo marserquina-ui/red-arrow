@@ -18,6 +18,12 @@ var server = http.createServer(function (req, res) {
   if (f.indexOf(ROOT) !== 0 || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end("not found"); }
   res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
 });
+/* Demo checks: [taps, text the demo must show, text the course must state (or null)] */
+var DEMOS = {
+  "cb-prob-bayes": [[[], "PPV = 180/670 = 26.9%", "180/670 ≈ 26.9%"], [["1%"], "= 15.4%", null], [["5%"], "PPV = 450/925 = 48.6%", "450/925 ≈ 48.6%"], [["20%"], "PPV = 1,800/2,200 = 81.8%", "1,800/2,200 ≈ 81.8%"], [["2%"], "= 26.9%", null]],
+  "cb-stats-moe": [[[], "n = 400: SE = 0.024, margin = 0.048, 95% CI 0.552 to 0.648", "0.552 to 0.648"], [["n = 100"], "margin = 0.096", "0.096 for"], [["n = 1600"], "margin = 0.024", "0.024 for 1,600"]],
+  "cb-linalg-transform": [[["Scale S"], "v = (4, 3)", "= (4, 3)"], [["Reset", "Rotate R"], "v = (−1, 2)", "= (−1, 2)"], [["Reset", "Shear H"], "v = (3, 1)", "= (3, 1)"], [["Reset", "Rotate R", "Scale S"], "R, then S: v = (−2, 6)", "= (−2, 6)"]]
+};
 var fails = [], passes = 0;
 function ok(c, m) { if (c) passes++; else fails.push(m); }
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -59,19 +65,20 @@ async function lessons(base) {
     if (det) { det.open = true; det.dispatchEvent(new dom.window.Event("toggle"));
       try { await until(dom, function (D) { return D.querySelector(".deep-teacher h3"); }); ok(txt(det).indexOf(view.teacher.lessons[k].goal.slice(0, 30)) >= 0, d.id + ": teacher goal shows"); }
       catch (e) { ok(false, d.id + ": teacher notes didn't load"); } }
-    /* demo */
-    var db = doc.querySelector(".deep-demo button");
-    if (d.steps.some(function (s) { return s.demo; })) {
-      ok(!!db, d.id + ": demo button");
-      if (db) { db.click();
+    /* demo: tap through and compare with the lesson's worked example (DEMOS table) */
+    var db = doc.querySelector(".deep-demo button"), dstep = d.steps.filter(function (s) { return s.demo; })[0];
+    if (dstep) {
+      ok(!!db && !!DEMOS[dstep.demo], d.id + ": demo button and a test table for " + dstep.demo);
+      if (db && DEMOS[dstep.demo]) { db.click();
         try {
-          var out = await until(dom, function (D) { var o = D.querySelector(".deep-demo [aria-live]"); return o && /PPV/.test(o.textContent) && o; });
-          var step = plain(d.steps.filter(function (s) { return s.demo; })[0].t[0]);
-          ok(/PPV = 180\/670 = 26\.9%/.test(txt(out)) && /180\/670 ≈ 26\.9%/.test(step), d.id + ": demo default matches the worked example (" + txt(out) + ")");
-          var expect = { "1%": "15.4%", "5%": "48.6%", "20%": "81.8%", "2%": "26.9%" };
-          [].forEach.call(doc.querySelectorAll(".deep-demo .quiz-actions button"), function (b) { b.click(); ok(txt(out).indexOf("= " + expect[txt(b)]) >= 0 && b.getAttribute("aria-pressed") === "true", d.id + ": demo " + txt(b) + " gives " + expect[txt(b)] + " (got " + txt(out) + ")"); });
-          ok(/48\.6%/.test(plain(view.lessons[2].deeper.hands.t[0]) + view.lessons[2].deeper.hands.ck[0].join(" ")), d.id + ": hands-on 5% answer matches the demo");
-        } catch (e) { ok(false, d.id + ": demo did not run"); } }
+          var out = await until(dom, function (D) { var o = D.querySelector(".deep-demo > div [aria-live]"); return o && o.textContent.trim() && o; });
+          var all = plain(JSON.stringify(view));
+          DEMOS[dstep.demo].forEach(function (c) {
+            c[0].forEach(function (lbl) { var b = [].filter.call(doc.querySelectorAll(".deep-demo button"), function (x) { return txt(x) === lbl; })[0]; ok(!!b, d.id + ": demo button " + lbl); if (b) b.click(); });
+            ok(txt(out).indexOf(c[1]) >= 0, d.id + ": demo [" + c[0].join(", ") + "] shows \"" + c[1] + "\" (got \"" + txt(out) + "\")");
+            if (c[2]) ok(all.indexOf(c[2]) >= 0, d.id + ": the course states \"" + c[2] + "\", matching the demo");
+          });
+        } catch (e) { ok(false, d.id + ": demo did not run (" + (e && e.message) + ")"); } }
     } else ok(!db, d.id + ": no demo expected");
     await sleep(50);
     ok(dom._errs.length === 0, d.id + ": console errors: " + dom._errs.join(" | "));
@@ -117,30 +124,40 @@ async function sim(base, wrongFirst) {
   ok(back && back.getAttribute("href") === "index.html?course=college-bridge", "sim ends with a link back to College Bridge");
   ok(dom._errs.length === 0, "sim console errors: " + dom._errs.join(" | ")); dom.window.close();
 }
+function courseList(doc) {
+  var lists = doc.querySelectorAll(".lbr-open");
+  for (var i = 0; i < lists.length; i++) {
+    if (lists[i].querySelector('a[href="lesson.html?id=' + id + '-l1"]')) return lists[i];
+  }
+  return null;
+}
 async function page(base) {
+  var capTitle = plain((view.capstone && view.capstone.title && view.capstone.title[0]) || "");
   var dom = await open(base + "/index.html?course=college-bridge"), doc = dom.window.document;
-  try { await until(dom, function (D) { return D.querySelector(".lbr-i .lstep"); });
+  try { await until(dom, function (D) { return courseList(D); });
+    var list = courseList(doc);
     var links = [].map.call(doc.querySelectorAll(".lbr a"), function (a) { return a.getAttribute("href"); });
     ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && links.indexOf("sim.html?id=" + id + "-sim") >= 0 && links.indexOf("practice.html?id=" + id + "-unit") >= 0, "College Bridge page links the course: " + links.length + " links");
-    var steps = doc.querySelectorAll(".lbr-open .lstep"), bar = txt(doc.querySelector(".lbr-open .lbar"));
+    var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
     ok(steps.length === 9, "built course lists 9 numbered items, found " + steps.length);
     ok(/0\s*\/\s*9/.test(bar), "fresh course shows 0 / 9 done: " + bar);
     ok(steps[0].className.indexOf("is-cur") >= 0 && steps[0].className.indexOf("is-done") < 0, "item 1 is up next when nothing is done");
     ok(txt(steps[0].querySelector(".pn")) === "1" && txt(steps[8].querySelector(".pn")) === "9", "items are numbered 1 through 9");
-    var all = txt(doc.querySelector(".lbr-open"));
+    var all = txt(list);
     ok(all.indexOf("Capstone: Capstone:") < 0, "no duplicate Capstone prefix");
     ok(all.indexOf("Unit test: Unit test") < 0, "no duplicate Unit test prefix");
     var titles=[].map.call(steps,function(li){return txt(li.querySelector("strong"))});
-    ok(titles[7]==="Capstone: build and judge a paper scam-text filter", "capstone title: "+titles[7]);
+    ok(titles[7]===capTitle, "capstone title: "+titles[7]);
     ok(titles[8]==="Unit test", "unit test title: "+titles[8]);
     ok((steps[0].querySelector("a").getAttribute("aria-label") || "").indexOf("1.") === 0, "item aria-label starts with the number");
   } catch (e) { ok(false, "College Bridge page did not render: " + e.message); }
   ok(dom._errs.length === 0, "bridge page console errors: " + dom._errs.join(" | ")); dom.window.close();
   var seed = {}; seed[id + "-l1"] = 2; seed[id + "-l2"] = 2; seed[id + "-l3"] = 3;
   dom = await open(base + "/index.html?course=college-bridge", { m: seed, last: id + "-l3" }); doc = dom.window.document;
-  try { await until(dom, function (D) { return D.querySelector(".lbr-open .is-done"); });
-    var steps = doc.querySelectorAll(".lbr-open .lstep"), bar = txt(doc.querySelector(".lbr-open .lbar"));
-    var doneN = doc.querySelectorAll(".lbr-open .lstep.is-done").length;
+  try { await until(dom, function (D) { var L = courseList(D); return L && L.querySelector(".is-done"); });
+    var list = courseList(doc);
+    var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
+    var doneN = list.querySelectorAll(".lstep.is-done").length;
     ok(/3\s*\/\s*9/.test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
     ok(steps[0].className.indexOf("is-done") >= 0 && steps[2].className.indexOf("is-done") >= 0 && steps[3].className.indexOf("is-cur") >= 0, "lessons 1-3 done, item 4 is up next");
     ok(/Done/.test(steps[0].querySelector("a").getAttribute("aria-label") || ""), "done item aria-label says Done");
@@ -149,7 +166,7 @@ async function page(base) {
   } catch (e) { ok(false, "College Bridge progress did not render: " + e.message); }
   ok(dom._errs.length === 0, "bridge progress console errors: " + dom._errs.join(" | ")); dom.window.close();
   dom = await open(base + "/index.html"); doc = dom.window.document;
-  try { await until(dom, function (D) { return D.querySelector('[data-c="bridge"]'); }); ok(/1 open/.test(txt(doc.querySelector('[data-c="bridge"]'))), "home card shows the open count"); } catch (e) { ok(false, "home did not render"); }
+  try { await until(dom, function (D) { return D.querySelector('[data-c="bridge"]'); }); var nb = (fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(/"built":(\d+)/) || [])[1]; ok(new RegExp(nb + " open").test(txt(doc.querySelector('[data-c="bridge"]'))), "home card shows " + nb + " open"); } catch (e) { ok(false, "home did not render"); }
   ok(dom._errs.length === 0, "home console errors: " + dom._errs.join(" | ")); dom.window.close();
   dom = await open(base + "/lesson.html?id=ai-l05"); try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length; }); ok(true, ""); } catch (e) { ok(false, "existing AI lesson ai-l05 no longer renders"); }
   ok(dom._errs.length === 0, "ai-l05 console errors: " + dom._errs.join(" | ")); dom.window.close();

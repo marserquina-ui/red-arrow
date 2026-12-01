@@ -60,10 +60,10 @@ W.RA2DeepRender=function(m,id,A){
  /* ---- College Bridge: next link, tap-to-load demo, tap-to-load teacher notes (kept out of the lesson file to save data) ---- */
  function nextBtn(){return h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:d.next.href,text:d.next.label})])}
  function loadJs(src,ok,bad){var e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=bad;document.head.appendChild(e)}
- function demo(name){var w=h("div",{class:"deep-demo"}),out=h("div",{"aria-live":"polite"}),b=h("button",{type:"button",class:"btn btn-outline",text:T("Try the demo","Subukan ang demo"),onclick:function(){b.disabled=true;
-   function run(){b.remove();try{W.RA2Demos[name](out)}catch(e){out.textContent=T("The demo couldn't start.","Hindi masimulan ang demo.")}}
-   if((W.RA2Demos||{})[name])run();else loadJs("bridge/demos/"+name+".js",run,function(){b.disabled=false;out.textContent=T("The demo couldn't load. Check your connection.","Hindi ma-load ang demo. Tingnan ang koneksyon.")})}});
-  w.appendChild(b);w.appendChild(out);return w}
+ function demo(name){var w=h("div",{class:"deep-demo"}),out=h("div"),msg=h("p",{class:"muted","aria-live":"polite"}),b=h("button",{type:"button",class:"btn btn-outline",text:T("Try the demo","Subukan ang demo"),onclick:function(){b.disabled=true;
+   function run(){b.remove();try{W.RA2Demos[name](out)}catch(e){msg.textContent=T("The demo couldn't start.","Hindi masimulan ang demo.")}}
+   if((W.RA2Demos||{})[name])run();else loadJs("bridge/demos/"+name+".js",run,function(){b.disabled=false;msg.textContent=T("The demo couldn't load. Check your connection.","Hindi ma-load ang demo. Tingnan ang koneksyon.")})}});
+  w.appendChild(b);w.appendChild(out);w.appendChild(msg);return w}
  function teacher(){var det=h("details",{class:"card deep-teacher"}),body=h("div"),done=false;det.appendChild(h("summary",{text:T("For teachers","Para sa mga guro")}));det.appendChild(body);
   function fill(){var t=((W.RA2BridgeTeacher||{})[d.course]||{lessons:[]}).lessons[d.n-1];if(!t){body.textContent=T("Teacher notes couldn't load.","Hindi ma-load ang notes ng guro.");return}
    body.appendChild(H("p",{},"<strong>Goal:</strong> "+t.goal));body.appendChild(H("div",{},"<h3>Worked answers</h3>"+t.answers));

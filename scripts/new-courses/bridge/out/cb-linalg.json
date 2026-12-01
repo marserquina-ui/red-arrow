@@ -1,0 +1,2105 @@
+{
+ "id": "cb-linalg",
+ "title": "Vectors and matrices",
+ "group": "Math for AI",
+ "lessons": [
+  {
+   "id": "cb-linalg-l1",
+   "m": "cb",
+   "course": "cb-linalg",
+   "n": 1,
+   "title": [
+    "Vectors as data",
+    ""
+   ],
+   "min": "16",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>Red Arrow College Bridge · Math for AI.</strong> College-level, in English. Paper is enough: every lesson works with a notebook and a basic calculator. Read slowly, work every example yourself, and check your numbers before you look at the answer.</p>",
+     ""
+    ],
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>write data as vectors and name their dimension</li><li>add vectors and multiply them by scalars</li><li>compute Euclidean and Manhattan norms</li><li>make a unit vector and an average (centroid) of vectors</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "➡️",
+     "h": "A list of numbers with meaning",
+     "t": [
+      "<p>A <strong>vector</strong> is an ordered list of numbers, its <strong>components</strong>. The number of components is its <strong>dimension</strong>. To an AI system, almost everything is a vector: a mango might be (weight in kg, length in cm, sweetness), a student's quiz record (7, 9, 6, 10), a word an <strong>embedding</strong> with hundreds of components.</p><p>Order matters: (5, 3, 8) and (3, 5, 8) are different vectors. We write vectors in bold or with an arrow, like <strong>a</strong>.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "➕",
+     "h": "Adding and scaling",
+     "t": [
+      "<p>Add vectors component by component; multiplying by a <strong>scalar</strong> (a single number) multiplies every component. A store's weekly sales of (rice kg, egg trays, load cards): <strong>a</strong> = (5, 3, 8). A second store: <strong>b</strong> = (2, 4, 1).</p><p><strong>a</strong> + <strong>b</strong> = (7, 7, 9), the two stores' totals. 2<strong>a</strong> = (10, 6, 16), double the first store's sales. You can only add vectors of the same dimension.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📏",
+     "h": "Length: the norm",
+     "t": [
+      "<p>The <strong>Euclidean norm</strong> ‖<strong>v</strong>‖ = √(<em>v</em>₁² + <em>v</em>₂² + …) is the vector's length, from the Pythagorean theorem. ‖(3, 4)‖ = √(9 + 16) = 5. In three dimensions, ‖(1, 2, 2)‖ = √(1 + 4 + 4) = 3.</p><p>The <strong>Manhattan norm</strong> adds absolute values: |3| + |4| = 7, like walking city blocks instead of cutting across. Both show up in AI, for example as penalties on model weights.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧭",
+     "h": "Unit vectors",
+     "t": [
+      "<p>Dividing a vector by its norm gives a <strong>unit vector</strong>, length 1, pointing the same way: (3, 4)/5 = (0.6, 0.8). Check: √(0.36 + 0.64) = 1.</p><p>Unit vectors separate <em>direction</em> from <em>size</em>. That will matter in Lesson 2, where two texts about the same topic should match even if one is much longer.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎯",
+     "h": "Averages of vectors",
+     "t": [
+      "<p>The <strong>centroid</strong> (mean vector) averages each component. The two stores' average week: ((5 + 2)/2, (3 + 4)/2, (8 + 1)/2) = (3.5, 3.5, 4.5).</p><p>Clustering algorithms such as <em>k</em>-means describe each group by its centroid, and many models start by subtracting the mean vector so data center on zero, the vector version of the z-scores from Statistics and inference.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What is ‖(2, −3, 6)‖?",
+      ""
+     ],
+     "ch": [
+      [
+       "7",
+       "5",
+       "11",
+       "49"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "√(4 + 9 + 36) = √49 = 7.",
+      ""
+     ],
+     "pk": [
+      "B) 5 = 2 − 3 + 6 adds the components, signs and all. · C) 11 = |2| + |−3| + |6| is the Manhattan norm. · D) 49 is the sum of squares before the square root.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Compute 3(1, −2) + (4, 5).",
+      ""
+     ],
+     "ch": [
+      [
+       "(7, 3)",
+       "(15, 9)",
+       "(7, −1)",
+       "(5, 3)"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "3(1, −2) = (3, −6). Add (4, 5): (7, −1).",
+      ""
+     ],
+     "pk": [
+      "A) (7, 3) forgets to multiply the −2 by 3. · B) (15, 9) multiplies the sum (5, 3) by 3, scaling both vectors. · D) (5, 3) forgets the scalar 3 entirely.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "What is the unit vector in the direction of (0, 5)?",
+      ""
+     ],
+     "ch": [
+      [
+       "(0, 5)",
+       "(0, 1)",
+       "(0, 25)",
+       "(0, 0.2)"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "‖(0, 5)‖ = 5, and (0, 5)/5 = (0, 1).",
+      ""
+     ],
+     "pk": [
+      "A) (0, 5) has length 5, not 1. · C) (0, 25) squares the components instead of dividing. · D) (0, 0.2) divides by 25, the squared norm.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Describe three things in your barangay as vectors with 3 components each (say what each component means and its unit). Then explain why the order of components must be the same for every vector before you can add or compare them.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "Each of my vectors has 3 labelled components with units",
+      "I used the same component order for all three",
+      "I explained that adding mismatched components mixes up quantities",
+      "I computed the norm of one vector"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Linear combinations and span",
+     "t": [
+      "<p>A <strong>linear combination</strong> of vectors adds scaled copies: <em>a</em><strong>u</strong> + <em>b</em><strong>v</strong>. The set of all combinations is the <strong>span</strong>. Every 2D vector is a combination of (1, 0) and (0, 1), so they span the plane. They form a <strong>basis</strong>. (1, 1) and (1, −1) form another basis: different building blocks, same plane.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Write (5, 1) as a(1, 1) + b(1, −1). What are a and b?",
+       ""
+      ],
+      "ch": [
+       [
+        "a = 2, b = 3",
+        "a = 3, b = 2",
+        "a = 5, b = 1",
+        "a = 6, b = 4"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "a + b = 5 and a − b = 1. Adding gives 2a = 6, so a = 3 and b = 2. Check: (3, 3) + (2, −2) = (5, 1).",
+       ""
+      ],
+      "pk": [
+       "A) Swapping gives (2, 2) + (3, −3) = (5, −1), the wrong second component. · C) (5, 5) + (1, −1) = (6, 4), not (5, 1). · D) 6 and 4 are 2a and 2b; divide by 2.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(ruler and paper)",
+     "t": [
+      "<p>Measure the length and width in cm of three flat objects (a notebook, a phone, an ID card). Write each as a vector (length, width). Compute each Euclidean norm (the diagonal) and check one by measuring the diagonal with your ruler.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I wrote three (length, width) vectors with units",
+       "I computed three norms with √(L² + W²)",
+       "My measured diagonal is within a few mm of the norm",
+       "I explained what the norm means physically"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-linalg-l2",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-linalg-l2",
+   "m": "cb",
+   "course": "cb-linalg",
+   "n": 2,
+   "title": [
+    "Dot products and similarity",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>compute a dot product and use it as a weighted sum</li><li>relate the dot product to the angle between vectors</li><li>compute cosine similarity for word-count vectors</li><li>test vectors for orthogonality</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "✖️",
+     "h": "The dot product",
+     "t": [
+      "<p>The <strong>dot product</strong> multiplies matching components and adds: <strong>a</strong> · <strong>b</strong> = <em>a</em>₁<em>b</em>₁ + <em>a</em>₂<em>b</em>₂ + … The result is a single number.</p><p>It's a <strong>weighted sum</strong>. Sales <strong>a</strong> = (5, 3, 8) and prices <strong>p</strong> = (₱52 per kg of rice, ₱9 per egg tray, ₱20 per load card) give revenue <strong>a</strong> · <strong>p</strong> = 260 + 27 + 160 = ₱447. A neuron's first step is exactly this: inputs dotted with weights.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📐",
+     "h": "Dot products and angles",
+     "t": [
+      "<p>Geometrically, <strong>a</strong> · <strong>b</strong> = ‖<strong>a</strong>‖ ‖<strong>b</strong>‖ cos θ, where θ is the angle between them. So the sign tells direction: positive means they point roughly the same way, negative roughly opposite, and zero means <strong>orthogonal</strong> (at right angles).</p><p>(1, 2) · (2, −1) = 2 − 2 = 0, so these are orthogonal. In data, orthogonal features carry non-overlapping information.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📰",
+     "h": "Cosine similarity",
+     "t": [
+      "<p><strong>Cosine similarity</strong> = <strong>a</strong> · <strong>b</strong> / (‖<strong>a</strong>‖ ‖<strong>b</strong>‖), from −1 to 1. Count three words (palay, ulan, presyo) in two farm-news texts: <strong>d</strong>₁ = (2, 1, 0), <strong>d</strong>₂ = (1, 1, 1).</p><p><strong>d</strong>₁ · <strong>d</strong>₂ = 3, ‖<strong>d</strong>₁‖ = √5, ‖<strong>d</strong>₂‖ = √3, so cosine = 3/√15 ≈ 0.775. A third text <strong>d</strong>₃ = (4, 2, 0) is just <strong>d</strong>₁ doubled; its cosine with <strong>d</strong>₁ is exactly 1. Cosine compares direction, so length doesn't matter.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔎",
+     "h": "Search and recommendations",
+     "t": [
+      "<p>A search engine turns your query and every document into vectors, then ranks documents by cosine similarity. Recommenders do the same with user and item vectors: you get items whose vectors point close to yours.</p><p>Modern AI uses learned <strong>embeddings</strong>, where texts with similar meaning end up with high cosine similarity even if they share few exact words. The arithmetic you just did by hand is the same.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "⚠️",
+     "h": "When cosine breaks",
+     "t": [
+      "<p>Cosine divides by the norms, so a zero vector (a text with none of the vocabulary words) gives 0/0: undefined. Real systems check for that first.</p><p>And cosine ignores size on purpose. For word counts, that's usually what you want. For sales vectors, a store selling (50, 30, 80) and one selling (5, 3, 8) get cosine 1, though they're very different businesses. Pick the measure that matches the question.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Compute (1, 2, 3) · (4, 0, −1).",
+      ""
+     ],
+     "ch": [
+      [
+       "(4, 0, −3)",
+       "9",
+       "1",
+       "7"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "1 × 4 + 2 × 0 + 3 × (−1) = 4 + 0 − 3 = 1.",
+      ""
+     ],
+     "pk": [
+      "A) (4, 0, −3) multiplies componentwise but forgets to add. · B) 9 adds matching components (5 + 2 + 2) instead of multiplying them. · D) 7 = 4 + 0 + 3 drops the minus sign.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "What is the cosine similarity of (1, 0) and (1, 1)?",
+      ""
+     ],
+     "ch": [
+      [
+       "Exactly 1",
+       "About 0.707",
+       "Exactly 0.5",
+       "Exactly 45"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Dot = 1. Norms 1 and √2. Cosine = 1/√2 ≈ 0.707.",
+      ""
+     ],
+     "pk": [
+      "A) 1 is the dot product before dividing by the norms. · C) 0.5 divides by 2 = ‖(1, 1)‖² instead of the norms' product. · D) 45 is the angle in degrees, not its cosine.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which pair has the highest cosine similarity?",
+      ""
+     ],
+     "ch": [
+      [
+       "(1, 2) and (2, 4)",
+       "(1, 2) and (1, 3)",
+       "(1, 2) and (2, −1)",
+       "(1, 2) and (1, 2.5)"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "(2, 4) = 2 × (1, 2): same direction, cosine exactly 1.",
+      ""
+     ],
+     "pk": [
+      "B) Cosine ≈ 0.990: close, but a slightly different direction. · C) Dot product 0: they're orthogonal, cosine 0. · D) Cosine ≈ 0.997: very close, but not exactly the same direction.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>A barangay library wants to suggest similar farming guides. Explain how word-count vectors and cosine similarity could do it, why a long guide and a short guide on the same topic can still match, and one case where the method would fail.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I described turning each guide into word counts over a fixed vocabulary",
+      "I explained that cosine compares direction, not length",
+      "I named a failure, like synonyms or a guide with no vocabulary words",
+      "I gave a small numeric example"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Projection",
+     "t": [
+      "<p>The <strong>projection</strong> of <strong>a</strong> onto <strong>b</strong> is the part of <strong>a</strong> that points along <strong>b</strong>: (<strong>a</strong> · <strong>b</strong> / ‖<strong>b</strong>‖²) <strong>b</strong>. What's left, <strong>a</strong> minus the projection, is orthogonal to <strong>b</strong>. Least squares (Lesson 6) is a projection: the best-fit predictions are the projection of the data onto the space the model can reach.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "What is the projection of (3, 4) onto (1, 0)?",
+       ""
+      ],
+      "ch": [
+       [
+        "(3, 4)",
+        "(0, 4)",
+        "(5, 0)",
+        "(3, 0)"
+       ],
+       []
+      ],
+      "a": 3,
+      "why": [
+       "(3, 4) · (1, 0) = 3 and ‖(1, 0)‖² = 1, so the projection is 3 × (1, 0) = (3, 0).",
+       ""
+      ],
+      "pk": [
+       "A) (3, 4) is the original vector, not its part along (1, 0). · B) (0, 4) is the leftover part, orthogonal to (1, 0). · C) 5 is ‖(3, 4)‖, not the component along (1, 0).",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Write two short made-up farm notes (two sentences each). Count four words of your choice in each to make two 4D vectors. Compute their dot product, norms and cosine similarity, then add a third note that's one note repeated twice and confirm its cosine with the original is 1.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My two vectors use the same 4-word order",
+       "I computed the cosine correctly",
+       "My repeated note gave cosine 1",
+       "I wrote one sentence on what my cosine means"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-linalg-l3",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-linalg-l3",
+   "m": "cb",
+   "course": "cb-linalg",
+   "n": 3,
+   "title": [
+    "Distance, scaling and nearest neighbors",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>compute Euclidean and Manhattan distances</li><li>classify with 1-nearest and k-nearest neighbors</li><li>show how unscaled features distort distances</li><li>rescale features with z-scores or min–max scaling</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📍",
+     "h": "Distance between vectors",
+     "t": [
+      "<p>The <strong>Euclidean distance</strong> between <strong>a</strong> and <strong>b</strong> is the norm of their difference, ‖<strong>a</strong> − <strong>b</strong>‖. From (1, 2) to (4, 6): the difference is (3, 4), so the distance is √(9 + 16) = 5. The <strong>Manhattan distance</strong> is |3| + |4| = 7.</p><p>\"Similar\" in many AI systems simply means \"close\" in this sense.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🌾",
+     "h": "Nearest-neighbor classification",
+     "t": [
+      "<p><strong>1-nearest neighbor</strong> (1-NN) labels a new example with the label of the closest known example. Two made-up farms: F1 has monthly rainfall 200 mm and soil pH 5.5 and grows rice; F2 has 230 mm and pH 7.0 and grows corn.</p><p>A new farm Q is (212 mm, pH 6.9). Distance to F1: √(12² + 1.4²) ≈ 12.08. To F2: √(18² + 0.1²) ≈ 18.00. So 1-NN says rice. But look at what decided it.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "⚖️",
+     "h": "The scaling problem",
+     "t": [
+      "<p>Rainfall is measured in hundreds; pH barely moves. A 12 mm rain gap counts more than a 1.4 pH gap, though pH matters a lot to crops. Unscaled features let big units win.</p><p>Fix: standardize each feature with z-scores from Statistics and inference. Using SDs of 30 mm and 0.5 pH: Q to F1 becomes √(0.4² + 2.8²) = √8 ≈ 2.83; Q to F2 becomes √(0.6² + 0.2²) = √0.4 ≈ 0.63. Now Q is nearest to F2: corn. Same data, different answer.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🗳️",
+     "h": "k nearest neighbors",
+     "t": [
+      "<p><strong>k-NN</strong> takes the <em>k</em> closest examples and lets them vote. One close but mislabeled example can fool 1-NN; with <em>k</em> = 3 it's outvoted. Larger <em>k</em> gives smoother but blurrier boundaries.</p><p>Ties can happen, such as two neighbors at exactly the same distance or an even vote. Decide a rule in advance (for example, odd <em>k</em> for two classes, or weight votes by closeness) instead of breaking ties by accident.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📦",
+     "h": "Min–max scaling",
+     "t": [
+      "<p>Another rescaling maps each feature to 0..1: <em>x</em>′ = (<em>x</em> − min)/(max − min). If rainfall in the data runs from 150 to 300 mm, then 240 mm becomes (240 − 150)/150 = 0.6.</p><p>Min–max keeps every feature in the same range but is sensitive to one extreme value; z-scores are less so. Either way, compute the scaling from the training data only and reuse it for new examples, or your model quietly cheats.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What is the Euclidean distance between (2, 3) and (5, 7)?",
+      ""
+     ],
+     "ch": [
+      [
+       "5",
+       "7",
+       "25",
+       "3"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Difference (3, 4). Distance = √(9 + 16) = √25 = 5.",
+      ""
+     ],
+     "pk": [
+      "B) 7 = 3 + 4 is the Manhattan distance. · C) 25 forgets the square root. · D) 3 uses only the first component.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A k-NN model ignores soil pH because rainfall is in hundreds of mm. What's the best fix?",
+      ""
+     ],
+     "ch": [
+      [
+       "Use only the feature with the biggest numbers",
+       "Rescale features first, e.g. to z-scores",
+       "Switch from Euclidean to Manhattan distance",
+       "Add more neighbors, for example k = 10"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Rescaling puts features on comparable scales so each can influence the distance.",
+      ""
+     ],
+     "pk": [
+      "A) That makes the problem worse: pH is dropped entirely. · C) Manhattan distance is just as sensitive to units. · D) More neighbors doesn't change which feature dominates the distance.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A query's 3 nearest neighbors are rice (distance 1.2), corn (0.8) and rice (2.0). What does 3-NN predict?",
+      ""
+     ],
+     "ch": [
+      [
+       "Rice, 2 votes to 1",
+       "Corn, the single closest",
+       "No label; it's a tie",
+       "Rice and corn, half each"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "With k = 3 the neighbors vote: two rice, one corn.",
+      ""
+     ],
+     "pk": [
+      "B) That's 1-NN. With k = 3, all three vote. · C) Three votes can't tie between two labels. · D) A k-NN vote picks one label.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Explain to a classmate why the same farm Q in Step 3 was labelled rice before scaling and corn after. Which answer would you trust, and what would you check about the SDs you used?</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said rainfall's large units dominated the unscaled distance",
+      "I explained what dividing by each SD does",
+      "I chose the scaled answer and said why pH matters for crops",
+      "I said the SDs should come from the training data"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "The curse of dimensionality",
+     "t": [
+      "<p>As the number of features grows, points spread out and distances become similar: the nearest and farthest neighbors are almost equally far. With hundreds of features, plain k-NN struggles. That's one reason AI systems first compress data into a few useful dimensions, or learn embeddings where distance carries meaning.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Rainfall ranges from 150 to 300 mm in the training data. What is the min–max scaled value of 240 mm?",
+       ""
+      ],
+      "ch": [
+       [
+        "0.8",
+        "0.6",
+        "1.6",
+        "0.375"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "(240 − 150)/(300 − 150) = 90/150 = 0.6.",
+       ""
+      ],
+      "pk": [
+       "A) 240/300 = 0.8 divides by the max without subtracting the min. · C) 240/150 = 1.6 divides by the range but skips subtracting the min. · D) 90/240 = 0.375 divides by the value instead of the range.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Redo Steps 2 and 3 for a new farm (205 mm, pH 6.0). Compute both distances unscaled, then scaled with SDs 30 mm and 0.5 pH. Does the label change this time?</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "Unscaled: about 5.02 to F1 and 25.02 to F2",
+       "Scaled: about 1.01 to F1 and 2.17 to F2",
+       "Both say F1 (rice)",
+       "I explained why this farm didn't flip"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-linalg-l4",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-linalg-l4",
+   "m": "cb",
+   "course": "cb-linalg",
+   "n": 4,
+   "title": [
+    "Matrices and linear models",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>read a data matrix and its shape</li><li>multiply a matrix by a vector, row by row and column by column</li><li>write a linear model as ŷ = Xw + b</li><li>spot shape mismatches before computing</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🔢",
+     "h": "Matrices as tables of data",
+     "t": [
+      "<p>A <strong>matrix</strong> is a rectangular grid of numbers with <em>m</em> rows and <em>n</em> columns: an <em>m</em> × <em>n</em> matrix. Entry <em>a</em><sub><em>ij</em></sub> sits in row <em>i</em>, column <em>j</em>.</p><p>In machine learning, a <strong>data matrix</strong> <em>X</em> has one row per example and one column per feature. Three days at a sari-sari store, with features (customers, rainy day 0/1), form a 3 × 2 matrix with rows (40, 0), (25, 1) and (30, 0).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "✖️",
+     "h": "Matrix times vector",
+     "t": [
+      "<p>To multiply an <em>m</em> × <em>n</em> matrix by a vector with <em>n</em> components, dot each row with the vector. The result has <em>m</em> components.</p><p>[[1, 2], [3, 4]] times (5, 6): row 1 gives 1 × 5 + 2 × 6 = 17; row 2 gives 3 × 5 + 4 × 6 = 39. Result: (17, 39). The inner sizes must match: a 3 × 2 matrix needs a vector with 2 components.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🏪",
+     "h": "A linear model in one line",
+     "t": [
+      "<p>A <strong>linear model</strong> predicts ŷ = <em>X</em><strong>w</strong> + <em>b</em>: weights <strong>w</strong> and a bias (intercept) <em>b</em> added to every row. Suppose daily sales ≈ ₱30 per customer, minus ₱200 on rainy days, plus ₱500 base: <strong>w</strong> = (30, −200), <em>b</em> = 500.</p><p>Day 1: 40 × 30 + 0 + 500 = ₱1,700. Day 2: 750 − 200 + 500 = ₱1,050. Day 3: 900 + 500 = ₱1,400. One matrix product predicts every day at once; computers make this fast for millions of rows.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧱",
+     "h": "The column view",
+     "t": [
+      "<p>The same product can be read by columns: <em>X</em><strong>w</strong> = <em>w</em>₁ × (column 1) + <em>w</em>₂ × (column 2). For the store, that's 30 × (40, 25, 30) + (−200) × (0, 1, 0) = (1,200, 750, 900) + (0, −200, 0) = (1,200, 550, 900), then add 500 to get (1,700, 1,050, 1,400).</p><p>So predictions are always a linear combination of the feature columns (Lesson 1). That fact is the key to least squares in Lesson 6.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧩",
+     "h": "Shapes and the transpose",
+     "t": [
+      "<p>Before any product, check shapes: (<em>m</em> × <em>n</em>)(<em>n</em> × 1) = <em>m</em> × 1. A mismatch is the most common bug in AI code, and libraries stop with a \"shapes not aligned\" error.</p><p>The <strong>transpose</strong> <em>X</em><sup>T</sup> swaps rows and columns, so a 3 × 2 matrix becomes 2 × 3. You'll see <em>X</em><sup>T</sup><em>X</em> in Lesson 6; it's always square (here 2 × 2).</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Compute [[1, 2], [3, 4]] times (5, 6).",
+      ""
+     ],
+     "ch": [
+      [
+       "(17, 39)",
+       "(23, 34)",
+       "(14, 18)",
+       "(5, 24)"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Row 1: 1 × 5 + 2 × 6 = 17. Row 2: 3 × 5 + 4 × 6 = 39.",
+      ""
+     ],
+     "pk": [
+      "B) (23, 34) dots the columns with the vector, which is the transpose's product. · C) (14, 18) adds the numbers instead of multiplying them in pairs. · D) (5, 24) multiplies only the diagonal entries 1 × 5 and 4 × 6.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A is 4 × 3 and x has 3 components. How many components does Ax have?",
+      ""
+     ],
+     "ch": [
+      [
+       "3",
+       "12",
+       "Undefined: shapes clash",
+       "4"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "(4 × 3)(3 × 1) = 4 × 1: one output per row of A.",
+      ""
+     ],
+     "pk": [
+      "A) 3 is the inner size, which cancels. · B) 12 = 4 × 3 counts A's entries. · C) The inner sizes match (3 and 3), so the product is defined.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A model has w = (2, −1) and b = 3. What does it predict for x = (4, 5)?",
+      ""
+     ],
+     "ch": [
+      [
+       "3",
+       "16",
+       "−6",
+       "6"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "w · x + b = 2 × 4 + (−1) × 5 + 3 = 8 − 5 + 3 = 6.",
+      ""
+     ],
+     "pk": [
+      "A) 3 = 8 − 5 forgets the bias. · B) 16 = 8 + 5 + 3 drops the minus sign on the weight. · C) −6 flips the sign of the whole answer.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Make up a tiny model to predict a tricycle driver's daily earnings from two features you choose. Write the data matrix for 3 days, a weight vector and a bias, and compute all three predictions with one matrix-vector product. Say what each weight means.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "My data matrix is 3 × 2 with labelled columns",
+      "My weight vector has 2 components",
+      "I computed three predictions, adding the bias to each",
+      "I explained each weight in words with units"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Linearity",
+     "t": [
+      "<p>A matrix acts as a function that is <strong>linear</strong>: <em>A</em>(<strong>u</strong> + <strong>v</strong>) = <em>A</em><strong>u</strong> + <em>A</em><strong>v</strong> and <em>A</em>(<em>c</em><strong>u</strong>) = <em>cA</em><strong>u</strong>. So the effect of a change in the inputs doesn't depend on where you start. That makes linear models easy to read, and it is also their limit: real effects often depend on context, which nonlinear models handle.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "In the store model, every day gets 10 more customers. How do the three predictions change?",
+       ""
+      ],
+      "ch": [
+       [
+        "₱10 each",
+        "₱500 each",
+        "₱300 each",
+        "₱3,000 each"
+       ],
+       []
+      ],
+      "a": 2,
+      "why": [
+       "Linearity: the change is 30 × 10 = ₱300 for every day, whatever else is true that day.",
+       ""
+      ],
+      "pk": [
+       "A) 10 is the change in customers, not in pesos. · B) ₱500 is the bias, which doesn't change. · D) ₱3,000 multiplies by 10 twice.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Using the Step 3 store model, make your own 4-day data matrix (customers, rainy 0/1). Compute predictions both ways, row view and column view, and confirm they match.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My matrix is 4 × 2",
+       "I did the row view: each row dotted with (30, −200), plus 500",
+       "I did the column view: 30 × column 1 + (−200) × column 2, plus 500",
+       "Both views gave the same 4 predictions"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-linalg-l5",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-linalg-l5",
+   "m": "cb",
+   "course": "cb-linalg",
+   "n": 5,
+   "title": [
+    "Matrix multiplication and transformations",
+    ""
+   ],
+   "min": "18",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>multiply two matrices and check shapes</li><li>explain why AB usually differs from BA</li><li>use 2 × 2 matrices to scale, rotate and shear the plane</li><li>use the determinant as an area scale factor</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🔁",
+     "h": "Multiplying matrices",
+     "t": [
+      "<p>Entry (<em>i</em>, <em>j</em>) of <em>AB</em> is row <em>i</em> of <em>A</em> dotted with column <em>j</em> of <em>B</em>. Shapes: (<em>m</em> × <em>n</em>)(<em>n</em> × <em>p</em>) = <em>m</em> × <em>p</em>.</p><p><em>A</em> = [[1, 2], [0, 1]], <em>B</em> = [[3, 0], [1, 2]]. <em>AB</em> = [[1 × 3 + 2 × 1, 1 × 0 + 2 × 2], [0 + 1, 0 + 2]] = [[5, 4], [1, 2]]. But <em>BA</em> = [[3, 6], [1, 4]]. Order matters: matrix multiplication is <strong>not commutative</strong>.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔄",
+     "h": "Matrices move the plane",
+     "t": [
+      "<p>A 2 × 2 matrix sends each point (vector) to a new point. Take <strong>v</strong> = (2, 1).</p><p><strong>Scale</strong> <em>S</em> = [[2, 0], [0, 3]]: <em>S</em><strong>v</strong> = (4, 3).<br><strong>Rotate 90°</strong> <em>R</em> = [[0, −1], [1, 0]]: <em>R</em><strong>v</strong> = (−1, 2).<br><strong>Shear</strong> <em>H</em> = [[1, 1], [0, 1]]: <em>H</em><strong>v</strong> = (3, 1).</p><p>Image filters, game graphics and data preprocessing all use moves like these.</p>",
+      ""
+     ],
+     "demo": "cb-linalg-transform"
+    },
+    {
+     "icon": "🧬",
+     "h": "Composition",
+     "t": [
+      "<p>Doing <em>R</em> first and then <em>S</em> is the single matrix <em>SR</em> (read right to left): <em>SR</em> = [[0, −2], [3, 0]]. Check: <em>S</em>(<em>R</em><strong>v</strong>) = <em>S</em>(−1, 2) = (−2, 6), and <em>SR</em><strong>v</strong> = (0 × 2 − 2 × 1, 3 × 2 + 0) = (−2, 6).</p><p>Doing <em>S</em> first and then <em>R</em> gives <em>RS</em><strong>v</strong> = <em>R</em>(4, 3) = (−3, 4), a different point. In a pipeline, the order of steps is the order of factors.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🟦",
+     "h": "Determinants as area",
+     "t": [
+      "<p>For [[<em>a</em>, <em>b</em>], [<em>c</em>, <em>d</em>]], the <strong>determinant</strong> is <em>ad</em> − <em>bc</em>. It tells how much the matrix scales area: det <em>S</em> = 6 (the unit square becomes a 2 × 3 rectangle), det <em>R</em> = 1 and det <em>H</em> = 1 (rotation and shear keep area).</p><p>A negative determinant flips orientation. A determinant of 0 squashes the plane onto a line, losing information; Lesson 6 shows why that blocks solving equations.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧠",
+     "h": "Identity, transpose, and layers",
+     "t": [
+      "<p>The <strong>identity</strong> <em>I</em> = [[1, 0], [0, 1]] changes nothing: <em>IA</em> = <em>AI</em> = <em>A</em>. Transposes reverse order: (<em>AB</em>)<sup>T</sup> = <em>B</em><sup>T</sup><em>A</em><sup>T</sup>.</p><p>A neural network layer computes <em>W</em><strong>x</strong>, then applies a nonlinear function. Without that nonlinearity, two layers <em>W</em>₂(<em>W</em>₁<strong>x</strong>) would equal one layer with matrix <em>W</em>₂<em>W</em>₁, so stacking would add nothing. Neural networks picks this up.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Compute [[2, 1], [0, 3]] times [[1, 0], [4, 1]].",
+      ""
+     ],
+     "ch": [
+      [
+       "[[2, 0], [0, 3]]",
+       "[[6, 1], [12, 3]]",
+       "[[2, 1], [8, 7]]",
+       "[[6, 12], [1, 3]]"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Row 1: (2·1 + 1·4, 2·0 + 1·1) = (6, 1). Row 2: (0 + 3·4, 0 + 3·1) = (12, 3).",
+      ""
+     ],
+     "pk": [
+      "A) [[2, 0], [0, 3]] multiplies matching entries, which isn't matrix multiplication. · C) [[2, 1], [8, 7]] is the product in the other order, BA. · D) [[6, 12], [1, 3]] is the right answer transposed.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A is 2 × 3 and B is 3 × 4. What is the shape of AB?",
+      ""
+     ],
+     "ch": [
+      [
+       "4 × 2",
+       "3 × 3",
+       "2 × 4",
+       "Undefined"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "(2 × 3)(3 × 4): the inner 3s match and the result takes the outer sizes, 2 × 4.",
+      ""
+     ],
+     "pk": [
+      "A) 4 × 2 is the shape of (AB)ᵀ. · B) 3 × 3 uses the inner sizes, which cancel. · D) Inner sizes 3 and 3 match, so AB exists.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "What is the determinant of [[3, 1], [2, 4]]?",
+      ""
+     ],
+     "ch": [
+      [
+       "14",
+       "7",
+       "−10",
+       "10"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "ad − bc = 3 × 4 − 1 × 2 = 12 − 2 = 10.",
+      ""
+     ],
+     "pk": [
+      "A) 14 = 12 + 2 adds instead of subtracting. · B) 7 = 3 + 4 is the trace (diagonal sum). · C) −10 = bc − ad flips the order.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>A data pipeline should first convert units (matrix <em>S</em>) and then combine features (matrix <em>P</em>). A teammate writes the code as <em>S</em> × <em>P</em> × <strong>x</strong>. Explain, with the Step 1 or Step 3 example, why this might give wrong results and what the code should be.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said the correct order is P × S × x (S acts first)",
+      "I showed with numbers that two orders can differ",
+      "I explained right-to-left reading of products",
+      "I noted it only works by luck if the matrices commute"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Why nonlinearity matters",
+     "t": [
+      "<p>Composing linear maps always gives a linear map. If a two-layer network has <em>W</em>₁ = [[1, 1], [0, 1]] and <em>W</em>₂ = [[2, 0], [0, 2]] and no nonlinearity, it's exactly one layer with <em>W</em>₂<em>W</em>₁. Depth only adds power when something nonlinear, like ReLU (max(0, <em>z</em>)), sits between layers.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "With no nonlinearity, those two layers equal one layer with which matrix?",
+       ""
+      ],
+      "ch": [
+       [
+        "[[2, 2], [0, 2]]",
+        "[[2, 0], [0, 2]]",
+        "[[3, 1], [0, 3]]",
+        "[[1, 1], [0, 1]]"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "W₂W₁ = [[2·1 + 0, 2·1 + 0], [0, 2·1]] = [[2, 2], [0, 2]].",
+       ""
+      ],
+      "pk": [
+       "B) That's W₂ alone. It ignores the first layer. · C) [[3, 1], [0, 3]] adds W₁ + W₂ instead of multiplying. · D) That's W₁ alone. It ignores the second layer.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(grid paper)",
+     "t": [
+      "<p>Draw the unit square with corners (0, 0), (1, 0), (1, 1), (0, 1). Apply <em>S</em>, <em>R</em> and <em>H</em> from Step 2 to each corner and draw the three new shapes. Count grid squares to estimate each area and compare with the determinants 6, 1 and 1.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I transformed all 4 corners for each matrix",
+       "S gave a 2 × 3 rectangle with area 6",
+       "R and H kept area 1",
+       "I explained what det = 0 would look like"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-linalg-l6",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-linalg-l6",
+   "m": "cb",
+   "course": "cb-linalg",
+   "n": 6,
+   "title": [
+    "Solving systems and fitting a line",
+    ""
+   ],
+   "min": "18",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>write a linear system as Ax = b</li><li>invert a 2 × 2 matrix and solve with it</li><li>recognize a singular system</li><li>solve the normal equations to get the least-squares line</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🎟️",
+     "h": "A system as Ax = b",
+     "t": [
+      "<p>Jeepney fares (made-up): 2 adults and 3 students pay ₱66; 1 adult and 2 students pay ₱39. With unknown fares <em>a</em> and <em>s</em>: 2<em>a</em> + 3<em>s</em> = 66 and <em>a</em> + 2<em>s</em> = 39.</p><p>In matrix form: <em>A</em> = [[2, 3], [1, 2]], <strong>x</strong> = (<em>a</em>, <em>s</em>), <strong>b</strong> = (66, 39), and <em>A</em><strong>x</strong> = <strong>b</strong>. Every linear model fit is a system like this, usually a much larger one.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔓",
+     "h": "The 2 × 2 inverse",
+     "t": [
+      "<p>The <strong>inverse</strong> <em>A</em><sup>−1</sup> undoes <em>A</em>: <em>A</em><sup>−1</sup><em>A</em> = <em>I</em>. For [[<em>a</em>, <em>b</em>], [<em>c</em>, <em>d</em>]] it is (1/det) [[<em>d</em>, −<em>b</em>], [−<em>c</em>, <em>a</em>]].</p><p>Here det = 4 − 3 = 1, so <em>A</em><sup>−1</sup> = [[2, −3], [−1, 2]]. <strong>x</strong> = <em>A</em><sup>−1</sup><strong>b</strong> = (2 × 66 − 3 × 39, −66 + 2 × 39) = (15, 12). Adults pay ₱15 and students ₱12. Check: 30 + 36 = 66 ✓.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🚫",
+     "h": "Singular systems",
+     "t": [
+      "<p>If det = 0 there's no inverse. 2<em>a</em> + 4<em>s</em> = 54 and <em>a</em> + 2<em>s</em> = 27 say the same thing twice (the first is the second doubled), so infinitely many fare pairs fit. The matrix [[2, 4], [1, 2]] has det 4 − 4 = 0.</p><p>In data, this happens when one feature copies another, like rainfall in mm and rainfall in cm. The model can't tell which column deserves the weight. Drop or combine duplicated features.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📐",
+     "h": "Least squares with matrices",
+     "t": [
+      "<p>With more data points than unknowns, no exact solution exists. <strong>Least squares</strong> picks <strong>w</strong> to minimize ‖<strong>y</strong> − <em>X</em><strong>w</strong>‖², which leads to the <strong>normal equations</strong> <em>X</em><sup>T</sup><em>X</em><strong>w</strong> = <em>X</em><sup>T</sup><strong>y</strong>.</p><p>Study hours from Statistics and inference: <em>X</em> has rows (1, <em>x</em>) for <em>x</em> = 1…5 and <strong>y</strong> = (60, 65, 72, 74, 79). Then <em>X</em><sup>T</sup><em>X</em> = [[5, 15], [15, 55]] and <em>X</em><sup>T</sup><strong>y</strong> = (350, 1,097).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "✅",
+     "h": "Same line, new method",
+     "t": [
+      "<p>det(<em>X</em><sup>T</sup><em>X</em>) = 5 × 55 − 15 × 15 = 50. So intercept = (55 × 350 − 15 × 1,097)/50 = 2,795/50 = 55.9, and slope = (5 × 1,097 − 15 × 350)/50 = 235/50 = 4.7. That's ŷ = 55.9 + 4.7<em>x</em>, exactly the line from Statistics and inference.</p><p>Real libraries don't form the inverse; they use stable solvers, because tiny rounding errors grow when a matrix is close to singular. Change and optimization shows a third route to the same line: gradient descent.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What is the inverse of [[4, 7], [2, 6]]?",
+      ""
+     ],
+     "ch": [
+      [
+       "[[0.4, −0.7], [−0.2, 0.6]]",
+       "[[0.6, −0.7], [−0.2, 0.4]]",
+       "[[0.6, 0.7], [0.2, 0.4]]",
+       "[[6, −7], [−2, 4]]"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "det = 24 − 14 = 10. Inverse = (1/10)[[6, −7], [−2, 4]].",
+      ""
+     ],
+     "pk": [
+      "A) That forgets to swap the diagonal entries 4 and 6. · C) That forgets to negate the off-diagonal entries. · D) That forgets to divide by the determinant 10.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Solve 3x + y = 9 and x − y = −1.",
+      ""
+     ],
+     "ch": [
+      [
+       "x = 3, y = 2",
+       "x = 2, y = −3",
+       "x = 2, y = 3",
+       "x = 2.5, y = 1.5"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "Add the equations: 4x = 8, so x = 2. Then y = x + 1 = 3. Check: 6 + 3 = 9 ✓.",
+      ""
+     ],
+     "pk": [
+      "A) Swapped: 3 × 3 + 2 = 11, not 9. · B) Sign slip: 2 − (−3) = 5, not −1. · D) Adding 9 + 1 (instead of 9 − 1) gives 4x = 10.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A 2 × 2 system's matrix has determinant 0. What does that mean?",
+      ""
+     ],
+     "ch": [
+      [
+       "The only solution is then x = 0 and y = 0",
+       "Its inverse is the matrix of all zeros",
+       "Use 1/0 ≈ a huge number and keep going",
+       "No unique solution; it has no inverse"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "det = 0 means the rows carry overlapping information: either no solution or infinitely many.",
+      ""
+     ],
+     "pk": [
+      "A) x = 0, y = 0 only solves systems whose right side is all zeros. · B) A singular matrix has no inverse at all. · C) Dividing by 0 is undefined; a huge number gives garbage.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Explain how the least-squares line from Statistics and inference and the normal equations in Steps 4–5 are the same idea. Then explain why including both \"rainfall in mm\" and \"rainfall in cm\" as features would break the normal equations.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said both minimize the sum of squared residuals",
+      "I showed the normal equations give 55.9 and 4.7",
+      "I explained that duplicate columns make XᵀX singular (det 0)",
+      "I suggested dropping one of the duplicate features"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Residuals are orthogonal",
+     "t": [
+      "<p>At the least-squares answer, the residual vector <strong>r</strong> = <strong>y</strong> − <em>X</em><strong>w</strong> is orthogonal to every column of <em>X</em>: <em>X</em><sup>T</sup><strong>r</strong> = 0. For the study data, the residuals are (−0.6, −0.3, 2, −0.7, −0.4). They add to 0 (orthogonal to the column of 1s), and 1(−0.6) + 2(−0.3) + 3(2) + 4(−0.7) + 5(−0.4) = 0. The predictions are the projection of <strong>y</strong> (Lesson 2) onto the columns' span.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "For data x = (1, 2, 4) with an intercept column of 1s, what is XᵀX?",
+       ""
+      ],
+      "ch": [
+       [
+        "[[3, 7], [7, 21]]",
+        "[[1, 7], [7, 21]]",
+        "[[3, 7], [7, 49]]",
+        "[[7, 3], [21, 7]]"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "Entries: n = 3, Σx = 7, Σx² = 1 + 4 + 16 = 21.",
+       ""
+      ],
+      "pk": [
+       "B) The top-left entry is n = 3, the count of 1s, not 1. · C) 49 = (Σx)². The entry is Σx² = 21. · D) The entries are rearranged; XᵀX is [[n, Σx], [Σx, Σx²]].",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Made-up fares: 3 adults and 2 students pay ₱69; 1 adult and 4 students pay ₱63. Solve for both fares twice, once with the 2 × 2 inverse and once by elimination, and check your answer in both equations.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "det = 3 × 4 − 2 × 1 = 10",
+       "Adult fare ₱15, student fare ₱12",
+       "Elimination gave the same answer",
+       "Both equations check out"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "sim.html?id=cb-linalg-sim",
+    "label": "Try the sim"
+   }
+  }
+ ],
+ "unit": {
+  "id": "cb-linalg-unit",
+  "m": "cb",
+  "course": "cb-linalg",
+  "title": [
+   "Vectors and matrices: unit test (10 questions)",
+   ""
+  ],
+  "pass": 8,
+  "intro": [
+   "<p>There are 10 questions. Each has four choices and one right answer. Paper and a basic calculator are enough. You pass with 8 right.</p>",
+   ""
+  ],
+  "qs": [
+   {
+    "q": [
+     "What is ‖(6, 8)‖?",
+     ""
+    ],
+    "ch": [
+     [
+      "14",
+      "100",
+      "2",
+      "10"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "√(36 + 64) = √100 = 10.<br><span class='deep-pk'>Why not the others: A) 14 = 6 + 8 adds the components. · B) 100 forgets the square root. · C) 2 = 8 − 6 subtracts the components.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "Compute 2(3, −1) − (1, 4).",
+     ""
+    ],
+    "ch": [
+     [
+      "(5, −6)",
+      "(7, 2)",
+      "(2, −5)",
+      "(5, 2)"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "2(3, −1) = (6, −2). Subtract (1, 4): (5, −6).<br><span class='deep-pk'>Why not the others: B) (7, 2) adds instead of subtracting. · C) (2, −5) forgets the scalar 2. · D) (5, 2) adds 4 to −2 instead of subtracting it.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "Compute (2, −1) · (3, 6).",
+     ""
+    ],
+    "ch": [
+     [
+      "(6, −6)",
+      "12",
+      "−12",
+      "0"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "2 × 3 + (−1) × 6 = 6 − 6 = 0. The vectors are orthogonal.<br><span class='deep-pk'>Why not the others: A) (6, −6) multiplies componentwise but forgets to add. · B) 12 = 6 + 6 drops the minus sign. · C) −12 makes both products negative.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "What is the cosine similarity of (3, 4) and (4, 3)?",
+     ""
+    ],
+    "ch": [
+     [
+      "24",
+      "0.96",
+      "1",
+      "0.48"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "Dot = 12 + 12 = 24. Both norms are 5. Cosine = 24/25 = 0.96.<br><span class='deep-pk'>Why not the others: A) 24 is the dot product before dividing by the norms. · C) Equal lengths don't mean equal directions. · D) 24/50 = 0.48 adds the norms instead of multiplying them.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "What is the Euclidean distance between (1, 1) and (4, 5)?",
+     ""
+    ],
+    "ch": [
+     [
+      "7",
+      "5",
+      "25",
+      "About 6.4"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "Difference (3, 4). √(9 + 16) = 5.<br><span class='deep-pk'>Why not the others: A) 7 is the Manhattan distance. · C) 25 forgets the square root. · D) √41 ≈ 6.4 is the norm of (4, 5), not the distance.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "Why should features be rescaled before k-NN?",
+     ""
+    ],
+    "ch": [
+     [
+      "So big-unit features don't dominate distance",
+      "So the data take less memory on the computer",
+      "So that k can be chosen to be an even number",
+      "So every prediction comes out as a whole number"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "Distances add squared gaps, so a feature measured in hundreds outweighs one measured in ones.<br><span class='deep-pk'>Why not the others: B) Rescaling doesn't meaningfully change memory use. · C) k is a separate choice from scaling. · D) k-NN outputs labels; scaling doesn't round anything.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "Compute [[2, 0], [1, 3]] times (1, 2).",
+     ""
+    ],
+    "ch": [
+     [
+      "(4, 6)",
+      "(2, 6)",
+      "(2, 7)",
+      "(3, 5)"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "Row 1: 2 × 1 + 0 × 2 = 2. Row 2: 1 × 1 + 3 × 2 = 7.<br><span class='deep-pk'>Why not the others: A) (4, 6) dots columns instead of rows. · B) (2, 6) uses only the diagonal entries. · D) (3, 5) adds entries instead of multiplying.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "A is 3 × 2 and B is 2 × 5. What is the shape of AB?",
+     ""
+    ],
+    "ch": [
+     [
+      "2 × 2",
+      "3 × 5",
+      "5 × 3",
+      "Undefined"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "Inner sizes 2 and 2 match; the result is 3 × 5.<br><span class='deep-pk'>Why not the others: A) 2 × 2 uses the inner sizes. · C) 5 × 3 reverses the outer sizes. · D) The inner sizes match, so AB exists.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 5
+   },
+   {
+    "q": [
+     "What is the determinant of [[5, 2], [3, 1]]?",
+     ""
+    ],
+    "ch": [
+     [
+      "−1",
+      "11",
+      "1",
+      "6"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "5 × 1 − 2 × 3 = 5 − 6 = −1.<br><span class='deep-pk'>Why not the others: B) 11 = 5 + 6 adds instead of subtracting. · C) 1 flips the sign (bc − ad). · D) 6 is just bc.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 5
+   },
+   {
+    "q": [
+     "Solve x + y = 10 and x − y = 4.",
+     ""
+    ],
+    "ch": [
+     [
+      "(3, 7)",
+      "(6, 4)",
+      "(7, 3)",
+      "(14, 4)"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "Add: 2x = 14, so x = 7 and y = 3.<br><span class='deep-pk'>Why not the others: A) (3, 7) swaps x and y: 3 − 7 = −4. · B) (6, 4) gives 6 − 4 = 2, not 4. · D) 14 is 2x; divide by 2.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 6
+   }
+  ]
+ },
+ "sim": {
+  "title": "Debug the crop recommender",
+  "title_fil": "",
+  "badge": "Matrix Mechanic",
+  "badge_fil": "",
+  "after": "You fixed a shape mismatch, rescaled features, reran nearest neighbors, guarded against a zero vector, picked cosine for documents, removed a duplicate feature, reordered a pipeline and added the missing intercept.",
+  "bridge": true,
+  "course": "cb-linalg",
+  "ui": {
+   "kind": "lab-panel",
+   "tapOnly": true,
+   "panels": [
+    {
+     "title": "Shapes",
+     "cols": [
+      "Object",
+      "Shape"
+     ],
+     "rows": [
+      [
+       "X (farms × features)",
+       "50 × 3"
+      ],
+      [
+       "w",
+       "4 × 1"
+      ],
+      [
+       "Needed for Xw",
+       "3 × 1"
+      ]
+     ]
+    },
+    {
+     "title": "Feature spread",
+     "cols": [
+      "Feature",
+      "Typical range",
+      "SD"
+     ],
+     "rows": [
+      [
+       "Rainfall (mm)",
+       "150 to 300",
+       "30"
+      ],
+      [
+       "Soil pH",
+       "5 to 7.5",
+       "0.5"
+      ],
+      [
+       "Sun (hours/day)",
+       "5 to 9",
+       "1.5"
+      ]
+     ],
+     "chart": {
+      "label": "SD",
+      "labels": [
+       "Rain",
+       "pH",
+       "Sun"
+      ],
+      "values": [
+       30,
+       0.5,
+       1.5
+      ]
+     }
+    },
+    {
+     "title": "Labelled farms",
+     "cols": [
+      "Farm",
+      "Rain (mm)",
+      "pH",
+      "Crop"
+     ],
+     "rows": [
+      [
+       "A",
+       "190",
+       "5.6",
+       "Rice"
+      ],
+      [
+       "B",
+       "220",
+       "6.9",
+       "Corn"
+      ],
+      [
+       "Q (new)",
+       "204",
+       "6.7",
+       "?"
+      ]
+     ]
+    },
+    {
+     "title": "Word counts",
+     "cols": [
+      "Text",
+      "palay",
+      "ulan",
+      "presyo",
+      "abono"
+     ],
+     "rows": [
+      [
+       "Farmer's note",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Guide 1",
+       "3",
+       "1",
+       "0",
+       "2"
+      ],
+      [
+       "Norm of note",
+       "0",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "Two texts",
+     "cols": [
+      "Measure",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Cosine similarity",
+       "1"
+      ],
+      [
+       "Euclidean distance",
+       "6.71"
+      ],
+      [
+       "Dot product",
+       "20"
+      ]
+     ]
+    },
+    {
+     "title": "Training data",
+     "cols": [
+      "Rain (mm)",
+      "Rain (cm)",
+      "Yield (t/ha)"
+     ],
+     "rows": [
+      [
+       "100",
+       "10",
+       "3.1"
+      ],
+      [
+       "200",
+       "20",
+       "4.0"
+      ],
+      [
+       "300",
+       "30",
+       "4.6"
+      ],
+      [
+       "det(XᵀX), exact",
+       "0",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "Pipeline matrices",
+     "cols": [
+      "Matrix",
+      "Value"
+     ],
+     "rows": [
+      [
+       "S (units)",
+       "[[2, 0], [0, 1]]"
+      ],
+      [
+       "P (combine)",
+       "[[1, 1], [0, 1]]"
+      ],
+      [
+       "P·S",
+       "[[2, 1], [0, 1]]"
+      ],
+      [
+       "S·P",
+       "[[2, 2], [0, 1]]"
+      ]
+     ]
+    },
+    {
+     "title": "Fit without vs. with intercept",
+     "cols": [
+      "Model",
+      "Line",
+      "Sum of residuals"
+     ],
+     "rows": [
+      [
+       "No intercept",
+       "ŷ = 19.95x",
+       "50.8"
+      ],
+      [
+       "With intercept",
+       "ŷ = 55.9 + 4.7x",
+       "0"
+      ]
+     ],
+     "chart": {
+      "label": "Sum of residuals",
+      "labels": [
+       "No intercept",
+       "With intercept"
+      ],
+      "values": [
+       50.8,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "q": "The recommender crashes with \"shapes not aligned.\" The farm data matrix X is 50 × 3 and the weight vector w has 4 components. What's the fix?",
+    "choices": [
+     "w needs 3 components to match X's columns",
+     "X needs 4 rows instead of its 50 rows",
+     "Transpose w, and then it will multiply fine"
+    ],
+    "a": 0,
+    "hints": [
+     "(50 × 3)(? × 1): what must ? be?",
+     "Lesson 4: inner sizes must match."
+    ],
+    "explain": "Xw needs w's length to equal X's 3 columns. A 4th weight has no feature to multiply.",
+    "why": [
+     "",
+     "Rows are examples; the number of rows can be anything.",
+     "Transposing a vector doesn't change its length of 4."
+    ]
+   },
+   {
+    "q": "Now it runs, but it recommends by rainfall alone. Features: rainfall (mm), soil pH, sun hours. What's going on?",
+    "choices": [
+     "pH is useless for choosing crops, so drop it",
+     "Use a much larger k, such as k = 15 neighbors",
+     "Rainfall's big units swamp pH; standardize"
+    ],
+    "a": 2,
+    "hints": [
+     "Compare the SD of each feature.",
+     "Lesson 3: the scaling problem."
+    ],
+    "explain": "Rainfall varies by about 30 mm; pH by about 0.5. Unscaled, rainfall gaps dominate every distance.",
+    "why": [
+     "pH matters a lot for crops; the problem is units, not usefulness.",
+     "More neighbors still measure distance the same lopsided way.",
+     ""
+    ]
+   },
+   {
+    "q": "After standardizing (SDs 30 mm and 0.5 pH), query farm Q = (204 mm, pH 6.7). Which farm is nearest?",
+    "choices": [
+     "Farm A, rice (distance ≈ 2.25)",
+     "Farm B, corn (distance ≈ 0.67)",
+     "Farm A, rice (distance ≈ 14.04)"
+    ],
+    "a": 1,
+    "hints": [
+     "Divide each gap by its SD, then use √(g₁² + g₂²).",
+     "Q to B: (16/30, 0.2/0.5)."
+    ],
+    "explain": "Scaled gaps to A: (0.467, 2.2), distance ≈ 2.25. To B: (0.533, 0.4), distance ≈ 0.67. B is nearest.",
+    "why": [
+     "2.25 is Q's scaled distance to A, which is farther than B.",
+     "",
+     "14.04 is the unscaled distance to A, the old lopsided answer."
+    ]
+   },
+   {
+    "q": "The similar-guides feature returns NaN for one farmer's note. Its word-count vector is (0, 0, 0, 0). What should the code do?",
+    "choices": [
+     "Cosine can't compare short notes, so remove it",
+     "Detect the all-zero vector and skip cosine",
+     "Use Euclidean distance on the raw counts instead"
+    ],
+    "a": 1,
+    "hints": [
+     "What is ‖(0, 0, 0, 0)‖?",
+     "Cosine divides by the norms."
+    ],
+    "explain": "The note shares no vocabulary words, so its norm is 0 and cosine is 0/0. Check for zero vectors first and show \"no match.\"",
+    "why": [
+     "Short notes work fine; only the all-zero case breaks.",
+     "",
+     "Euclidean would then rank long, unrelated guides oddly; the real fix is the zero check."
+    ]
+   },
+   {
+    "q": "A long farm report has counts (8, 4, 0); a short note on the same topic has (2, 1, 0). Which measure treats them as the same topic?",
+    "choices": [
+     "Cosine similarity, since it ignores length",
+     "Euclidean distance, since it uses all counts",
+     "Dot product, since longer texts should win"
+    ],
+    "a": 0,
+    "hints": [
+     "Is (8, 4, 0) a multiple of (2, 1, 0)?",
+     "Lesson 2: direction vs. length."
+    ],
+    "explain": "(8, 4, 0) = 4 × (2, 1, 0), so cosine = 1. Their Euclidean distance is √45 ≈ 6.71, which wrongly calls them far apart.",
+    "why": [
+     "",
+     "Euclidean distance is ≈ 6.71 here, punishing the length difference.",
+     "The dot product grows with length, favoring long texts."
+    ]
+   },
+   {
+    "q": "Fitting yield on two rainfall columns crashes with \"singular matrix.\" numpy reports det(XᵀX) ≈ 0.00000003. What's the cause?",
+    "choices": [
+     "Rain in cm just repeats rain in mm; drop one",
+     "The tiny det is only rounding, so invert anyway",
+     "Add more rows; then XᵀX can't be singular"
+    ],
+    "a": 0,
+    "hints": [
+     "Compare the two columns row by row.",
+     "Lesson 6: duplicate features."
+    ],
+    "explain": "The cm column is the mm column divided by 10, so XᵀX is exactly singular: 140,000 × 1,400 − 14,000² = 0. The tiny nonzero value is floating-point rounding.",
+    "why": [
+     "",
+     "Inverting a near-zero determinant gives huge, meaningless weights.",
+     "Extra rows keep the columns proportional, so it stays singular."
+    ]
+   },
+   {
+    "q": "The pipeline should convert units with S, then combine features with P. For x = (3, 4) it outputs (14, 4), but the hand answer is (10, 4). What's wrong?",
+    "choices": [
+     "Matrix products commute, so the data must be bad",
+     "It computes S·P·x; use P·S·x instead",
+     "S is singular, so it scrambles the input data"
+    ],
+    "a": 1,
+    "hints": [
+     "Which matrix should touch x first?",
+     "Lesson 5: read products right to left."
+    ],
+    "explain": "P·S·x = (10, 4) applies S first. The code applies P first: S·P·x = (14, 4). Order matters because PS ≠ SP.",
+    "why": [
+     "PS = [[2, 1], [0, 1]] but SP = [[2, 2], [0, 1]], so they don't commute.",
+     "",
+     "det S = 2, so S isn't singular."
+    ]
+   },
+   {
+    "q": "A quick line fit on the study-hours data gives ŷ ≈ 19.95x with residuals that add to about 50.8, not 0. What's missing?",
+    "choices": [
+     "More data points before fitting",
+     "Using x² as the only feature",
+     "An intercept column of 1s in X"
+    ],
+    "a": 2,
+    "hints": [
+     "Least-squares residuals should add to 0. When don't they?",
+     "Lesson 6: the column of 1s."
+    ],
+    "explain": "Without a column of 1s, the line must pass through (0, 0). Adding it gives ŷ = 55.9 + 4.7x, whose residuals add to 0.",
+    "why": [
+     "The 5 points fit a line well once the intercept is included.",
+     "x² alone still forces the curve through (0, 0).",
+     ""
+    ]
+   }
+  ]
+ },
+ "capstone": {
+  "id": "cb-linalg-cap",
+  "m": "cb",
+  "course": "cb-linalg",
+  "title": [
+   "Capstone: build a nearest-neighbor crop helper",
+   ""
+  ],
+  "sec": [
+   {
+    "h": "What you will do",
+    "t": [
+     "<p>Build a small nearest-neighbor helper that suggests a crop for a farm from 2 or 3 features (for example rainfall, soil pH, hours of sun). Use made-up or publicly shared example data only, with no names or real farm locations. Show your linear algebra at every step: vectors, scaling, distances, a vote, and a short report on its limits.</p>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Pick a path",
+    "t": [
+     "",
+     ""
+    ],
+    "sub": [
+     {
+      "h": "Paper path",
+      "t": [
+       "<p>Make 12 labelled example farms and 4 new farms to classify. Standardize each feature with its mean and SD, compute distances by hand with a basic calculator, and classify with k = 3.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Phone path",
+      "t": [
+       "<p>Same data in a phone spreadsheet: one row per farm, columns for raw and scaled features, and a distance column for each new farm. Check two distances by hand.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Lab path",
+      "t": [
+       "<p>In Python with no libraries, store farms as lists, write your own functions for mean, SD, scaling, distance and k-NN, and print each prediction with its three neighbors.</p>",
+       ""
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Deliverables",
+    "t": [
+     "<ul><li>Your data table with units and how you made it up</li><li>Scaling: each feature's mean and SD, and two scaled vectors worked by hand</li><li>Distances and the 3-NN vote for all 4 new farms</li><li>One farm whose prediction changes between scaled and unscaled, or an explanation of why none did</li><li>A paragraph on limits: what a farmer should not rely on this helper for</li></ul>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Scorecard (20 points, pass at 14)",
+    "t": [
+     "<table><tr><th>Part</th><th>Points</th></tr><tr><td>Data are clear, labelled and made up honestly</td><td>4</td></tr><tr><td>Scaling is computed correctly</td><td>4</td></tr><tr><td>Distances and votes are correct</td><td>4</td></tr><tr><td>Scaled vs. unscaled comparison is explained</td><td>4</td></tr><tr><td>Limits paragraph is honest and practical</td><td>4</td></tr></table>",
+     ""
+    ],
+    "sub": []
+   }
+  ],
+  "next": {
+   "href": "practice.html?id=cb-linalg-unit",
+   "label": "Unit test"
+  }
+ },
+ "teacher": {
+  "title": "Vectors and matrices",
+  "lessons": [
+   {
+    "goal": "Students represent data as vectors, operate on them componentwise, and compute norms, unit vectors and centroids.",
+    "answers": "<p><strong>Written:</strong> varies; check units and a fixed component order. <strong>Deeper:</strong> a = 3, b = 2. <strong>Hands-on:</strong> a notebook of 25 cm × 18 cm has norm about 30.8 cm.</p>",
+    "mistakes": [
+     "Adding vectors of different dimensions or orders",
+     "Forgetting the square root in the norm",
+     "Dividing by the squared norm to make a unit vector"
+    ],
+    "ext": "Prove the triangle inequality ‖u + v‖ ≤ ‖u‖ + ‖v‖ for 2D vectors, and show when equality holds.",
+    "read": [
+     {
+      "t": "Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Chapter 2: Linear Algebra (free PDF)",
+      "u": "https://mml-book.github.io/"
+     },
+     {
+      "t": "Margalit and Rabinoff, Interactive Linear Algebra (Georgia Tech), Chapter 2 (free)",
+      "u": "https://textbooks.math.gatech.edu/ila/"
+     }
+    ]
+   },
+   {
+    "goal": "Students compute dot products and cosine similarity, read the sign and size of a dot product, and know when cosine is the wrong tool.",
+    "answers": "<p><strong>Written:</strong> count words per guide; cosine ignores length; fails with synonyms or empty vectors. <strong>Deeper:</strong> (3, 0). <strong>Hands-on:</strong> varies; the repeated note must give exactly 1.</p>",
+    "mistakes": [
+     "Returning a vector instead of a number for a dot product",
+     "Forgetting to divide by both norms",
+     "Using cosine on a zero vector"
+    ],
+    "ext": "Prove the Cauchy–Schwarz inequality |a · b| ≤ ‖a‖‖b‖ for 2D vectors and explain why it keeps cosine similarity between −1 and 1.",
+    "read": [
+     {
+      "t": "Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Chapter 3: Analytic Geometry (free PDF)",
+      "u": "https://mml-book.github.io/"
+     },
+     {
+      "t": "Jurafsky and Martin, Speech and Language Processing (3rd ed. draft): vector semantics and cosine (free)",
+      "u": "https://web.stanford.edu/~jurafsky/slp3/"
+     }
+    ]
+   },
+   {
+    "goal": "Students compute distances, run 1-NN and k-NN by hand, and show why feature scaling changes predictions.",
+    "answers": "<p><strong>Written:</strong> unscaled, the 12 mm rain gap swamped the pH gap; scaled, pH counts. <strong>Deeper:</strong> 0.6. <strong>Hands-on:</strong> unscaled 5.02 vs 25.02; scaled 1.01 vs 2.17; rice both times, because this farm is closer to F1 in both features.</p>",
+    "mistakes": [
+     "Forgetting the square root",
+     "Scaling the test example with its own statistics",
+     "Breaking k-NN ties by accident instead of by rule"
+    ],
+    "ext": "Prove that Euclidean distance satisfies the triangle inequality, and construct a 1D example where 1-NN and 3-NN disagree.",
+    "read": [
+     {
+      "t": "Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Chapter 3: norms and distances (free PDF)",
+      "u": "https://mml-book.github.io/"
+     },
+     {
+      "t": "OpenIntro Statistics, Section 4.1: standardizing with z-scores (free PDF)",
+      "u": "https://www.openintro.org/book/os/"
+     }
+    ]
+   },
+   {
+    "goal": "Students multiply matrices by vectors in both views, write linear models compactly, and check shapes first.",
+    "answers": "<p><strong>Written:</strong> varies; check shapes and units. <strong>Deeper:</strong> ₱300 each. <strong>Hands-on:</strong> row and column views must match.</p>",
+    "mistakes": [
+     "Dotting columns instead of rows",
+     "Forgetting the bias",
+     "Multiplying shapes that don't align"
+    ],
+    "ext": "Show that appending a column of 1s to X lets you write ŷ = Xw + b as a single product X′w′, and give X′ and w′ for the store model.",
+    "read": [
+     {
+      "t": "Margalit and Rabinoff, Interactive Linear Algebra, Chapter 3: Linear Transformations and Matrix Algebra (free)",
+      "u": "https://textbooks.math.gatech.edu/ila/"
+     },
+     {
+      "t": "Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Chapter 2 (free PDF)",
+      "u": "https://mml-book.github.io/"
+     }
+    ]
+   },
+   {
+    "goal": "Students multiply matrices, respect order and shape, interpret 2 × 2 matrices geometrically, and read the determinant as area scaling.",
+    "answers": "<p><strong>Written:</strong> should be P × S × x. With Step 1's A and B, AB ≠ BA, so order changes results. <strong>Deeper:</strong> [[2, 2], [0, 2]]. <strong>Hands-on:</strong> areas 6, 1, 1.</p>",
+    "mistakes": [
+     "Multiplying matching entries instead of rows by columns",
+     "Assuming AB = BA",
+     "Reading composed transformations left to right"
+    ],
+    "ext": "Show that det(AB) = det(A) det(B) for 2 × 2 matrices, and use it to explain why a product with a singular factor is singular.",
+    "read": [
+     {
+      "t": "Margalit and Rabinoff, Interactive Linear Algebra, Chapters 3 and 4: transformations and determinants (free)",
+      "u": "https://textbooks.math.gatech.edu/ila/"
+     },
+     {
+      "t": "Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Chapter 2 (free PDF)",
+      "u": "https://mml-book.github.io/"
+     }
+    ]
+   },
+   {
+    "goal": "Students solve 2 × 2 systems by inverse and elimination, recognize singular systems, and connect the normal equations to least squares.",
+    "answers": "<p><strong>Written:</strong> same objective; normal equations give 55.9 and 4.7; duplicate columns give det(XᵀX) = 0. <strong>Deeper:</strong> [[3, 7], [7, 21]]. <strong>Hands-on:</strong> ₱15 and ₱12.</p>",
+    "mistakes": [
+     "Forgetting to swap or negate entries in the inverse",
+     "Dividing by a zero determinant",
+     "Leaving out the intercept column of 1s"
+    ],
+    "ext": "Derive the normal equations by setting the gradient of ‖y − Xw‖² to zero, and show they match the slope and intercept formulas from Statistics and inference.",
+    "read": [
+     {
+      "t": "Margalit and Rabinoff, Interactive Linear Algebra, Chapter 6: Orthogonality and the method of least squares (free)",
+      "u": "https://textbooks.math.gatech.edu/ila/"
+     },
+     {
+      "t": "Deisenroth, Faisal and Ong, Mathematics for Machine Learning (free PDF): linear algebra and regression chapters",
+      "u": "https://mml-book.github.io/"
+     }
+    ]
+   }
+  ]
+ }
+}

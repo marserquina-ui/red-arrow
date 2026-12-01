@@ -9,8 +9,8 @@ module.exports = {
       blurb: ["Algebra, probability and statistics that AI uses.", "Algebra, probability at statistics na ginagamit ng AI."],
       courses: [
         { id: "cb-prob", title: "Probability for AI", status: "built" },
-        { id: "cb-stats", title: "Statistics and inference", status: "planned" },
-        { id: "cb-linalg", title: "Vectors and matrices", status: "planned" },
+        { id: "cb-stats", title: "Statistics and inference", status: "built" },
+        { id: "cb-linalg", title: "Vectors and matrices", status: "built" },
         { id: "cb-calc", title: "Change and optimization", status: "planned" }
       ] },
     { id: "python", name: "Programming with Python", fil: "Programming gamit ang Python",

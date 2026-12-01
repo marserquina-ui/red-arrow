@@ -7,7 +7,7 @@ College-level courses for strong Grade 12 and first-year college students. Engli
 - `bridge/plan.js`: every group and course, with status `planned` or `built`.
 - `bridge/helpers.js`: `Q()` for questions, `S()` for sim steps, the Lesson 1 program note and the objectives note.
 - `bridge/<id>.js`: one course source (6 lessons, capstone, unit test, sim). Write the right answer first and keep it short; the build moves it.
-- `bridge/checks/check_<id>.py`: recomputes every number with real code and writes `<id>.numbers.json`, the only numbers the course may show.
+- `bridge/checks/check_<id>.py`: recomputes every number with real code and writes `<id>.numbers.json`, the only numbers the course may show. Shared helpers live in `checks/common.py` (standard library only). `check_cb_linalg.py` also needs numpy.
 - `demos/<name>.js`: optional tiny ES5 demos (tap only, offline, aria-live, under about 1.5 KB gzipped).
 - `build.js`: writes `bridge/` at the site root (lesson pages in the deep.js format, the sim, teacher notes, demos), `bridge/out/<id>.json` and the catalog in `learn.js`.
 - `bridge/qc.js`: quality rules (right answer never the longest choice, a lettered reason for every wrong choice, balanced answer positions, size limits, ES5 demos, safety lines, number coverage, no repeated content).
@@ -18,15 +18,15 @@ College-level courses for strong Grade 12 and first-year college students. Engli
 
 ```
 node scripts/new-courses/build.js
-python3 scripts/new-courses/bridge/checks/check_cb_prob.py
+python3 scripts/new-courses/bridge/checks/check_cb_prob.py   # and check_cb_stats.py, check_cb_linalg.py
 node scripts/learn-meta.js
 node validate-sims.js
-node scripts/new-courses/bridge/qc.js cb-prob
+node scripts/new-courses/bridge/qc.js cb-prob cb-stats cb-linalg
 node scripts/new-courses/course-map.js
 NODE_PATH=<folder with jsdom> node scripts/new-courses/test-bridge.js cb-prob
 ```
 
-Install `acorn` (or put it on `NODE_PATH`) so qc.js also parses demos as strict ES5. After changing any site file, bump `CACHE` in `sw.js`.
+Each demo needs a row in the `DEMOS` table in `test-bridge.js` (taps, expected output, matching course text). Install `acorn` (or put it on `NODE_PATH`) so qc.js also parses demos as strict ES5. After changing any site file, bump `CACHE` in `sw.js`.
 
 ## Site hooks
 

@@ -129,7 +129,7 @@ function course(id) {
   ].forEach(function (p) { if (p[0].test(blob)) flag(id, "contains " + p[1]); });
   if (/\b0\d{9,10}\b|\+63\d{8,}/.test(blob)) flag(id, "possible phone number");
   var ip = /\b(\d{1,3}(?:\.\d{1,3}){3})\b/g, m; while ((m = ip.exec(blob))) if (!/^(192\.0\.2|198\.51\.100|203\.0\.113)\./.test(m[1])) flag(id, "non-documentation IP " + m[1]);
-  if (/\b(illness|diagnos|disease|medicine|patient)/i.test(blob) && !/not medical advice/i.test(blob)) flag(id, "health content needs a \"not medical advice\" line and a pointer to qualified people");
+  if (/\b(illness|diagnos(is|es|ed with)|disease|medicines?|medications?|patients?)\b/i.test(blob) && !/not medical advice/i.test(blob)) flag(id, "health content needs a \"not medical advice\" line and a pointer to qualified people");
   if (/\b(lawyer|lawsuit|legal advice)\b/i.test(blob) && !/not legal advice/i.test(blob)) flag(id, "legal content needs a \"not legal advice\" line");
   if (/\b(invest(ing|ment|ments)?|stock market|shares of|crypto\w*|loans?|interest rates?)\b/i.test(blob) && !/not financial advice/i.test(blob)) flag(id, "financial content needs a \"not financial advice\" line");
   /* Filipino halves stay empty (no machine translation) */

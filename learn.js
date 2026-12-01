@@ -2,7 +2,7 @@
    Progress: on-device ra2 / ra-open / ra-ui / ra-learn. FILIPINO is DRAFT (A23, A28, A29). */
 (function(){
 /* [minutes, gzip bytes] per lazy-loaded file; "_" is deep.js. Written by scripts/learn-meta.js. */
-var META=/*META*/{"_":[0,5480],"ai-l03":[11,7870],"ai-l04":[11,7246],"ai-l05":[12,7384],"ai-l06":[12,8059],"ai-l07":[11,7287],"ai-l08":[12,7738],"ai-l09":[12,7391],"ai-l10":[12,9174],"ai-l11":[12,7118],"ai-l12":[12,7021],"ai-l13":[13,7977],"ai-l14":[12,7735],"ai-project":[30,9407],"ai-unit":[20,10154],"cy-l03":[12,6428],"cy-l04":[13,7353],"cy-l05":[12,6998],"cy-l06":[11,6424],"cy-l07":[11,7419],"cy-l08":[11,7148],"cy-l09":[11,7395],"cy-l10":[11,7313],"cy-l11":[11,6028],"cy-l12":[11,6478],"cy-l13":[11,6873],"cy-l14":[11,6733],"cy-unit":[20,10018],"it-l01":[12,4424],"it-l02":[12,4222],"it-l03":[12,3751],"it-l04":[13,4056],"it-l05":[12,3876],"it-l06":[13,4110],"it-l07":[13,3962],"it-l08":[14,4203],"it-l09":[14,4767],"it-l10":[14,5044],"it-l11":[14,5007],"it-l12":[14,4568],"it-l13":[14,5041],"it-l14":[13,4929]}/*END*/;
+var META=/*META*/{"_":[0,5532],"ai-l03":[11,7870],"ai-l04":[11,7246],"ai-l05":[12,7384],"ai-l06":[12,8059],"ai-l07":[11,7287],"ai-l08":[12,7738],"ai-l09":[12,7391],"ai-l10":[12,9174],"ai-l11":[12,7118],"ai-l12":[12,7021],"ai-l13":[13,7977],"ai-l14":[12,7735],"ai-project":[30,9407],"ai-unit":[20,10154],"cy-l03":[12,6428],"cy-l04":[13,7353],"cy-l05":[12,6998],"cy-l06":[11,6424],"cy-l07":[11,7419],"cy-l08":[11,7148],"cy-l09":[11,7395],"cy-l10":[11,7313],"cy-l11":[11,6028],"cy-l12":[11,6478],"cy-l13":[11,6873],"cy-l14":[11,6733],"cy-unit":[20,10018],"it-l01":[12,4424],"it-l02":[12,4222],"it-l03":[12,3751],"it-l04":[13,4056],"it-l05":[12,3876],"it-l06":[13,4110],"it-l07":[13,3962],"it-l08":[14,4203],"it-l09":[14,4767],"it-l10":[14,5044],"it-l11":[14,5007],"it-l12":[14,4568],"it-l13":[14,5041],"it-l14":[13,4929]}/*END*/;
 var OUT={
  ai:["What AI is, how it learns from data, and how to use it honestly and safely.","Ano ang AI, paano ito natututo mula sa data, at paano ito gamitin nang tapat at ligtas.",[
   ["Explain what AI is and how a model learns from examples.","Ipaliwanag kung ano ang AI at paano natututo ang isang model mula sa mga halimbawa."],
@@ -99,7 +99,7 @@ window.RA2Learn=function(m,A){
     h("div",{class:"bar","aria-hidden":"true"},[h("span",{style:"width:"+(ls.length?Math.round(100*dn/ls.length):0)+"%"})]),ol]))});return w}
  function meta4(mod,s){return units(mod).length+" "+T("units","unit")+" · "+countLine(s)}
  /* ---- College Bridge: totals between BRIDGE and END markers; full catalog in bridge/catalog.js (both written by build.js) ---- */
- var BX=/*BRIDGE*/{"groups":6,"courses":24,"built":1,"lessons":144,"sims":24}/*END*/;
+ var BX=/*BRIDGE*/{"groups":6,"courses":24,"built":3,"lessons":144,"sims":24}/*END*/;
  var BRT=["Red Arrow College Bridge","College-level AI courses that prepare you for AI programs at Philippine colleges. Best after Level 2 of the AI track.","Mga kursong pang-kolehiyo sa AI na maghahanda sa iyo para sa mga AI program sa mga kolehiyo sa Pilipinas. Pinakamainam pagkatapos ng Level 2 ng AI track.",BX.groups+" "+T("groups","grupo")+" · "+BX.courses+" "+T("courses","kurso")+" · "+BX.lessons+" "+T("lessons","aralin")+" · "+BX.sims+" "+T("sims","sim")];
  function brHref(it){return it[0]==="lesson"?"lesson.html?id="+it[1]:it[0]==="sim"?"sim.html?id="+it[1]:"practice.html?id="+it[1]}
  function brKind(k){return {lesson:T("Lesson","Aralin"),sim:T("Simulation","Simulasyon"),project:T("Capstone","Capstone"),unit:T("Unit test","Unit test")}[k[0]]}

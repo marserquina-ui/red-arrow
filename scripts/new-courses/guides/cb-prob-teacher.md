@@ -195,4 +195,3 @@ Your word-count table and smoothed probabilities Worked classification for 2 tes
 ### Scorecard (20 points, pass at 14)
 
 PartPoints Counts and smoothing are correct4 Two worked classifications are correct and clear4 Confusion table and flagged-share are correct4 Base-rate paragraph uses Lesson 3 correctly4 Safety and design paragraph is practical and kind4
-

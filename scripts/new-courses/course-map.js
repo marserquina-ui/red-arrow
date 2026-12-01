@@ -46,9 +46,9 @@ plan.groups.forEach(function (g, gi) {
     v.sim.steps.forEach(function (s, j) { t.push((j + 1) + ". " + (s.a + 1) + ". " + s.choices[s.a] + ". " + s.explain); });
     t.push("", "## Capstone", "");
     v.capstone.sec.forEach(function (s) { t.push("### " + s.h, "", plain(s.t[0])); s.sub.forEach(function (u) { t.push("", "**" + u.h + ".** " + plain(u.t[0])); }); t.push(""); });
-    fs.writeFileSync(path.join(__dirname, "guides", pc.id + "-teacher.md"), t.join("\n") + "\n");
+    fs.writeFileSync(path.join(__dirname, "guides", pc.id + "-teacher.md"), t.join("\n").replace(/\n+$/, "") + "\n");
   });
 });
 map.splice(4, 0, "**Status:** " + built + " of " + total + " courses built.", "");
-fs.writeFileSync(path.join(__dirname, "COURSE-MAP.md"), map.join("\n") + "\n");
+fs.writeFileSync(path.join(__dirname, "COURSE-MAP.md"), map.join("\n").replace(/\n+$/, "") + "\n");
 console.log("course map: " + built + " of " + total + " built; teacher guides in scripts/new-courses/guides/");
