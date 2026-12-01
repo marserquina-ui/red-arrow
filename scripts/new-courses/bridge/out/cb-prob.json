@@ -1,0 +1,2159 @@
+{
+ "id": "cb-prob",
+ "title": "Probability for AI",
+ "group": "Math for AI",
+ "lessons": [
+  {
+   "id": "cb-prob-l1",
+   "m": "cb",
+   "course": "cb-prob",
+   "n": 1,
+   "title": [
+    "Events and the rules of probability",
+    ""
+   ],
+   "min": "16",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>Red Arrow College Bridge · Math for AI.</strong> College-level, in English. Paper is enough: every lesson works with a notebook and a basic calculator. Read slowly, work every example yourself, and check your numbers before you look at the answer.</p>",
+     ""
+    ],
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>define a sample space, an event and a probability</li><li>use the complement rule for \"at least one\" questions</li><li>use the addition rule without double counting</li><li>test whether two events are independent</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🎲",
+     "h": "Sample spaces and events",
+     "t": [
+      "<p>A <strong>random experiment</strong> is anything with an uncertain result. Its <strong>sample space</strong> <em>S</em> is the set of all possible outcomes, and an <strong>event</strong> is a subset of <em>S</em>. A <strong>probability</strong> <em>P</em> gives each event a number with three rules (the <em>axioms</em>): 0 ≤ <em>P</em>(<em>A</em>) ≤ 1, <em>P</em>(<em>S</em>) = 1, and for <strong>disjoint</strong> events (no shared outcomes) <em>P</em>(<em>A</em> or <em>B</em>) = <em>P</em>(<em>A</em>) + <em>P</em>(<em>B</em>).</p><p>One way to estimate a probability is a <strong>relative frequency</strong>. A school in San Nicolas logged 42 rainy days in 120 school days, so <em>P</em>(rain) ≈ 42/120 = 0.35.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔁",
+     "h": "The complement rule",
+     "t": [
+      "<p>The <strong>complement</strong> of <em>A</em>, written <em>A</em><sup>c</sup>, is \"<em>A</em> does not happen,\" and <em>P</em>(<em>A</em><sup>c</sup>) = 1 − <em>P</em>(<em>A</em>). It turns hard \"at least one\" questions into easy \"none\" questions.</p><p><strong>Worked example.</strong> Ruel's phone drops a call with probability 0.1, and calls are independent. Chance of at least one drop in 3 calls: <em>P</em>(no drops) = 0.9 × 0.9 × 0.9 = 0.729, so <em>P</em>(at least one) = 1 − 0.729 = 0.271.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "➕",
+     "h": "The addition rule",
+     "t": [
+      "<p>For any two events, <em>P</em>(<em>A</em> or <em>B</em>) = <em>P</em>(<em>A</em>) + <em>P</em>(<em>B</em>) − <em>P</em>(<em>A</em> and <em>B</em>). We subtract the overlap because adding counts it twice. This is <strong>inclusion–exclusion</strong>.</p><p><strong>Worked example.</strong> Of 200 Grade 12 students, 90 are in the Python club, 70 in robotics and 30 in both. <em>P</em>(Python or robotics) = (90 + 70 − 30)/200 = 130/200 = 0.65. Forgetting the overlap gives 160/200 = 0.8, which is too high.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔗",
+     "h": "Independence",
+     "t": [
+      "<p><em>A</em> and <em>B</em> are <strong>independent</strong> if <em>P</em>(<em>A</em> and <em>B</em>) = <em>P</em>(<em>A</em>) × <em>P</em>(<em>B</em>): knowing one tells you nothing about the other. You test it with data; you don't assume it.</p><p>Clubs: <em>P</em>(Python) = 90/200 = 0.45 and <em>P</em>(robotics) = 70/200 = 0.35. If independent, <em>P</em>(both) would be 0.45 × 0.35 = 0.1575. The data say 30/200 = 0.15. Close, but not equal, so not exactly independent. Small gaps like this can be noise; later courses test that formally.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🤖",
+     "h": "Why AI cares",
+     "t": [
+      "<p>A classifier usually outputs a probability for each class. A mango sorter might say ripe 0.7, mid 0.2, unripe 0.1. The classes are disjoint and cover every case, so the numbers must add to 1. If they don't, something is broken.</p><p>Two classic mistakes: adding probabilities of events that overlap, and multiplying probabilities of events that are not independent. Both make a model look more or less sure than it should. Every lesson in this course guards against one of them.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Brownouts happen on any given day with probability 0.2, independently. What is the probability of at least one brownout in 2 days?",
+      ""
+     ],
+     "ch": [
+      [
+       "0.40",
+       "0.36",
+       "0.04",
+       "0.64"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "P(no brownout in 2 days) = 0.8 × 0.8 = 0.64, so P(at least one) = 1 − 0.64 = 0.36.",
+      ""
+     ],
+     "pk": [
+      "A) Adding 0.2 + 0.2 double counts the days with two brownouts. · C) 0.04 = 0.2 × 0.2 is the chance of a brownout on both days, not at least one. · D) 0.64 is the chance of no brownout. Subtract it from 1.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "At a sari-sari store, 50 customers came today. 30 bought load, 25 bought snacks and 15 bought both. What is P(load or snacks)?",
+      ""
+     ],
+     "ch": [
+      [
+       "1.1",
+       "0.8",
+       "0.3",
+       "0.6"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "(30 + 25 − 15)/50 = 40/50 = 0.8. Subtract the 15 who were counted twice.",
+      ""
+     ],
+     "pk": [
+      "A) (30 + 25)/50 = 1.1 counts the 15 twice. A probability can't be above 1. · C) 15/50 = 0.3 is only the customers who bought both. · D) 30/50 = 0.6 is only the load buyers.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A mango classifier reports ripe 0.6, mid 0.3, unripe 0.3 for one mango. What is wrong?",
+      ""
+     ],
+     "ch": [
+      [
+       "Unripe and mid can't have the same probability",
+       "A probability of 0.6 is too uncertain to report",
+       "They add up to 1.2, which is more than 1",
+       "The numbers must be fractions like 3/5, not decimals"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "The three classes are disjoint and cover every mango, so their probabilities must sum to exactly 1.",
+      ""
+     ],
+     "pk": [
+      "A) Two classes can have equal probability. Ties are allowed. · B) Any value from 0 to 1 is a valid probability. · D) Fractions and decimals are the same numbers written two ways.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Your classmate says: \"Rain has probability 0.3 and a brownout has probability 0.2, so rain or a brownout has probability 0.5.\" Explain the mistake. Then find the right answer if rain and brownouts are independent.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I named the overlap (rain and brownout on the same day) as the problem",
+      "I used P(A or B) = P(A) + P(B) − P(A and B)",
+      "I found the overlap 0.3 × 0.2 = 0.06 and the answer 0.44",
+      "I said the independence assumption needs checking with data"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Disjoint is not independent",
+     "t": [
+      "<p>Students often mix these up. If <em>A</em> and <em>B</em> are disjoint and both have probability above 0, then <em>P</em>(<em>A</em> and <em>B</em>) = 0, but <em>P</em>(<em>A</em>)<em>P</em>(<em>B</em>) > 0. So they are <strong>dependent</strong>: learning <em>A</em> happened tells you <em>B</em> did not. \"Ripe\" and \"unripe\" for one mango are disjoint, and very dependent.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A drying shed has 3 humidity sensors. Each fails on a given day with probability 0.05, independently. What is P(at least one fails)?",
+       ""
+      ],
+      "ch": [
+       [
+        "0.15",
+        "0.142625",
+        "0.000125",
+        "0.857375"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "P(none fail) = 0.95 × 0.95 × 0.95 = 0.857375, so P(at least one fails) = 1 − 0.857375 = 0.142625.",
+       ""
+      ],
+      "pk": [
+       "A) 0.05 × 3 = 0.15 adds overlapping events. It only works when the events are disjoint. · C) 0.05 × 0.05 × 0.05 = 0.000125 is the chance all three fail. · D) 0.857375 is the chance that none fail.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper and one coin)",
+     "t": [
+      "<p>Flip a coin 20 times and record H or T. Find the relative frequency of heads. Then count how often you got at least one head in each pair of flips (10 pairs). Compare with the rule: 1 − 0.5 × 0.5 = 0.75.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I recorded all 20 flips",
+       "I computed my relative frequency of heads",
+       "I counted pairs with at least one head out of 10",
+       "I compared my result with 0.75 and explained the gap"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-prob-l2",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-prob-l2",
+   "m": "cb",
+   "course": "cb-prob",
+   "n": 2,
+   "title": [
+    "Conditional probability",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>compute P(A | B) from a two-way table</li><li>use the multiplication rule and a probability tree</li><li>use the law of total probability</li><li>explain why P(A | B) and P(B | A) differ</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🔍",
+     "h": "Shrinking the world",
+     "t": [
+      "<p><strong>Conditional probability</strong> <em>P</em>(<em>A</em> | <em>B</em>) is the probability of <em>A</em> once we know <em>B</em> happened. Read the bar as \"given.\" Knowing <em>B</em> shrinks the sample space to just the outcomes in <em>B</em>:</p><p><em>P</em>(<em>A</em> | <em>B</em>) = <em>P</em>(<em>A</em> and <em>B</em>) / <em>P</em>(<em>B</em>), when <em>P</em>(<em>B</em>) > 0.</p><p>If <em>P</em>(<em>A</em> | <em>B</em>) = <em>P</em>(<em>A</em>), then <em>B</em> tells us nothing about <em>A</em>: that's independence again.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📋",
+     "h": "A two-way table",
+     "t": [
+      "<p>A made-up school tracked 200 student-days:</p><table><tr><th></th><th>Late</th><th>On time</th><th>Total</th></tr><tr><td>Rain</td><td>24</td><td>36</td><td>60</td></tr><tr><td>No rain</td><td>14</td><td>126</td><td>140</td></tr><tr><td>Total</td><td>38</td><td>162</td><td>200</td></tr></table><p><em>P</em>(late) = 38/200 = 0.19. <em>P</em>(late | rain) = 24/60 = 0.4. <em>P</em>(late | no rain) = 14/140 = 0.1. Rain raises the chance of being late, so the events are dependent.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🌳",
+     "h": "Multiplication rule and trees",
+     "t": [
+      "<p>Rearranging the definition gives the <strong>multiplication rule</strong>: <em>P</em>(<em>A</em> and <em>B</em>) = <em>P</em>(<em>B</em>) × <em>P</em>(<em>A</em> | <em>B</em>). It works whether or not the events are independent.</p><p>Draw a <strong>tree</strong>: first branch rain (0.3) or no rain (0.7), then late or on time. Multiply along a path: <em>P</em>(rain and late) = 0.3 × 0.4 = 0.12, which matches 24/200.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧮",
+     "h": "Law of total probability",
+     "t": [
+      "<p>If <em>B</em><sub>1</sub>, …, <em>B</em><sub>k</sub> split the sample space into disjoint parts, then <em>P</em>(<em>A</em>) = Σ <em>P</em>(<em>B</em><sub>i</sub>) <em>P</em>(<em>A</em> | <em>B</em><sub>i</sub>). Add up every tree path that ends in <em>A</em>.</p><p><strong>Check:</strong> <em>P</em>(late) = 0.3 × 0.4 + 0.7 × 0.1 = 0.12 + 0.07 = 0.19. Same as the table.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "↔️",
+     "h": "Direction matters",
+     "t": [
+      "<p><em>P</em>(late | rain) = 24/60 = 0.4, but <em>P</em>(rain | late) = 24/38 ≈ 0.632. Most late days were rainy, yet most rainy days were not late days. Swapping the two is the <strong>confusion of the inverse</strong>, a common reasoning error in news and courtrooms.</p><p>In AI, a classifier estimates <em>P</em>(class | features). Training data usually give us <em>P</em>(features | class). Lesson 3 shows how to turn one into the other.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "From the Step 2 table, what is P(late | no rain)?",
+      ""
+     ],
+     "ch": [
+      [
+       "14/200 = 0.07",
+       "14/38, about 0.37",
+       "126/140 = 0.90",
+       "14/140 = 0.10"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Given no rain, only the 140 no-rain days count. 14 of them were late: 14/140 = 0.10.",
+      ""
+     ],
+     "pk": [
+      "A) 14/200 is P(no rain and late). It divides by all days instead of the no-rain days. · B) 14/38 is P(no rain | late). The condition is reversed. · C) 126/140 is P(on time | no rain).",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A Pangasinan nursery gets 60% of its mango seedlings from Supplier A (5% defective) and 40% from Supplier B (10% defective). What is P(a seedling is defective)?",
+      ""
+     ],
+     "ch": [
+      [
+       "0.075",
+       "0.15",
+       "0.04",
+       "0.07"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Total probability: 0.6 × 0.05 + 0.4 × 0.10 = 0.03 + 0.04 = 0.07.",
+      ""
+     ],
+     "pk": [
+      "A) 0.075 averages the two rates and ignores that A supplies more seedlings. · B) 0.15 adds the rates. Each rate must be weighted by its share. · C) 0.04 is only Supplier B's part. Add Supplier A's 0.03.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "In the Step 2 school, what does P(rain | late) measure?",
+      ""
+     ],
+     "ch": [
+      [
+       "Of the rainy days, the share that were late",
+       "Of the late days, the share that were rainy",
+       "Of all days, the share both rainy and late",
+       "Of all days, the share that were rainy"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "The condition after the bar (late) is the group we look inside. Among the 38 late days, 24 were rainy.",
+      ""
+     ],
+     "pk": [
+      "A) That's P(late | rain), the inverse. · C) That's P(rain and late), a joint probability with no condition. · D) That's P(rain), with no condition at all.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>A barangay post says: \"Most late students came on rainy days, so rain makes most students late.\" Use the Step 2 table to explain what is right and what is wrong in this claim.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I found P(rain | late) = 24/38 ≈ 0.632 for \"most late students came on rainy days\"",
+      "I found P(late | rain) = 24/60 = 0.4 for \"rain makes most students late\"",
+      "I explained that the two conditional probabilities answer different questions",
+      "I said a table like this shows association, not cause"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Conditional independence",
+     "t": [
+      "<p>Two events can be dependent overall but independent once we know a third thing. Ana and Ben are each late with probability 0.4 on rainy days and 0.1 on dry days, independently given the weather. Given rain, <em>P</em>(both late) = 0.4 × 0.4 = 0.16; given dry, 0.1 × 0.1 = 0.01. Overall <em>P</em>(both) = 0.3 × 0.16 + 0.7 × 0.01 = 0.055, but <em>P</em>(Ana)<em>P</em>(Ben) = 0.19 × 0.19 = 0.0361. Rain links them. Naive Bayes (Lesson 6) assumes this kind of independence given the class.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Using the Ana and Ben numbers, what is P(rain | both late)?",
+       ""
+      ],
+      "ch": [
+       [
+        "About 0.87",
+        "0.30",
+        "About 0.63",
+        "0.16"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "P(rain and both late) = 0.3 × 0.16 = 0.048. P(both late) = 0.055. So P(rain | both late) = 0.048/0.055 ≈ 0.87.",
+       ""
+      ],
+      "pk": [
+       "B) 0.30 is the prior P(rain). Two late students are evidence, so it should change. · C) About 0.63 is P(rain | one student late). Two late students are stronger evidence. · D) 0.16 is P(both late | rain), the reverse condition.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper, 20 days)",
+     "t": [
+      "<p>For 20 school days, record two yes/no events you can observe, such as \"it rained\" and \"the jeepney was full.\" Make a 2 × 2 table with totals. Compute <em>P</em>(<em>A</em>), <em>P</em>(<em>A</em> | <em>B</em>) and <em>P</em>(<em>B</em> | <em>A</em>), and check total probability.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My table's four cells add up to 20",
+       "I computed P(A | B) and P(B | A) and they use different denominators",
+       "My total-probability check matches P(A) from the table",
+       "I said whether A and B look independent and why it might be noise"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-prob-l3",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-prob-l3",
+   "m": "cb",
+   "course": "cb-prob",
+   "n": 3,
+   "title": [
+    "Bayes' theorem and base rates",
+    ""
+   ],
+   "min": "18",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>state Bayes' theorem and name the prior, likelihood and posterior</li><li>define sensitivity, specificity and positive predictive value</li><li>solve a Bayes problem with natural frequencies</li><li>update with the odds form and a likelihood ratio</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "⚖️",
+     "h": "Bayes' theorem",
+     "t": [
+      "<p>From the multiplication rule written both ways, we get <strong>Bayes' theorem</strong>:</p><p><em>P</em>(<em>H</em> | <em>E</em>) = <em>P</em>(<em>E</em> | <em>H</em>) <em>P</em>(<em>H</em>) / <em>P</em>(<em>E</em>).</p><p><em>H</em> is a hypothesis and <em>E</em> is evidence. <em>P</em>(<em>H</em>) is the <strong>prior</strong>, <em>P</em>(<em>E</em> | <em>H</em>) the <strong>likelihood</strong>, and <em>P</em>(<em>H</em> | <em>E</em>) the <strong>posterior</strong>. The bottom, <em>P</em>(<em>E</em>), comes from total probability.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🏥",
+     "h": "Words for test accuracy",
+     "t": [
+      "<p>A made-up rapid test at a barangay health center. <strong>Prevalence</strong>: 2% of people tested have the illness. <strong>Sensitivity</strong> <em>P</em>(positive | ill) = 90%. <strong>Specificity</strong> <em>P</em>(negative | not ill) = 95%, so 5% of healthy people test positive (<strong>false positives</strong>).</p><p>We want the <strong>positive predictive value</strong> (PPV): <em>P</em>(ill | positive). This is general information about reasoning with numbers, not medical advice. Real results are read by health workers and doctors.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🌳",
+     "h": "Natural frequencies",
+     "t": [
+      "<p>Picture 10,000 people. 2% = 200 are ill; 90% of them, 180, test positive. 9,800 are healthy; 5% of them, 490, test positive anyway. Positives: 180 + 490 = 670.</p><p>PPV = 180/670 ≈ 26.9%. Most positives are false, even with a decent test, because healthy people vastly outnumber ill ones. Thinking in counts like this, called <strong>natural frequencies</strong>, makes Bayes much easier on paper.</p>",
+      ""
+     ],
+     "demo": "cb-prob-bayes"
+    },
+    {
+     "icon": "📈",
+     "h": "Base rates change everything",
+     "t": [
+      "<p>Same test during an outbreak, with 20% prevalence. Of 10,000: 2,000 ill and 1,800 true positives; 8,000 healthy and 400 false positives. PPV = 1,800/2,200 ≈ 81.8%.</p><p>The test didn't change. The <strong>base rate</strong> did. Ignoring it is called <strong>base-rate neglect</strong>. For AI, a fraud or scam detector tested where fraud is rare will raise many false alarms. Accuracy numbers mean little without the base rate.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎯",
+     "h": "Odds and likelihood ratios",
+     "t": [
+      "<p><strong>Odds</strong> are <em>p</em> : (1 − <em>p</em>). Bayes in odds form: posterior odds = prior odds × <strong>likelihood ratio</strong>. For a positive result, LR = sensitivity/(1 − specificity) = 0.9/0.05 = 18.</p><p>After one positive, the odds are 180 : 490. A second positive from an independent test multiplies by 18 again: 3,240 : 490, so <em>P</em> = 3,240/3,730 ≈ 86.9%. This assumes the two tests err independently, which real tests may not.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "The same test (sensitivity 90%, specificity 95%) is used where prevalence is 10%. What is the PPV?",
+      ""
+     ],
+     "ch": [
+      [
+       "About 90.0%",
+       "About 95.0%",
+       "About 66.7%",
+       "About 9.0%"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "Per 1,000: 100 ill → 90 true positives; 900 healthy → 45 false positives. PPV = 90/135 ≈ 66.7%.",
+      ""
+     ],
+     "pk": [
+      "A) 90% is the sensitivity, P(positive | ill), the inverse of PPV. · B) 95% is the specificity, which is about healthy people. · D) 9.0% = 90/1,000 divides by everyone, not by the positives.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Why is the Step 3 PPV only 26.9% when the test catches 90% of ill people?",
+      ""
+     ],
+     "ch": [
+      [
+       "The test misses 10% of ill people, and that lowers the PPV a lot",
+       "Healthy people far outnumber ill ones, so false positives add up",
+       "A 95% specificity means 5% of all positive results are wrong",
+       "Rapid tests are always much less accurate than laboratory tests"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "5% of 9,800 healthy people is 490 false positives, far more than the 180 true positives.",
+      ""
+     ],
+     "pk": [
+      "A) The 20 missed cases affect negatives, not the share of positives that are true. · C) 5% is the share of healthy people who test positive, not the share of positives that are wrong. · D) PPV depends on prevalence. The same test gives 81.8% in an outbreak.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A test has sensitivity 80% and specificity 90%. Prevalence is 10%. Use odds to find P(ill | positive).",
+      ""
+     ],
+     "ch": [
+      [
+       "About 47.1%",
+       "80%",
+       "About 88.9%",
+       "About 52.9%"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "LR = 0.8/0.1 = 8. Prior odds 1 : 9. Posterior odds 8 : 9, so P = 8/17 ≈ 47.1%.",
+      ""
+     ],
+     "pk": [
+      "B) 80% is the sensitivity, or the prior 0.1 times 8 treated as a probability. · C) 8/9 treats the odds as a probability. Odds 8 : 9 mean 8 out of 17. · D) 9/17 is P(not ill | positive), the other side of the odds.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Write 4 to 6 plain sentences for a barangay health worker explaining why a positive rapid result is not, by itself, a diagnosis. Use the 10,000-person example. End by saying who should confirm a result.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I used counts: 180 true and 490 false positives out of 670",
+      "I explained that prevalence drives the PPV",
+      "I said a doctor or trained health worker confirms results",
+      "I wrote without blaming or scaring the patient"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Ruling out with a negative",
+     "t": [
+      "<p>The same tree gives the <strong>negative predictive value</strong>. Negatives: 20 ill + 9,310 healthy = 9,330. <em>P</em>(healthy | negative) = 9,310/9,330 ≈ 99.8%. At low prevalence, a negative result is much more informative than a positive one. Good screening uses a sensitive test first, then confirms positives with a specific one.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "In the 2% example, how many of the people who test negative are actually ill?",
+       ""
+      ],
+      "ch": [
+       [
+        "20 in 200",
+        "20 in 9,330",
+        "200 in 10,000",
+        "490 in 9,800"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "Negatives = 20 ill + 9,310 healthy = 9,330. So 20 of them are ill, about 0.21%.",
+       ""
+      ],
+      "pk": [
+       "A) 20 in 200 is P(negative | ill), the miss rate among ill people. · C) 200 in 10,000 is the prevalence, before any test. · D) 490 in 9,800 is the false-positive rate among healthy people.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper tree)",
+     "t": [
+      "<p>Redraw the 10,000-person tree for prevalence 5% with the same test. Fill in all four end counts and compute the PPV. Then tap the demo in Step 3 (if you have it) to check.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I found 500 ill and 9,500 healthy people",
+       "I found 450 true and 475 false positives",
+       "My PPV is 450/925 ≈ 48.6%",
+       "I wrote one sentence comparing it with the 2% case"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-prob-l4",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-prob-l4",
+   "m": "cb",
+   "course": "cb-prob",
+   "n": 4,
+   "title": [
+    "Random variables and expected value",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>write a probability mass function as a table</li><li>compute expected value, variance and standard deviation</li><li>use linearity: E[aX + b] and Var(aX + b)</li><li>make a stocking decision by expected profit</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🔢",
+     "h": "Random variables",
+     "t": [
+      "<p>A <strong>random variable</strong> <em>X</em> assigns a number to each outcome. A discrete one has a <strong>probability mass function</strong> (PMF), <em>p</em>(<em>x</em>) = <em>P</em>(<em>X</em> = <em>x</em>), with values that add to 1.</p><p>Aling Nena's sari-sari store sells ice candy. Daily demand <em>X</em> (made-up):</p><table><tr><th><em>x</em></th><td>10</td><td>20</td><td>30</td></tr><tr><th><em>p</em>(<em>x</em>)</th><td>0.2</td><td>0.5</td><td>0.3</td></tr></table>",
+      ""
+     ]
+    },
+    {
+     "icon": "⚖️",
+     "h": "Expected value",
+     "t": [
+      "<p>The <strong>expected value</strong> E[<em>X</em>] = Σ <em>x</em> <em>p</em>(<em>x</em>) is the long-run average over many days. It's the balance point of the PMF.</p><p>E[<em>X</em>] = 10(0.2) + 20(0.5) + 30(0.3) = 2 + 10 + 9 = 21. Demand is never exactly 21 on any day, and that's fine: it's an average.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📏",
+     "h": "Variance and standard deviation",
+     "t": [
+      "<p><strong>Variance</strong> measures spread: Var(<em>X</em>) = E[(<em>X</em> − μ)²] = E[<em>X</em>²] − (E[<em>X</em>])². The <strong>standard deviation</strong> (SD) is its square root, in the same units as <em>X</em>.</p><p>E[<em>X</em>²] = 100(0.2) + 400(0.5) + 900(0.3) = 20 + 200 + 270 = 490. Var = 490 − 21² = 490 − 441 = 49. SD = 7 ice candies.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧊",
+     "h": "Deciding with expected value",
+     "t": [
+      "<p>Ice candy costs ₱3 to make and sells for ₱5. Unsold ones melt. Sales = the smaller of stock and demand.</p><p><strong>Stock 10:</strong> always sells 10. Profit ₱50 − ₱30 = ₱20.<br><strong>Stock 20:</strong> expected sales 10(0.2) + 20(0.8) = 18. Profit ₱90 − ₱60 = ₱30.<br><strong>Stock 30:</strong> expected sales 21. Profit ₱105 − ₱90 = ₱15.</p><p>Best: stock 20. Stocking the average demand isn't automatically best; costs and prices matter.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🤖",
+     "h": "Linearity, and loss in AI",
+     "t": [
+      "<p><strong>Linearity:</strong> E[<em>aX</em> + <em>b</em>] = <em>a</em>E[<em>X</em>] + <em>b</em>, and Var(<em>aX</em> + <em>b</em>) = <em>a</em>²Var(<em>X</em>). The shift <em>b</em> moves the center but not the spread. If every candy sold brings ₱5, revenue from <em>X</em> sales has mean 5 × 21 = ₱105 and SD 5 × 7 = ₱35.</p><p>When an AI model trains, it minimizes <strong>expected loss</strong>: the average penalty over the data. The \"average loss\" a training log prints is an estimate of an expected value.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Mang Tonyo's tricycle gets Y trips per hour: 0 (prob 0.1), 1 (0.3), 2 (0.4), 3 (0.2). What is E[Y]?",
+      ""
+     ],
+     "ch": [
+      [
+       "1.5",
+       "2",
+       "6",
+       "1.7"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "E[Y] = 0(0.1) + 1(0.3) + 2(0.4) + 3(0.2) = 0 + 0.3 + 0.8 + 0.6 = 1.7.",
+      ""
+     ],
+     "pk": [
+      "A) 1.5 is the plain average of 0, 1, 2, 3. It ignores the probabilities. · B) 2 is the most likely value (the mode), not the mean. · C) 6 = 0 + 1 + 2 + 3 adds the values without weights.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "For the same Y, what is the standard deviation? (E[Y²] = 3.7)",
+      ""
+     ],
+     "ch": [
+      [
+       "0.9",
+       "0.81",
+       "3.7",
+       "About 1.92"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Var = 3.7 − 1.7² = 3.7 − 2.89 = 0.81, and SD = √0.81 = 0.9.",
+      ""
+     ],
+     "pk": [
+      "B) 0.81 is the variance. Take the square root. · C) 3.7 is E[Y²]. Subtract (E[Y])² first. · D) √3.7 ≈ 1.92 skips subtracting the squared mean.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Each trip pays ₱15, so hourly fare income is 15Y. What is the SD of 15Y?",
+      ""
+     ],
+     "ch": [
+      [
+       "₱0.90",
+       "₱182.25",
+       "₱13.50",
+       "₱12.15"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "SD(15Y) = 15 × SD(Y) = 15 × 0.9 = ₱13.50. (Variance scales by 15² = 225.)",
+      ""
+     ],
+     "pk": [
+      "A) ₱0.90 forgets to scale by 15. · B) 182.25 = 225 × 0.81 is the variance of 15Y, not the SD. · D) 15 × 0.81 = 12.15 scales the variance by 15 instead of 225, and then calls it the SD.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Aling Nena says: \"Some days 30 kids want ice candy. I should make 30 so I never miss a sale.\" Explain, with the Step 4 numbers, why making 20 earns more on average. Mention one reason she might still choose differently.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I compared expected profits: ₱30 for 20 and ₱15 for 30",
+      "I explained that unsold candy costs ₱3 each with no sale",
+      "I said expected value is a long-run average, not a promise for one day",
+      "I gave a fair reason to choose differently, like keeping regular customers happy"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "The newsvendor rule",
+     "t": [
+      "<p>For problems like Aling Nena's, there's a shortcut. Let <em>p</em> be price and <em>c</em> cost. Stock the smallest <em>q</em> with <em>P</em>(<em>X</em> ≤ <em>q</em>) ≥ (<em>p</em> − <em>c</em>)/<em>p</em>. Here (5 − 3)/5 = 0.4. The CDF is <em>P</em>(<em>X</em> ≤ 10) = 0.2, <em>P</em>(<em>X</em> ≤ 20) = 0.7, so <em>q</em> = 20. This critical-ratio idea shows up again in AI when choosing decision thresholds with unequal costs.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Sugar prices rise. Ice candy now costs ₱4.50 to make and still sells for ₱5. With the same demand, how many should she make?",
+       ""
+      ],
+      "ch": [
+       [
+        "10",
+        "20",
+        "21",
+        "30"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "Ratio = (5 − 4.50)/5 = 0.1. P(X ≤ 10) = 0.2 ≥ 0.1, so q = 10. Expected profit: ₱5 for 10, ₱0 for 20, −₱30 for 30.",
+       ""
+      ],
+      "pk": [
+       "B) 20 was best at ₱3 cost. The new ratio 0.1 is reached at 10. · C) 21 is the mean demand. The best stock depends on the price-to-cost ratio. · D) Stocking 30 now loses ₱30 on average.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Jeepney wait <em>W</em> in minutes (made-up): 5 (prob 0.5), 10 (0.3), 20 (0.2). Compute E[<em>W</em>], E[<em>W</em>²], Var(<em>W</em>) and SD(<em>W</em>). Then write one sentence on what the SD means for a student who must not be late.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "E[W] = 9.5 minutes",
+       "E[W²] = 122.5",
+       "Var = 122.5 − 90.25 = 32.25, SD ≈ 5.68 minutes",
+       "My sentence uses the SD, not just the mean"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-prob-l5",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-prob-l5",
+   "m": "cb",
+   "course": "cb-prob",
+   "n": 5,
+   "title": [
+    "The binomial distribution",
+    ""
+   ],
+   "min": "17",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>check the four conditions for a binomial setting</li><li>compute binomial probabilities with combinations</li><li>find mean and SD as np and √(np(1 − p))</li><li>explain why test accuracy on n examples is binomial</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "🥭",
+     "h": "Binomial settings",
+     "t": [
+      "<p>A <strong>binomial</strong> variable <em>X</em> counts successes in <em>n</em> trials when: (1) <em>n</em> is fixed; (2) each trial has two outcomes; (3) the success probability <em>p</em> is the same each time; (4) trials are independent.</p><p>A mango buyer samples 10 mangoes from a big harvest where each is bruised with <em>p</em> = 0.1. <em>X</em> = bruised mangoes. If all 10 came from one crate that fell, independence fails: one bruise makes others more likely.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧩",
+     "h": "Counting with combinations",
+     "t": [
+      "<p>How many ways can exactly <em>k</em> of <em>n</em> trials succeed? The <strong>binomial coefficient</strong> C(<em>n</em>, <em>k</em>) = <em>n</em>! / (<em>k</em>!(<em>n</em> − <em>k</em>)!). For 2 bruised mangoes among 10: C(10, 2) = (10 × 9)/(2 × 1) = 45.</p><p>Each specific arrangement has probability <em>p</em><sup><em>k</em></sup>(1 − <em>p</em>)<sup><em>n</em>−<em>k</em></sup>, so</p><p><em>P</em>(<em>X</em> = <em>k</em>) = C(<em>n</em>, <em>k</em>) <em>p</em><sup><em>k</em></sup> (1 − <em>p</em>)<sup><em>n</em>−<em>k</em></sup>.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🧮",
+     "h": "Worked probabilities",
+     "t": [
+      "<p>With <em>n</em> = 10 and <em>p</em> = 0.1:</p><p><em>P</em>(<em>X</em> = 0) = 0.9<sup>10</sup> ≈ 0.3487<br><em>P</em>(<em>X</em> = 1) = 10 × 0.1 × 0.9<sup>9</sup> ≈ 0.3874<br><em>P</em>(<em>X</em> = 2) = 45 × 0.01 × 0.9<sup>8</sup> ≈ 0.1937</p><p>Add the three: <em>P</em>(<em>X</em> ≤ 2) ≈ 0.9298, the <strong>cumulative</strong> probability. For the upper <strong>tail</strong>, use the complement instead of adding eight more terms: <em>P</em>(<em>X</em> ≥ 3) = 1 − 0.9298 ≈ 0.0702. On a basic calculator, find 0.9<sup>8</sup> by pressing × 0.9 repeatedly, then reuse it for 0.9<sup>9</sup> and 0.9<sup>10</sup>.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🚚",
+     "h": "A decision rule is a test",
+     "t": [
+      "<p>The buyer rejects a harvest if 3 or more of the 10 are bruised. A good harvest (<em>p</em> = 0.1) is wrongly rejected with probability 0.0702, about 7.0%. A bad harvest (<em>p</em> = 0.3) is rejected with probability 1 − 0.3828 ≈ 61.7%, so it slips through about 38.3% of the time.</p><p>That's a false-positive rate and a miss rate, just like Lesson 3. Changing the cutoff trades one error for the other.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📊",
+     "h": "Mean, SD and model accuracy",
+     "t": [
+      "<p>For a binomial, E[<em>X</em>] = <em>np</em> and SD = √(<em>np</em>(1 − <em>p</em>)). Mangoes: mean 1, SD = √0.9 ≈ 0.949.</p><p>Testing an AI model on <em>n</em> examples is binomial if examples are independent. A model with true accuracy 0.8 tested on 50 examples gets 40 correct on average, with SD = √(50 × 0.8 × 0.2) = √8 ≈ 2.83. Scores of 37 or 43 are well within normal noise. Small test sets can't separate similar models.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Each tricycle battery in a lot is faulty with probability 0.2, independently. In a sample of 5, what is P(exactly 1 faulty)?",
+      ""
+     ],
+     "ch": [
+      [
+       "0.4096",
+       "0.2",
+       "0.08192",
+       "0.32768"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "C(5, 1) × 0.2 × 0.8⁴ = 5 × 0.2 × 0.4096 = 0.4096.",
+      ""
+     ],
+     "pk": [
+      "B) 0.2 is the chance for a single battery, not exactly 1 out of 5. · C) 0.2 × 0.8⁴ = 0.08192 is one arrangement. Multiply by C(5, 1) = 5. · D) 0.8⁵ = 0.32768 is P(no faulty batteries).",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which count is NOT a binomial variable?",
+      ""
+     ],
+     "ch": [
+      [
+       "Correct guesses on 10 four-choice items",
+       "Heads in 20 tosses of a fair coin",
+       "Rides until the first flat tire",
+       "Faulty chargers in a random 15 from a huge lot"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "There is no fixed number of trials: you stop at the first flat. That is a geometric variable.",
+      ""
+     ],
+     "pk": [
+      "A) Fixed 10 items, each right with probability 0.25, independent guesses: binomial. · B) Fixed 20 independent tosses with p = 0.5: binomial. · D) A small random sample from a huge lot is close enough to independent: binomial.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A model's true accuracy is 0.9. On 100 independent test examples, what are the mean and SD of the number correct?",
+      ""
+     ],
+     "ch": [
+      [
+       "90 correct, SD 3",
+       "90 correct, SD 9",
+       "90 correct, SD 0.3",
+       "90 correct, SD 0.09"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Mean np = 100 × 0.9 = 90. SD = √(100 × 0.9 × 0.1) = √9 = 3.",
+      ""
+     ],
+     "pk": [
+      "B) 9 is the variance np(1 − p). Take the square root. · C) 0.3 = √(0.9 × 0.1) forgets to multiply by n = 100. · D) 0.09 = 0.9 × 0.1 is neither the variance nor the SD of the count.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>Team A's model got 41 of 50 test questions right; Team B's got 39. Team A says their model is better. Use the binomial SD to explain whether this is convincing, and suggest what would make the comparison fairer.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I computed SD ≈ 2.83 for 50 examples at accuracy 0.8",
+      "I explained that a gap of 2 is smaller than one SD",
+      "I suggested a bigger test set, or testing both on the same examples",
+      "I didn't claim either model is definitely better"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Why the tail matters",
+     "t": [
+      "<p>Many decisions in data science ask \"how surprising is this count if nothing special is going on?\" That's a <strong>tail probability</strong>. If a student guesses on 10 four-choice items, <em>P</em>(7 or more right) = Σ<sub><em>k</em>=7..10</sub> C(10, <em>k</em>)(0.25)<sup><em>k</em></sup>(0.75)<sup>10−<em>k</em></sup> ≈ 0.0035, about 0.35%. A score of 7 is very unlikely from guessing alone. Statistics and inference builds on this idea.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "Under the Step 4 rule (reject if 3 or more of 10 are bruised), what is the chance a bad harvest with p = 0.3 is accepted?",
+       ""
+      ],
+      "ch": [
+       [
+        "About 61.7%",
+        "About 7.0%",
+        "About 38.3%",
+        "About 2.8%"
+       ],
+       []
+      ],
+      "a": 2,
+      "why": [
+       "Accepted means 0, 1 or 2 bruised: 0.7¹⁰ + 10(0.3)(0.7⁹) + 45(0.09)(0.7⁸) ≈ 0.0282 + 0.1211 + 0.2335 = 0.3828.",
+       ""
+      ],
+      "pk": [
+       "A) 61.7% is the chance the bad harvest is rejected. · B) 7.0% is the chance a good harvest (p = 0.1) is rejected. · D) 0.7¹⁰ ≈ 2.8% counts only the case with zero bruised.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper, 4 folded slips)",
+     "t": [
+      "<p>Mark 1 of 4 slips \"right.\" Draw a slip with replacement 10 times to simulate guessing on a 10-item test, and count the rights. Repeat 5 times. Compare your average with the binomial mean <em>np</em> = 2.5.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I drew with replacement, 10 draws per round",
+       "I recorded 5 counts and their average",
+       "I compared my average with 2.5",
+       "I explained why my 5 rounds might not match exactly"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-prob-l6",
+    "label": "Next lesson"
+   }
+  },
+  {
+   "id": "cb-prob-l6",
+   "m": "cb",
+   "course": "cb-prob",
+   "n": 6,
+   "title": [
+    "Naive Bayes: a probability-powered scam filter",
+    ""
+   ],
+   "min": "18",
+   "csta": [],
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>write the naive Bayes rule for text</li><li>estimate word probabilities with add-one smoothing</li><li>classify a message by hand and read the result</li><li>explain why real filters add logs instead of multiplying</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📨",
+     "h": "Bayes for text",
+     "t": [
+      "<p>This lesson builds a <strong>defensive</strong> filter that warns people about scam texts. To classify message <em>x</em> with words <em>w</em><sub>1</sub>, …, <em>w</em><sub>n</sub>, Bayes gives <em>P</em>(scam | <em>x</em>) ∝ <em>P</em>(scam) × <em>P</em>(<em>x</em> | scam).</p><p>The <strong>naive</strong> assumption: words are conditionally independent given the class (Lesson 2, Deeper). Then <em>P</em>(<em>x</em> | scam) = Π <em>P</em>(<em>w</em><sub>i</sub> | scam). Do the same for \"normal\" and compare.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📊",
+     "h": "Training is counting",
+     "t": [
+      "<p>The made-up e-wallet GKash labelled 40 harmless training texts: 10 scam, 30 normal. Priors: 10/40 = 0.25 and 0.75. Word counts (6-word vocabulary):</p><table><tr><th>Word</th><th>Scam</th><th>Normal</th></tr><tr><td>libre</td><td>8</td><td>2</td></tr><tr><td>claim</td><td>6</td><td>1</td></tr><tr><td>link</td><td>9</td><td>3</td></tr><tr><td>padala</td><td>5</td><td>10</td></tr><tr><td>bukas</td><td>0</td><td>12</td></tr><tr><td>salamat</td><td>2</td><td>12</td></tr><tr><td>Total</td><td>30</td><td>40</td></tr></table><p><strong>Add-one smoothing</strong>: <em>P</em>(<em>w</em> | class) = (count + 1)/(total + 6). So <em>P</em>(libre | scam) = 9/36 = 0.25.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "✍️",
+     "h": "Classify one message",
+     "t": [
+      "<p>Message: \"libre link.\"</p><p>Scam: 0.25 × (9/36) × (10/36) ≈ 0.01736.<br>Normal: 0.75 × (3/46) × (4/46) ≈ 0.00425.</p><p>Normalize: <em>P</em>(scam | message) = 0.01736/(0.01736 + 0.00425) ≈ 80.3%. The filter shows a warning. Notice the ∝: we only needed the two scores, then divided by their sum.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "0️⃣",
+     "h": "The zero problem",
+     "t": [
+      "<p>Without smoothing, <em>P</em>(bukas | scam) = 0/30 = 0. Then any message with \"bukas\" gets scam probability exactly 0, even \"libre claim link bukas,\" which a scammer could exploit by adding a friendly word.</p><p>With smoothing, that message scores about 64.2% scam. Smoothing says \"unseen is rare, not impossible.\" It's a simple form of a <strong>prior</strong> on word probabilities.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🛡️",
+     "h": "Logs, thresholds and people",
+     "t": [
+      "<p>Multiplying hundreds of small numbers <strong>underflows</strong>: 300 words at about 0.05 each give 10<sup>−390.3</sup>, below the smallest normal number a typical float stores (about 10<sup>−308</sup>), so the computer rounds it to 0. Real filters add <strong>log</strong> probabilities instead; the winner is the same.</p><p>A filter should warn, not delete, and let users report mistakes. Never tap links in a suspicious text, never share your PIN or OTP, and tell a trusted adult.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "With add-one smoothing, what is P(claim | scam) from the Step 2 table?",
+      ""
+     ],
+     "ch": [
+      [
+       "0.2",
+       "About 0.194",
+       "About 0.167",
+       "About 0.233"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "(6 + 1)/(30 + 6) = 7/36 ≈ 0.194.",
+      ""
+     ],
+     "pk": [
+      "A) 6/30 = 0.2 forgets the smoothing. · C) 6/36 ≈ 0.167 adds 6 to the total but forgets to add 1 to the count. · D) 7/30 ≈ 0.233 adds 1 to the count but forgets to add 6 to the total.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Why is naive Bayes called \"naive\"?",
+      ""
+     ],
+     "ch": [
+      [
+       "It treats words as independent once the class is known",
+       "It assumes every message is equally likely to be a scam",
+       "It ignores how often each word appears in training",
+       "It only works when the vocabulary has a few words"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "The model multiplies word probabilities as if words were conditionally independent given the class. Real words aren't, but the classifier often works anyway.",
+      ""
+     ],
+     "pk": [
+      "B) It uses a prior from the data, here 0.25, not 50-50. · C) Word counts are exactly what it learns from. · D) Real filters use vocabularies of thousands of words.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Classify \"padala salamat\" with the Step 2 model. What is P(scam | message)?",
+      ""
+     ],
+     "ch": [
+      [
+       "About 25.0%",
+       "About 93.6%",
+       "About 17.0%",
+       "About 6.4%"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Scam: 0.25 × (6/36)(3/36) ≈ 0.00347. Normal: 0.75 × (11/46)(13/46) ≈ 0.05069. 0.00347/(0.00347 + 0.05069) ≈ 6.4%.",
+      ""
+     ],
+     "pk": [
+      "A) 25.0% is the prior. The words are evidence and should change it. · B) 93.6% is P(normal | message), the other class. · C) 17.0% leaves out the priors 0.25 and 0.75.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p>You're on the GKash team. Write a short design note (5 to 7 sentences): what should the app do when the filter flags a message, and why? Include how users can report a mistake and one way the team should check the filter over time.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said the app warns and lets the user decide, instead of silently deleting",
+      "I included a simple way to report false alarms and missed scams",
+      "I named a check over time, like monthly precision and recall on new labelled texts",
+      "I included the safety habits: don't tap links, never share a PIN or OTP, tell a trusted adult"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Naive Bayes in log-odds form",
+     "t": [
+      "<p>Combine Lesson 3 and this lesson: posterior odds = prior odds × Π LR(<em>w</em>), where LR(<em>w</em>) = <em>P</em>(<em>w</em> | scam)/<em>P</em>(<em>w</em> | normal). For \"libre link\": prior odds 1/3, LR(libre) = 0.25/(3/46) ≈ 3.83, LR(link) ≈ 3.19. Odds ≈ 4.08, so <em>P</em> ≈ 80.3%, the same as Step 3. Taking logs turns the product into a sum of word \"scores,\" which is how real filters are written.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "What is the likelihood ratio LR(bukas) = P(bukas | scam)/P(bukas | normal) with smoothing?",
+       ""
+      ],
+      "ch": [
+       [
+        "About 10.2",
+        "0",
+        "About 0.077",
+        "About 0.098"
+       ],
+       []
+      ],
+      "a": 3,
+      "why": [
+       "(1/36)/(13/46) ≈ 0.0278/0.2826 ≈ 0.098. An LR below 1 pushes a message toward normal.",
+       ""
+      ],
+      "pk": [
+       "A) 10.2 is the ratio upside down, normal over scam. · B) 0 is the unsmoothed value, which wipes out all other evidence. · C) 1/13 ≈ 0.077 uses the counts but forgets the different totals.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Classify \"claim padala\" by hand with the Step 2 model. Show both scores, normalize, and decide with a 0.5 threshold. Then write what you'd want the app to show for a result this close.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "Scam score 0.25 × (7/36)(6/36) ≈ 0.00810",
+       "Normal score 0.75 × (2/46)(11/46) ≈ 0.00780",
+       "P(scam) ≈ 51.0%, flagged at 0.5",
+       "I suggested a softer warning for close calls"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "sim.html?id=cb-prob-sim",
+    "label": "Try the sim"
+   }
+  }
+ ],
+ "unit": {
+  "id": "cb-prob-unit",
+  "m": "cb",
+  "course": "cb-prob",
+  "title": [
+   "Probability for AI: unit test (10 questions)",
+   ""
+  ],
+  "pass": 8,
+  "intro": [
+   "<p>There are 10 questions. Each has four choices and one right answer. Paper and a basic calculator are enough. You pass with 8 right.</p>",
+   ""
+  ],
+  "qs": [
+   {
+    "q": [
+     "Events A and B are independent, with P(A) = 0.3 and P(B) = 0.5. What is P(A or B)?",
+     ""
+    ],
+    "ch": [
+     [
+      "0.8",
+      "0.15",
+      "0.35",
+      "0.65"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "0.3 + 0.5 − 0.3 × 0.5 = 0.8 − 0.15 = 0.65.<br><span class='deep-pk'>Why not the others: A) 0.8 forgets to subtract the overlap. · B) 0.15 is P(A and B). · C) 0.35 = 0.7 × 0.5 is P(neither A nor B).</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "Each seed germinates with probability 0.8, independently. You plant 3. What is P(at least one germinates)?",
+     ""
+    ],
+    "ch": [
+     [
+      "0.512",
+      "0.992",
+      "0.008",
+      "0.488"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "P(none) = 0.2³ = 0.008, so P(at least one) = 1 − 0.008 = 0.992.<br><span class='deep-pk'>Why not the others: A) 0.8³ = 0.512 is P(all three germinate). · C) 0.008 is P(none germinate). · D) 1 − 0.512 = 0.488 is P(at least one fails).</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "Of 80 customers, 32 bought coffee and 40 bought pandesal. 24 bought both. What is P(pandesal | coffee)?",
+     ""
+    ],
+    "ch": [
+     [
+      "0.30",
+      "0.75",
+      "0.40",
+      "0.60"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "Among the 32 coffee buyers, 24 bought pandesal: 24/32 = 0.75.<br><span class='deep-pk'>Why not the others: A) 24/80 = 0.3 is P(both). · C) 32/80 = 0.4 is P(coffee). · D) 24/40 = 0.6 is P(coffee | pandesal), the reverse.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "70% of tricycles in a terminal have new tires (flat rate 2% a week); 30% have old tires (10%). What is P(a tricycle gets a flat this week)?",
+     ""
+    ],
+    "ch": [
+     [
+      "0.044",
+      "0.060",
+      "0.120",
+      "0.030"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "0.7 × 0.02 + 0.3 × 0.10 = 0.014 + 0.03 = 0.044.<br><span class='deep-pk'>Why not the others: B) 0.06 averages 2% and 10% without weighting. · C) 0.12 adds the two rates. · D) 0.03 is only the old-tire part.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "Prevalence 1%, sensitivity 95%, specificity 90%. What is P(ill | positive)?",
+     ""
+    ],
+    "ch": [
+     [
+      "About 8.8%",
+      "95%",
+      "90%",
+      "About 91.2%"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "Per 10,000: 100 ill → 95 true positives; 9,900 healthy → 990 false positives. 95/1,085 ≈ 8.8%.<br><span class='deep-pk'>Why not the others: B) 95% is the sensitivity. · C) 90% is the specificity. · D) 91.2% is P(not ill | positive).</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "A test has sensitivity 0.9 and specificity 0.8. What is its positive likelihood ratio?",
+     ""
+    ],
+    "ch": [
+     [
+      "1.125",
+      "9",
+      "0.18",
+      "4.5"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "LR = sensitivity/(1 − specificity) = 0.9/0.2 = 4.5.<br><span class='deep-pk'>Why not the others: A) 0.9/0.8 = 1.125 divides by specificity instead of 1 − specificity. · B) 0.9/0.1 = 9 uses 1 − sensitivity on the bottom. · C) 0.9 × 0.2 = 0.18 multiplies instead of divides.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "A store sells X sacks of rice a day: 1 (prob 0.5), 2 (0.3), 4 (0.2). What is E[X]?",
+     ""
+    ],
+    "ch": [
+     [
+      "About 2.33",
+      "1",
+      "1.9",
+      "7"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "1(0.5) + 2(0.3) + 4(0.2) = 0.5 + 0.6 + 0.8 = 1.9.<br><span class='deep-pk'>Why not the others: A) 7/3 ≈ 2.33 averages the values without their probabilities. · B) 1 is the most likely value, not the mean. · D) 7 adds the values without weights.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "X has SD 5. What is the SD of 3X + 2?",
+     ""
+    ],
+    "ch": [
+     [
+      "17",
+      "15",
+      "75",
+      "225"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "SD(aX + b) = |a| × SD(X) = 3 × 5 = 15. Adding 2 doesn't change spread.<br><span class='deep-pk'>Why not the others: A) 3 × 5 + 2 = 17 wrongly adds the shift to the SD. · C) 75 = 3 × 25 scales the variance by 3 instead of 9. · D) 225 = 9 × 25 is the variance of 3X + 2.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "Toss a fair coin 4 times. What is P(exactly 2 heads)?",
+     ""
+    ],
+    "ch": [
+     [
+      "0.5",
+      "0.0625",
+      "0.375",
+      "0.25"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "C(4, 2)(0.5)⁴ = 6/16 = 0.375.<br><span class='deep-pk'>Why not the others: A) 0.5 is the chance of heads on one toss. · B) 0.5⁴ = 0.0625 is one arrangement. Multiply by C(4, 2) = 6. · D) 4/16 = 0.25 uses 4 arrangements instead of 6.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 5
+   },
+   {
+    "q": [
+     "A word appears 0 times in 20 normal-class words. Vocabulary size is 5. With add-one smoothing, what is P(word | normal)?",
+     ""
+    ],
+    "ch": [
+     [
+      "0.04",
+      "0",
+      "0.05",
+      "0.2"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "(0 + 1)/(20 + 5) = 1/25 = 0.04.<br><span class='deep-pk'>Why not the others: B) 0 is the unsmoothed value that wipes out other evidence. · C) 1/20 = 0.05 forgets to add the vocabulary size. · D) 1/5 = 0.2 divides by the vocabulary size only.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 6
+   }
+  ]
+ },
+ "sim": {
+  "title": "Fix the GKash scam-text filter",
+  "title_fil": "",
+  "badge": "Filter Fixer",
+  "badge_fil": "",
+  "after": "You diagnosed a bad prior, zero counts, underflow, a misread metric, a cost-blind threshold, double-counted words and data drift. Every fix came from one probability idea in this course.",
+  "bridge": true,
+  "course": "cb-prob",
+  "ui": {
+   "kind": "lab-panel",
+   "tapOnly": true,
+   "panels": [
+    {
+     "title": "Training week vs. this month",
+     "cols": [
+      "Set",
+      "Scam",
+      "Normal",
+      "Scam share"
+     ],
+     "rows": [
+      [
+       "Training week",
+       "60",
+       "40",
+       "0.6"
+      ],
+      [
+       "This month",
+       "25",
+       "475",
+       "0.05"
+      ],
+      [
+       "Flagged this month",
+       "170",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "This month's labels",
+     "cols": [
+      "Label",
+      "Texts"
+     ],
+     "rows": [
+      [
+       "Scam",
+       "25"
+      ],
+      [
+       "Normal",
+       "475"
+      ],
+      [
+       "Total",
+       "500"
+      ]
+     ],
+     "chart": {
+      "label": "Texts",
+      "labels": [
+       "Scam",
+       "Normal"
+      ],
+      "values": [
+       25,
+       475
+      ]
+     }
+    },
+    {
+     "title": "Scam score for \"libre claim link bukas\" (prior 0.05)",
+     "cols": [
+      "Word",
+      "Scam count",
+      "Normal count"
+     ],
+     "rows": [
+      [
+       "libre",
+       "8",
+       "2"
+      ],
+      [
+       "claim",
+       "6",
+       "1"
+      ],
+      [
+       "link",
+       "9",
+       "3"
+      ],
+      [
+       "bukas",
+       "0",
+       "12"
+      ],
+      [
+       "Unsmoothed result",
+       "0%",
+       ""
+      ],
+      [
+       "Smoothed result",
+       "22.1%",
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "Debug log",
+     "cols": [
+      "Value",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Words in text",
+       "400"
+      ],
+      [
+       "Typical P(word | class)",
+       "0.05"
+      ],
+      [
+       "Scam score",
+       "0.0"
+      ],
+      [
+       "Normal score",
+       "0.0"
+      ],
+      [
+       "Output",
+       "NaN"
+      ]
+     ]
+    },
+    {
+     "title": "Confusion table, threshold 0.5",
+     "cols": [
+      "",
+      "Flagged",
+      "Not flagged"
+     ],
+     "rows": [
+      [
+       "Real scam",
+       "20",
+       "5"
+      ],
+      [
+       "Normal",
+       "45",
+       "430"
+      ]
+     ]
+    },
+    {
+     "title": "Errors by threshold (500 texts)",
+     "cols": [
+      "Threshold",
+      "Missed",
+      "False alarms",
+      "Cost"
+     ],
+     "rows": [
+      [
+       "0.3",
+       "2",
+       "70",
+       "90"
+      ],
+      [
+       "0.5",
+       "5",
+       "45",
+       "95"
+      ],
+      [
+       "0.8",
+       "9",
+       "15",
+       "105"
+      ]
+     ],
+     "chart": {
+      "label": "Cost",
+      "labels": [
+       "0.3",
+       "0.5",
+       "0.8"
+      ],
+      "values": [
+       90,
+       95,
+       105
+      ]
+     }
+    },
+    {
+     "title": "Repeating \"libre\" (prior 0.05)",
+     "cols": [
+      "Copies",
+      "P(scam)"
+     ],
+     "rows": [
+      [
+       "1",
+       "16.8%"
+      ],
+      [
+       "2",
+       "43.6%"
+      ],
+      [
+       "3",
+       "74.8%"
+      ],
+      [
+       "4",
+       "91.9%"
+      ]
+     ],
+     "chart": {
+      "label": "P(scam) %",
+      "labels": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "values": [
+       16.8,
+       43.6,
+       74.8,
+       91.9
+      ]
+     }
+    },
+    {
+     "title": "Weekly recall",
+     "cols": [
+      "Week",
+      "Scams caught",
+      "Real scams",
+      "Recall"
+     ],
+     "rows": [
+      [
+       "1",
+       "20",
+       "25",
+       "80%"
+      ],
+      [
+       "2",
+       "16",
+       "20",
+       "80%"
+      ],
+      [
+       "3",
+       "12",
+       "20",
+       "60%"
+      ],
+      [
+       "4",
+       "8",
+       "20",
+       "40%"
+      ]
+     ],
+     "chart": {
+      "label": "Recall %",
+      "labels": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "values": [
+       80,
+       80,
+       60,
+       40
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "q": "GKash's new scam-text filter flags 170 of this month's 500 texts. Staff checked and found only 25 real scams. What is the most likely cause?",
+    "choices": [
+     "Its prior P(scam) of 0.6 is far above the real 0.05",
+     "Add-one smoothing gives rare words far too much weight",
+     "500 texts are too few to judge the filter at all"
+    ],
+    "a": 0,
+    "hints": [
+     "Compare the scam share in training with this month.",
+     "Lesson 3: what happens to positives when the base rate is wrong?"
+    ],
+    "explain": "The filter learned its prior from a training week full of scams (60 of 100). Real texts are 25/500 = 0.05 scams, so it over-flags.",
+    "why": [
+     "",
+     "Smoothing adds 1 to each count. It can't make the filter flag a third of all texts.",
+     "500 texts is plenty to see that 170 flags against 25 scams is a big problem."
+    ]
+   },
+   {
+    "q": "The team will retrain the prior on this month's labelled texts. What value should P(scam) be?",
+    "choices": [
+     "0.6",
+     "0.325",
+     "0.05"
+    ],
+    "a": 2,
+    "hints": [
+     "Use the newest labelled data.",
+     "Scams divided by all texts this month."
+    ],
+    "explain": "25 scams out of 500 texts gives P(scam) = 25/500 = 0.05.",
+    "why": [
+     "0.6 is the old training-week share that caused the problem.",
+     "0.325 averages the old and new shares. The old one doesn't describe today's texts.",
+     ""
+    ]
+   },
+   {
+    "q": "With the new prior, the text \"libre claim link bukas\" scores exactly 0% scam. Why, and what is the fix?",
+    "choices": [
+     "\"bukas\" is too common; delete it from the vocabulary",
+     "The prior is now too low; raise it back up",
+     "\"bukas\" has a 0 scam count; add-one smoothing"
+    ],
+    "a": 2,
+    "hints": [
+     "Look at the bukas row.",
+     "What does a single 0 do to a product?"
+    ],
+    "explain": "Without smoothing P(bukas | scam) = 0/30 = 0, which zeroes the whole product. With add-one smoothing the text scores about 22.1% scam at the new prior.",
+    "why": [
+     "Deleting the word throws away real evidence. Smoothing keeps it without the zero.",
+     "The prior isn't the cause. A single zero likelihood wipes out every other word.",
+     ""
+    ]
+   },
+   {
+    "q": "A 400-word text makes both class scores print as 0.0, and the filter returns NaN. What should the team change?",
+    "choices": [
+     "Add log-probabilities instead of multiplying",
+     "Round both scores to 2 decimal places before dividing",
+     "Score only the first 10 words of each long text"
+    ],
+    "a": 0,
+    "hints": [
+     "How small is 0.05 multiplied by itself 400 times?",
+     "Lesson 6, Step 5."
+    ],
+    "explain": "0.05 to the 400th power is 10^−520.4, far below what a float can hold, so both scores underflow to 0 and 0/0 is NaN. Summing logs keeps the comparison exact.",
+    "why": [
+     "",
+     "Rounding makes tiny numbers even more likely to become 0.",
+     "Cutting the text throws away evidence. Logs fix underflow without losing words."
+    ]
+   },
+   {
+    "q": "On 500 labelled test texts at threshold 0.5: 20 true positives, 5 missed scams, 45 false alarms, 430 correct normals. A manager asks: of flagged texts, what share are really scams?",
+    "choices": [
+     "20 of 25, which is 80%",
+     "20 of 65, about 30.8%",
+     "450 of 500, which is 90%"
+    ],
+    "a": 1,
+    "hints": [
+     "Flagged = true positives + false alarms.",
+     "Lesson 3: this is the PPV, also called precision."
+    ],
+    "explain": "Flagged texts = 20 + 45 = 65, and 20 are scams: 20/65 ≈ 30.8% (precision).",
+    "why": [
+     "20/25 is recall: the share of real scams that got flagged. That's the reversed condition.",
+     "",
+     "450/500 is accuracy, which looks high because most texts are normal."
+    ]
+   },
+   {
+    "q": "A missed scam costs a user about 10 times as much as a false alarm. Using the table, which threshold has the lowest expected cost?",
+    "choices": [
+     "0.3, total cost 90",
+     "0.5, it's the usual default",
+     "0.8, it has the fewest false alarms"
+    ],
+    "a": 0,
+    "hints": [
+     "Cost = 10 × missed + 1 × false alarms.",
+     "Work out all three rows."
+    ],
+    "explain": "Costs: 0.3 → 10(2) + 70 = 90; 0.5 → 10(5) + 45 = 95; 0.8 → 10(9) + 15 = 105. When misses cost more, a lower threshold wins.",
+    "why": [
+     "",
+     "0.5 costs 95. A default isn't a reason; costs are.",
+     "0.8 has the fewest false alarms but misses 9 scams: cost 105."
+    ]
+   },
+   {
+    "q": "A text that just repeats \"libre\" four times scores 91.9% scam. One \"libre\" scores 16.8%. What is going wrong?",
+    "choices": [
+     "\"libre\" is unfair to normal texts; delete it from the list",
+     "Repeats count as new evidence; count each word once",
+     "The prior is still too high; lower it below 0.05 again"
+    ],
+    "a": 1,
+    "hints": [
+     "The naive assumption treats every word as independent evidence.",
+     "Is the fourth \"libre\" really new information?"
+    ],
+    "explain": "Each copy multiplies the odds by LR ≈ 3.83 again, so repetition inflates confidence. Counting each word at most once per text (binary features) stops this.",
+    "why": [
+     "\"libre\" is useful evidence. The problem is counting it four times.",
+     "",
+     "The prior is right now. The jump comes from repeated multiplication."
+    ]
+   },
+   {
+    "q": "A new scam wave uses words the filter never saw. Weekly recall has fallen to 40%. What should the team do?",
+    "choices": [
+     "Raise the threshold so fewer texts get flagged",
+     "Retrain on recent labelled texts and keep checking",
+     "Trust last month's results since the code didn't change"
+    ],
+    "a": 1,
+    "hints": [
+     "Recall = flagged scams / real scams. What changed, the code or the texts?",
+     "This is called data drift."
+    ],
+    "explain": "The texts changed, so the word probabilities are stale. Retrain on fresh labelled examples and keep a weekly check on recall and precision.",
+    "why": [
+     "A higher threshold flags even fewer scams, so recall drops further.",
+     "",
+     "Old results describe old texts. The world moved even though the code didn't."
+    ]
+   }
+  ]
+ },
+ "capstone": {
+  "id": "cb-prob-cap",
+  "m": "cb",
+  "course": "cb-prob",
+  "title": [
+   "Capstone: build and judge a paper scam-text filter",
+   ""
+  ],
+  "sec": [
+   {
+    "h": "What you will do",
+    "t": [
+     "<p>Work alone or in a group of up to three. Build a tiny naive Bayes filter that <strong>warns</strong> about scam texts, test it, and judge it with the ideas from all six lessons: conditional probability, Bayes and base rates, expected cost, and binomial noise. Every message you write must be made up and harmless: no real links, phone numbers, names or brands.</p>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Pick a path",
+    "t": [
+     "",
+     ""
+    ],
+    "sub": [
+     {
+      "h": "Paper path",
+      "t": [
+       "<p>Write 20 short training texts (5 scam-style, 15 normal) using a vocabulary of 6 to 8 words. Count words by class, apply add-one smoothing, and classify 6 new texts by hand with a basic calculator.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Phone path",
+      "t": [
+       "<p>Same as paper, but keep your counts and formulas in a phone spreadsheet app. Use one column per class and one row per word, so changing a count updates every probability.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Lab path",
+      "t": [
+       "<p>In the computer lab, write a Python program with no libraries that trains on your 20 texts, adds log probabilities, and classifies your 6 test texts. Check that it matches your paper answers for at least 2 texts.</p>",
+       ""
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Deliverables",
+    "t": [
+     "<ul><li>Your word-count table and smoothed probabilities</li><li>Worked classification for 2 test texts, showing both scores</li><li>A confusion table for your 6 test texts and the share of flagged texts that are really scams</li><li>One paragraph on what would change if scams were only 2% of real texts</li><li>One paragraph on the safest way the app should act on a flag</li></ul>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Scorecard (20 points, pass at 14)",
+    "t": [
+     "<table><tr><th>Part</th><th>Points</th></tr><tr><td>Counts and smoothing are correct</td><td>4</td></tr><tr><td>Two worked classifications are correct and clear</td><td>4</td></tr><tr><td>Confusion table and flagged-share are correct</td><td>4</td></tr><tr><td>Base-rate paragraph uses Lesson 3 correctly</td><td>4</td></tr><tr><td>Safety and design paragraph is practical and kind</td><td>4</td></tr></table>",
+     ""
+    ],
+    "sub": []
+   }
+  ],
+  "next": {
+   "href": "practice.html?id=cb-prob-unit",
+   "label": "Unit test"
+  }
+ },
+ "teacher": {
+  "title": "Probability for AI",
+  "lessons": [
+   {
+    "goal": "Students state the axioms, use the complement and addition rules correctly, and test independence from data instead of assuming it.",
+    "answers": "<p><strong>Written:</strong> the 0.5 double counts days with both. Independent: 0.3 + 0.2 − 0.06 = 0.44. <strong>Deeper:</strong> 0.142625. <strong>Hands-on:</strong> results vary. With p = 0.75 per pair, 5 to 10 pairs with a head happen about 98% of the time.</p>",
+    "mistakes": [
+     "Adding probabilities of overlapping events",
+     "Treating \"disjoint\" and \"independent\" as the same",
+     "Using 1 − P(A) when the question asks about all, not at least one"
+    ],
+    "ext": "Prove inclusion–exclusion for three events and use it on a three-club version of Step 3 (invent consistent counts).",
+    "read": [
+     {
+      "t": "OpenIntro Statistics, Chapter 3: Probability (free PDF)",
+      "u": "https://www.openintro.org/book/os/"
+     },
+     {
+      "t": "MIT OCW 18.05 (Orloff and Bloom, 2014): Reading 2, Probability terminology",
+      "u": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+     }
+    ]
+   },
+   {
+    "goal": "Students compute conditional probabilities from tables and trees, apply total probability, and never swap the direction of a condition.",
+    "answers": "<p><strong>Written:</strong> the first half is true (0.632 of late days were rainy); the second is false (only 0.4 of rainy days had late students), and a table shows association, not cause. <strong>Deeper:</strong> 0.048/0.055 ≈ 0.87. <strong>Hands-on:</strong> answers vary; check denominators.</p>",
+    "mistakes": [
+     "Dividing by the grand total instead of the row or column total",
+     "Reading P(A | B) as P(B | A)",
+     "Averaging rates without weighting them by group size"
+    ],
+    "ext": "Show that P(A | B) = P(A) is equivalent to P(A and B) = P(A)P(B) when P(B) > 0, and find an example where A and B are independent given C but dependent overall.",
+    "read": [
+     {
+      "t": "Grinstead and Snell, Introduction to Probability, Chapter 4: Conditional Probability (free PDF)",
+      "u": "https://math.dartmouth.edu/~prob/prob/prob.pdf"
+     },
+     {
+      "t": "MIT OCW 18.05: Reading 3, Conditional probability, independence and Bayes' theorem",
+      "u": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+     }
+    ]
+   },
+   {
+    "goal": "Students solve Bayes problems with natural frequencies and odds, and explain base-rate neglect in plain language without giving medical advice.",
+    "answers": "<p><strong>Written:</strong> 180 of 670 positives are true (26.9%) because only 2% are ill; a health worker or doctor confirms. <strong>Deeper:</strong> 20 in 9,330 (about 0.21%). <strong>Hands-on:</strong> 450/925 ≈ 48.6%.</p>",
+    "mistakes": [
+     "Reporting sensitivity as if it were PPV",
+     "Treating odds 8 : 9 as the probability 8/9",
+     "Assuming two tests are independent without evidence"
+    ],
+    "ext": "Derive the odds form of Bayes from the theorem, and show that two independent positive results give the same posterior whether you update once with LR² or twice with LR.",
+    "read": [
+     {
+      "t": "Gigerenzer and Hoffrage (1995), How to improve Bayesian reasoning without instruction: frequency formats, Psychological Review 102(4)",
+      "u": "https://doi.org/10.1037/0033-295X.102.4.684"
+     },
+     {
+      "t": "MIT OCW 18.05: Class 3 slides on conditional probability and Bayes' theorem",
+      "u": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/class-slides/"
+     }
+    ]
+   },
+   {
+    "goal": "Students compute E, Var and SD from a PMF, apply linearity, and use expected value to compare decisions.",
+    "answers": "<p><strong>Written:</strong> expected profit ₱30 (stock 20) vs ₱15 (stock 30); unsold candy wastes ₱3 each. <strong>Deeper:</strong> 10. <strong>Hands-on:</strong> 9.5, 122.5, 32.25, SD ≈ 5.68.</p>",
+    "mistakes": [
+     "Averaging the values without weighting by probability",
+     "Forgetting the square root for SD, or squaring it twice",
+     "Scaling variance by a instead of a²"
+    ],
+    "ext": "Prove Var(X) = E[X²] − (E[X])² from the definition, and derive the newsvendor critical ratio for a discrete PMF.",
+    "read": [
+     {
+      "t": "Grinstead and Snell, Introduction to Probability, Chapter 6: Expected Value and Variance (free PDF)",
+      "u": "https://math.dartmouth.edu/~prob/prob/prob.pdf"
+     },
+     {
+      "t": "OpenIntro Statistics, Section 3.4: Random variables (free PDF)",
+      "u": "https://www.openintro.org/book/os/"
+     }
+    ]
+   },
+   {
+    "goal": "Students check binomial conditions, compute probabilities with C(n, k), and use np and √(np(1 − p)) to judge whether accuracy differences are meaningful.",
+    "answers": "<p><strong>Written:</strong> SD ≈ 2.83 at 50 examples; a gap of 2 is noise-sized. <strong>Deeper:</strong> about 38.3%. <strong>Hands-on:</strong> averages near 2.5. With 5 rounds, an average from 1.5 to 3.5 happens about 90% of the time.</p>",
+    "mistakes": [
+     "Forgetting the C(n, k) factor",
+     "Using the variance as the SD",
+     "Calling a binomial setting when trials clearly depend on each other"
+    ],
+    "ext": "Show that E[X] = np by writing X as a sum of n Bernoulli variables, and find the cutoff in Step 4 that keeps the good-harvest rejection rate under 5%.",
+    "read": [
+     {
+      "t": "OpenIntro Statistics, Section 4.3: Binomial distribution (free PDF)",
+      "u": "https://www.openintro.org/book/os/"
+     },
+     {
+      "t": "Grinstead and Snell, Introduction to Probability, Chapter 3: Combinatorics (free PDF)",
+      "u": "https://math.dartmouth.edu/~prob/prob/prob.pdf"
+     }
+    ]
+   },
+   {
+    "goal": "Students implement naive Bayes by hand with smoothing, interpret posteriors, and explain logs and thresholds, framed entirely as defense.",
+    "answers": "<p><strong>Written:</strong> warn, don't delete; report button; monthly precision and recall; safety habits. <strong>Deeper:</strong> about 0.098. <strong>Hands-on:</strong> 0.00810 vs 0.00780, about 51.0%, so flagged, but barely.</p>",
+    "mistakes": [
+     "Forgetting to add the vocabulary size to the denominator",
+     "Leaving out the prior",
+     "Reading a 51% score as \"definitely a scam\""
+    ],
+    "ext": "Implement multinomial naive Bayes in Python with log probabilities (no libraries), train on the Step 2 counts, and confirm 80.3% for \"libre link.\"",
+    "read": [
+     {
+      "t": "Jurafsky and Martin, Speech and Language Processing (3rd ed. draft), Appendix B: Naive Bayes Classification (free)",
+      "u": "https://web.stanford.edu/~jurafsky/slp3/"
+     },
+     {
+      "t": "MIT OCW 18.05: Bayesian updating readings (free)",
+      "u": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+     }
+    ]
+   }
+  ]
+ }
+}

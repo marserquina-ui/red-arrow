@@ -1,0 +1,35 @@
+# Red Arrow College Bridge: course pipeline
+
+College-level courses for strong Grade 12 and first-year college students. English only for now (Filipino fields stay empty and fall back to English; no machine translation).
+
+## Files
+
+- `bridge/plan.js`: every group and course, with status `planned` or `built`.
+- `bridge/helpers.js`: `Q()` for questions, `S()` for sim steps, the Lesson 1 program note and the objectives note.
+- `bridge/<id>.js`: one course source (6 lessons, capstone, unit test, sim). Write the right answer first and keep it short; the build moves it.
+- `bridge/checks/check_<id>.py`: recomputes every number with real code and writes `<id>.numbers.json`, the only numbers the course may show.
+- `demos/<name>.js`: optional tiny ES5 demos (tap only, offline, aria-live, under about 1.5 KB gzipped).
+- `build.js`: writes `bridge/` at the site root (lesson pages in the deep.js format, the sim, teacher notes, demos), `bridge/out/<id>.json` and the catalog in `learn.js`.
+- `bridge/qc.js`: quality rules (right answer never the longest choice, a lettered reason for every wrong choice, balanced answer positions, size limits, ES5 demos, safety lines, number coverage, no repeated content).
+- `course-map.js`: writes `COURSE-MAP.md` and `guides/<id>-teacher.md`.
+- `test-bridge.js`: headless browser test (needs `jsdom`).
+
+## Build and check, in order
+
+```
+node scripts/new-courses/build.js
+python3 scripts/new-courses/bridge/checks/check_cb_prob.py
+node scripts/learn-meta.js
+node validate-sims.js
+node scripts/new-courses/bridge/qc.js cb-prob
+node scripts/new-courses/course-map.js
+NODE_PATH=<folder with jsdom> node scripts/new-courses/test-bridge.js cb-prob
+```
+
+Install `acorn` (or put it on `NODE_PATH`) so qc.js also parses demos as strict ES5. After changing any site file, bump `CACHE` in `sw.js`.
+
+## Site hooks
+
+- `lesson.html?id=cb-<course>-l<n>`, `practice.html?id=cb-<course>-cap|unit`, `sim.html?id=cb-<course>-sim` load files from `bridge/` on demand (v2.js).
+- deep.js renders Bridge lessons and adds a tap-to-load demo, tap-to-load teacher notes and the next link.
+- sim-ui.js has the reusable `lab-panel` board; the sim runner shows each wrong choice's `why`.

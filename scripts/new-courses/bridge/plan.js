@@ -1,0 +1,59 @@
+/* Red Arrow College Bridge: every planned course and its group.
+   status "built" means scripts/new-courses/bridge/<id>.js exists and passes its checks.
+   Group names and blurbs (with their existing Filipino drafts) come from the roadmap in learn.js.
+   Course titles are English only for now. Order inside a group = suggested order of study. */
+"use strict";
+module.exports = {
+  groups: [
+    { id: "math", name: "Math for AI", fil: "Math para sa AI",
+      blurb: ["Algebra, probability and statistics that AI uses.", "Algebra, probability at statistics na ginagamit ng AI."],
+      courses: [
+        { id: "cb-prob", title: "Probability for AI", status: "built" },
+        { id: "cb-stats", title: "Statistics and inference", status: "planned" },
+        { id: "cb-linalg", title: "Vectors and matrices", status: "planned" },
+        { id: "cb-calc", title: "Change and optimization", status: "planned" }
+      ] },
+    { id: "python", name: "Programming with Python", fil: "Programming gamit ang Python",
+      blurb: ["Write, test and fix small programs.", "Sumulat, mag-test at mag-ayos ng maliliit na program."],
+      courses: [
+        { id: "cb-py", title: "Python foundations", status: "planned" },
+        { id: "cb-algo", title: "Algorithms and complexity", status: "planned" },
+        { id: "cb-sql", title: "Databases and SQL", status: "planned" },
+        { id: "cb-test", title: "Testing and debugging", status: "planned" }
+      ] },
+    { id: "data", name: "Working with data", fil: "Paggamit ng data",
+      blurb: ["Clean, chart and explain real data.", "Linisin, i-chart at ipaliwanag ang totoong data."],
+      courses: [
+        { id: "cb-ds", title: "Data analysis with pandas", status: "planned" },
+        { id: "cb-clean", title: "Collecting and cleaning data", status: "planned" },
+        { id: "cb-viz", title: "Charts that tell the truth", status: "planned" },
+        { id: "cb-exp", title: "Experiments and A/B tests", status: "planned" }
+      ] },
+    { id: "ml", name: "Machine learning", fil: "Machine learning",
+      blurb: ["Train, test and judge simple models.", "Mag-train, mag-test at sumuri ng simpleng model."],
+      courses: [
+        { id: "cb-ml", title: "Supervised learning", status: "planned" },
+        { id: "cb-eval", title: "Evaluating models", status: "planned" },
+        { id: "cb-nn", title: "Neural networks", status: "planned" },
+        { id: "cb-nlp", title: "Language models", status: "planned" }
+      ] },
+    { id: "ethics", name: "AI, ethics and the law", fil: "AI, etika at batas",
+      blurb: ["Fairness, privacy and Philippine laws on data.", "Pagiging patas, privacy at mga batas ng Pilipinas tungkol sa data."],
+      courses: [
+        { id: "cb-fair", title: "Fairness and bias", status: "planned" },
+        { id: "cb-privacy", title: "Data privacy in the Philippines", status: "planned" },
+        { id: "cb-secai", title: "Defending AI systems", status: "planned" },
+        { id: "cb-policy", title: "AI policy and governance", status: "planned" }
+      ] },
+    { id: "college", name: "Getting ready for college", fil: "Paghahanda para sa kolehiyo",
+      blurb: ["Projects, study skills and applying to AI and IT programs.", "Mga proyekto, study skills at pag-apply sa mga AI at IT program."],
+      courses: [
+        { id: "cb-study", title: "College study skills", status: "planned" },
+        { id: "cb-read", title: "Reading technical writing", status: "planned" },
+        { id: "cb-proj", title: "Portfolio projects", status: "planned" },
+        { id: "cb-apply", title: "Applying to AI and IT programs", status: "planned" }
+      ] }
+  ],
+  /* Every course has 6 lessons, a capstone, a 10-question unit test and one 8-step sim. */
+  perCourse: { lessons: 6, sims: 1 }
+};

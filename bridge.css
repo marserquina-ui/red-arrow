@@ -1,0 +1,9 @@
+/* College Bridge (v39): data-panel sim board, tap-to-load demo and teacher notes */
+.lab-panel{border:1px solid var(--line);border-radius:12px;padding:.8rem;background:var(--card)}
+.lab-title{font-size:1.05rem;margin:.2rem 0 .6rem}.lab-scroll{overflow-x:auto}
+.lab-table{border-collapse:collapse;width:100%;font-size:.9rem}.lab-table td,.lab-table th{border-bottom:1px solid var(--line);padding:.35rem .45rem;text-align:left}
+.lab-chart{margin-top:.7rem}.lab-bar{display:flex;align-items:center;gap:.5rem;margin:.25rem 0;font-size:.85rem}
+.lab-bar-l{min-width:3.5rem}.lab-bar-t{flex:1;height:10px;background:var(--track);border-radius:99px;overflow:hidden}
+.lab-bar-fill{display:block;height:100%;background:var(--red)}.lab-bar-v{min-width:2.5rem;text-align:right}
+.deep-demo{border:1px dashed var(--line);border-radius:10px;padding:.6rem;margin-top:.7rem}.deep-demo .bar{margin-top:.4rem}
+.deep-teacher summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}.deep-teacher h3{font-size:1rem;margin:.8rem 0 .3rem}

@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+/* Headless browser test for a College Bridge course (jsdom against a local static server).
+   Needs jsdom: npm i jsdom (or NODE_PATH pointing at a folder that has it).
+   Usage: node scripts/new-courses/test-bridge.js <courseId>
+   Loads every lesson, the capstone, the unit test and the College Bridge page with no console errors;
+   plays the sim choosing each right answer (expects 8/8 and a new data panel every step); tries one
+   wrong sim answer (expects its "why"); answers the unit test (expects 10/10); taps the demo and
+   compares its output with the lesson's worked example; opens the teacher notes. */
+"use strict";
+var http = require("http"), fs = require("fs"), path = require("path");
+var JSDOM = require("jsdom").JSDOM, VirtualConsole = require("jsdom").VirtualConsole;
+var ROOT = path.join(__dirname, "..", ".."), id = process.argv[2] || "cb-prob";
+var view = JSON.parse(fs.readFileSync(path.join(__dirname, "bridge", "out", id + ".json"), "utf8"));
+var TYPES = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".webmanifest": "application/json" };
+var server = http.createServer(function (req, res) {
+  var p = decodeURIComponent(req.url.split("?")[0]); if (p === "/") p = "/index.html";
+  var f = path.join(ROOT, p);
+  if (f.indexOf(ROOT) !== 0 || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end("not found"); }
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+});
+var fails = [], passes = 0;
+function ok(c, m) { if (c) passes++; else fails.push(m); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+var BENIGN = /Not implemented: (window\.scrollTo|HTMLMediaElement|navigation)|Could not load link|Could not load img/;
+function open(url, seed) {
+  var errs = [], vc = new VirtualConsole();
+  vc.on("error", function (e) { errs.push(String(e && e.stack || e)); });
+  vc.on("jsdomError", function (e) { if (!BENIGN.test(String(e && e.message))) errs.push("jsdom: " + (e && e.message)); });
+  var opts = { runScripts: "dangerously", resources: "usable", pretendToBeVisual: true, virtualConsole: vc };
+  if (seed) opts.beforeParse = function (window) {
+    var st = { m: seed.m || seed, pass: {}, pts: 0, badges: [], last: seed.last || "" };
+    window.localStorage.setItem("ra2", JSON.stringify(st));
+  };
+  return JSDOM.fromURL(url, opts).then(function (dom) { dom._errs = errs; return dom; });
+}
+function until(dom, fn, ms) {
+  var t0 = Date.now();
+  return new Promise(function (res, rej) { (function tick() { var v; try { v = fn(dom.window.document); } catch (e) { v = null; }
+    if (v) return res(v); if (Date.now() - t0 > (ms || 8000)) return rej(new Error("timeout")); setTimeout(tick, 40); })(); });
+}
+function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+function plain(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+
+async function lessons(base) {
+  for (var k = 0; k < view.lessons.length; k++) {
+    var d = view.lessons[k], dom = await open(base + "/lesson.html?id=" + d.id), doc = dom.window.document;
+    try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length === 5; }); } catch (e) { ok(false, d.id + ": lesson did not render"); dom.window.close(); continue; }
+    ok(txt(doc.querySelector("h1")) === plain(d.title[0]), d.id + ": title");
+    var qs = doc.querySelectorAll(".deep-q");
+    ok(qs.length === 4, d.id + ": 3 practice + 1 deeper question, found " + qs.length);
+    /* answer practice Q1 wrong, then right */
+    var q = d.qs[0], btns = qs[0].querySelectorAll("button.choice"), wrongI = (q.a + 1) % 4;
+    btns[wrongI].click(); ok(!!qs[0].querySelector(".fb-soft"), d.id + ": wrong answer gives soft feedback");
+    btns[q.a].click(); ok(!!qs[0].querySelector(".fb-good") && txt(qs[0].querySelector(".deep-pk")).indexOf(plain(q.pk[0]).slice(0, 20)) >= 0, d.id + ": right answer shows why and the wrong-answer letters");
+    ok(!!doc.querySelector(".deep-sec textarea"), d.id + ": written task box");
+    var nx = doc.querySelector(".quiz-actions a.btn-solid[href]"); ok(nx && nx.getAttribute("href") === d.next.href, d.id + ": next link " + (nx && nx.getAttribute("href")));
+    /* teacher notes load on tap */
+    var det = doc.querySelector("details.deep-teacher"); ok(!!det, d.id + ": teacher block");
+    if (det) { det.open = true; det.dispatchEvent(new dom.window.Event("toggle"));
+      try { await until(dom, function (D) { return D.querySelector(".deep-teacher h3"); }); ok(txt(det).indexOf(view.teacher.lessons[k].goal.slice(0, 30)) >= 0, d.id + ": teacher goal shows"); }
+      catch (e) { ok(false, d.id + ": teacher notes didn't load"); } }
+    /* demo */
+    var db = doc.querySelector(".deep-demo button");
+    if (d.steps.some(function (s) { return s.demo; })) {
+      ok(!!db, d.id + ": demo button");
+      if (db) { db.click();
+        try {
+          var out = await until(dom, function (D) { var o = D.querySelector(".deep-demo [aria-live]"); return o && /PPV/.test(o.textContent) && o; });
+          var step = plain(d.steps.filter(function (s) { return s.demo; })[0].t[0]);
+          ok(/PPV = 180\/670 = 26\.9%/.test(txt(out)) && /180\/670 ≈ 26\.9%/.test(step), d.id + ": demo default matches the worked example (" + txt(out) + ")");
+          var expect = { "1%": "15.4%", "5%": "48.6%", "20%": "81.8%", "2%": "26.9%" };
+          [].forEach.call(doc.querySelectorAll(".deep-demo .quiz-actions button"), function (b) { b.click(); ok(txt(out).indexOf("= " + expect[txt(b)]) >= 0 && b.getAttribute("aria-pressed") === "true", d.id + ": demo " + txt(b) + " gives " + expect[txt(b)] + " (got " + txt(out) + ")"); });
+          ok(/48\.6%/.test(plain(view.lessons[2].deeper.hands.t[0]) + view.lessons[2].deeper.hands.ck[0].join(" ")), d.id + ": hands-on 5% answer matches the demo");
+        } catch (e) { ok(false, d.id + ": demo did not run"); } }
+    } else ok(!db, d.id + ": no demo expected");
+    await sleep(50);
+    ok(dom._errs.length === 0, d.id + ": console errors: " + dom._errs.join(" | "));
+    dom.window.close();
+  }
+}
+async function capstone(base) {
+  var dom = await open(base + "/practice.html?id=" + id + "-cap");
+  try { await until(dom, function (D) { return D.querySelectorAll(".deep-sec").length >= 4; });
+    var t = txt(dom.window.document.querySelector("main"));
+    ["Paper path", "Phone path", "Lab path", "Deliverables", "Scorecard"].forEach(function (x) { ok(t.indexOf(x) >= 0, "capstone: " + x); });
+    ok(txt(dom.window.document.querySelector(".kicker")) === "Capstone", "capstone kicker");
+  } catch (e) { ok(false, "capstone did not render"); }
+  ok(dom._errs.length === 0, "capstone console errors: " + dom._errs.join(" | ")); dom.window.close();
+}
+async function unit(base) {
+  var dom = await open(base + "/practice.html?id=" + id + "-unit"), doc = dom.window.document;
+  try { await until(dom, function (D) { return D.querySelectorAll(".deep-q").length === view.unit.qs.length; }); } catch (e) { ok(false, "unit test did not render"); return; }
+  [].forEach.call(doc.querySelectorAll(".deep-q"), function (box, k) { box.querySelectorAll("button.choice")[view.unit.qs[k].a].click(); });
+  [].filter.call(doc.querySelectorAll("button"), function (b) { return /Check my answers/.test(b.textContent); })[0].click();
+  var h2 = await until(dom, function (D) { return [].filter.call(D.querySelectorAll("h2"), function (x) { return /\/10/.test(x.textContent); })[0]; });
+  ok(/^10\/10 · You passed!/.test(txt(h2)), "unit test 10/10: " + txt(h2));
+  ok(dom._errs.length === 0, "unit console errors: " + dom._errs.join(" | ")); dom.window.close();
+}
+async function sim(base, wrongFirst) {
+  var dom = await open(base + "/sim.html?id=" + id + "-sim"), doc = dom.window.document, panels = [];
+  try { await until(dom, function (D) { return D.querySelector(".lab-panel h2") && D.querySelector(".choices"); }); } catch (e) { ok(false, "sim did not render: " + dom._errs.join(" | ")); return; }
+  for (var i = 0; i < view.sim.steps.length; i++) {
+    var s = view.sim.steps[i], title = txt(doc.querySelector(".lab-panel h2"));
+    ok(title === view.sim.ui.panels[i].title, "sim step " + (i + 1) + ": panel shows \"" + view.sim.ui.panels[i].title + "\" (got \"" + title + "\")");
+    ok(panels.indexOf(title) < 0, "sim step " + (i + 1) + ": board changed"); panels.push(title);
+    ok(doc.querySelectorAll(".lab-table tbody tr").length === view.sim.ui.panels[i].rows.length, "sim step " + (i + 1) + ": table rows");
+    var ch = doc.querySelectorAll(".choices button.choice"), check = [].filter.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Check|Try again/.test(b.textContent); })[0];
+    if (wrongFirst && i === 0) { var w = (s.a + 1) % 3; ch[w].click(); check.click();
+      ok(txt(doc.querySelector(".fb-soft")).indexOf(s.why[w]) >= 0, "sim: wrong answer shows its why"); dom.window.close(); return; }
+    ch[s.a].click(); check.click();
+    ok(!!doc.querySelector(".fb-good"), "sim step " + (i + 1) + ": right answer accepted");
+    [].filter.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Next|Finish/.test(b.textContent); })[0].click();
+    await sleep(20);
+  }
+  var res = txt(doc.querySelector(".quiz")); ok(/Score: 80\/80/.test(res) && /first-try correct: 8\/8/.test(res), "sim result 8/8: " + res.slice(0, 90));
+  var back = [].filter.call(doc.querySelectorAll("a"), function (a) { return /College Bridge/.test(a.textContent); })[0];
+  ok(back && back.getAttribute("href") === "index.html?course=college-bridge", "sim ends with a link back to College Bridge");
+  ok(dom._errs.length === 0, "sim console errors: " + dom._errs.join(" | ")); dom.window.close();
+}
+async function page(base) {
+  var dom = await open(base + "/index.html?course=college-bridge"), doc = dom.window.document;
+  try { await until(dom, function (D) { return D.querySelector(".lbr-i .lstep"); });
+    var links = [].map.call(doc.querySelectorAll(".lbr a"), function (a) { return a.getAttribute("href"); });
+    ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && links.indexOf("sim.html?id=" + id + "-sim") >= 0 && links.indexOf("practice.html?id=" + id + "-unit") >= 0, "College Bridge page links the course: " + links.length + " links");
+    var steps = doc.querySelectorAll(".lbr-open .lstep"), bar = txt(doc.querySelector(".lbr-open .lbar"));
+    ok(steps.length === 9, "built course lists 9 numbered items, found " + steps.length);
+    ok(/0\s*\/\s*9/.test(bar), "fresh course shows 0 / 9 done: " + bar);
+    ok(steps[0].className.indexOf("is-cur") >= 0 && steps[0].className.indexOf("is-done") < 0, "item 1 is up next when nothing is done");
+    ok(txt(steps[0].querySelector(".pn")) === "1" && txt(steps[8].querySelector(".pn")) === "9", "items are numbered 1 through 9");
+    var all = txt(doc.querySelector(".lbr-open"));
+    ok(all.indexOf("Capstone: Capstone:") < 0, "no duplicate Capstone prefix");
+    ok(all.indexOf("Unit test: Unit test") < 0, "no duplicate Unit test prefix");
+    var titles=[].map.call(steps,function(li){return txt(li.querySelector("strong"))});
+    ok(titles[7]==="Capstone: build and judge a paper scam-text filter", "capstone title: "+titles[7]);
+    ok(titles[8]==="Unit test", "unit test title: "+titles[8]);
+    ok((steps[0].querySelector("a").getAttribute("aria-label") || "").indexOf("1.") === 0, "item aria-label starts with the number");
+  } catch (e) { ok(false, "College Bridge page did not render: " + e.message); }
+  ok(dom._errs.length === 0, "bridge page console errors: " + dom._errs.join(" | ")); dom.window.close();
+  var seed = {}; seed[id + "-l1"] = 2; seed[id + "-l2"] = 2; seed[id + "-l3"] = 3;
+  dom = await open(base + "/index.html?course=college-bridge", { m: seed, last: id + "-l3" }); doc = dom.window.document;
+  try { await until(dom, function (D) { return D.querySelector(".lbr-open .is-done"); });
+    var steps = doc.querySelectorAll(".lbr-open .lstep"), bar = txt(doc.querySelector(".lbr-open .lbar"));
+    var doneN = doc.querySelectorAll(".lbr-open .lstep.is-done").length;
+    ok(/3\s*\/\s*9/.test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
+    ok(steps[0].className.indexOf("is-done") >= 0 && steps[2].className.indexOf("is-done") >= 0 && steps[3].className.indexOf("is-cur") >= 0, "lessons 1-3 done, item 4 is up next");
+    ok(/Done/.test(steps[0].querySelector("a").getAttribute("aria-label") || ""), "done item aria-label says Done");
+    ok(/Up next/.test(steps[3].querySelector("a").getAttribute("aria-label") || ""), "next item aria-label says Up next");
+    ok(txt(steps[0].querySelector(".pn")).indexOf("1") < 0, "done item shows a check instead of the number");
+  } catch (e) { ok(false, "College Bridge progress did not render: " + e.message); }
+  ok(dom._errs.length === 0, "bridge progress console errors: " + dom._errs.join(" | ")); dom.window.close();
+  dom = await open(base + "/index.html"); doc = dom.window.document;
+  try { await until(dom, function (D) { return D.querySelector('[data-c="bridge"]'); }); ok(/1 open/.test(txt(doc.querySelector('[data-c="bridge"]'))), "home card shows the open count"); } catch (e) { ok(false, "home did not render"); }
+  ok(dom._errs.length === 0, "home console errors: " + dom._errs.join(" | ")); dom.window.close();
+  dom = await open(base + "/lesson.html?id=ai-l05"); try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length; }); ok(true, ""); } catch (e) { ok(false, "existing AI lesson ai-l05 no longer renders"); }
+  ok(dom._errs.length === 0, "ai-l05 console errors: " + dom._errs.join(" | ")); dom.window.close();
+  dom = await open(base + "/sim.html?id=soc"); try { await until(dom, function (D) { return D.querySelector(".choices"); }); ok(true, ""); } catch (e) { ok(false, "existing sim soc no longer renders"); }
+  ok(dom._errs.length === 0, "soc sim console errors: " + dom._errs.join(" | ")); dom.window.close();
+}
+server.listen(0, "127.0.0.1", async function () {
+  var base = "http://127.0.0.1:" + server.address().port;
+  try { await lessons(base); await capstone(base); await unit(base); await sim(base, false); await sim(base, true); await page(base); }
+  catch (e) { fails.push("crash: " + (e && e.stack || e)); }
+  server.close();
+  if (fails.length) { console.log("browser test: " + fails.length + " failure(s), " + passes + " passed"); fails.forEach(function (f) { console.log(" - " + f); }); process.exit(1); }
+  console.log("browser test " + id + ": all " + passes + " checks passed");
+  process.exit(0);
+});

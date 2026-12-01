@@ -39,7 +39,7 @@ html[data-theme="dark"] .lsee{color:var(--kicker)}.lsee:hover{text-decoration:un
 .lpath{list-style:none;margin:0;padding:0}
 .mrow{display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:.4rem 0;text-decoration:none;color:inherit;min-height:56px}
 .mrow .t{flex:1;min-width:0;overflow-wrap:anywhere}
-.mrow.sim{border-left:4px solid var(--teal)}.mrow.quiz{border-left:4px solid #854d0e}.mrow.unit{border-left:4px solid var(--red)}
+.mrow.sim{border-left:4px solid var(--teal)}.mrow.quiz{border-left:4px solid #854d0e}.mrow.unit,.mrow.project{border-left:4px solid var(--red)}
 html[data-theme="dark"] .mrow{color:var(--text);border-color:var(--teal-text)}
 html[data-theme="dark"] .mrow img.ui-ic{filter:invert(1) brightness(1.15)}
 .pn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 2rem;height:2rem;border-radius:50%;border:2px solid var(--line);font-weight:700}
@@ -58,7 +58,7 @@ html[data-theme="dark"] .mrow img.ui-ic{filter:invert(1) brightness(1.15)}
 .lpv-stats{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0}
 .lpv-stats li{padding:.3rem .7rem;border-radius:99px;border:1px solid var(--line);font-weight:700}
 .lnote{margin:.75rem 0;padding:.75rem .9rem;border-radius:12px;border:2px solid var(--soft-line);background:var(--soft-bg);color:var(--soft-ink)}
-.lbr{list-style:none;padding:0;margin:0;display:grid;gap:10px}.lbr li{margin:0;padding:12px 14px;border-radius:14px}.lbr h3{margin:0 0 .25rem;font-size:1.05rem}.lbr .lunit-n{display:inline;font-size:1em;letter-spacing:0}.lbr p{margin:.2rem 0}
+.lbr{list-style:none;padding:0;margin:0;display:grid;gap:10px}.lbr>li{margin:0;padding:12px 14px;border-radius:14px}.lbr h3{margin:0 0 .25rem;font-size:1.05rem}.lbr .lunit-n{display:inline;font-size:1em;letter-spacing:0}.lbr p{margin:.2rem 0}.lbr-c{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:8px}.lbr-c>li{margin:0;padding:.15rem 0;border-top:1px solid var(--line)}.lbr-c>li:first-child{border-top:0;padding-top:.15rem}.lbr-open .lbar{margin:.45rem 0 .1rem}.lbr-i{margin:.1rem 0 0}.lbr-i .mrow{margin:.35rem 0}
 .lunit-m .lbadge{vertical-align:middle}
 .lteach{margin:1.5rem 0 1rem;padding:12px 14px;border-radius:16px}.lteach h2{margin-top:0}
 @media (min-width:768px){.course-grid{grid-template-columns:1fr 1fr}.lpv{max-width:44rem}}

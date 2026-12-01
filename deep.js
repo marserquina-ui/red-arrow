@@ -17,8 +17,8 @@ W.RA2DeepRender=function(m,id,A){
  function draft(pair){return isF(pair)?h("span",{class:"draft-tag",text:"FIL: DRAFT"}):null}
  function H(t,a,html){var e=h(t,a||{});e.innerHTML=html;return e}
  function blk(pair,cls){var w=h("div",{class:cls||"deep-text"});if(isF(pair))w.appendChild(draft(pair));w.appendChild(H("div",{lang:isF(pair)?"fil":"en"},X(pair)));return w}
- function lessonKey(mod,n){if(!n)return null;if(n<=2)return mod==="ai"?"ai"+n:"cy"+n;return (mod==="ai"?"ai":"cy")+"-l"+(n<10?"0":"")+n}
- m.appendChild(h("p",{class:"kicker",text:d.qs&&!d.steps?T("Unit test","Unit test"):d.sec?T("Module project","Proyekto ng module"):T("Lesson","Aralin")+(d.n?" "+d.n:"")}));
+ function lessonKey(mod,n){if(!n)return null;if(mod==="cb")return d.course+"-l"+n;if(n<=2)return mod==="ai"?"ai"+n:"cy"+n;return (mod==="ai"?"ai":"cy")+"-l"+(n<10?"0":"")+n}
+ m.appendChild(h("p",{class:"kicker",text:d.qs&&!d.steps?T("Unit test","Unit test"):d.sec?(d.m==="cb"?T("Capstone","Capstone"):T("Module project","Proyekto ng module")):T("Lesson","Aralin")+(d.n?" "+d.n:"")}));
  var tt=h("h1",{class:"page-title"});tt.innerHTML=X(d.title);m.appendChild(tt);
  if(fil)m.appendChild(h("p",{class:"draft-note",role:"note",text:"Filipino: DRAFT — para sa native-speaker review. Puwedeng may mali pa ang salin. · Filipino is a draft for native-speaker review."}));
  if(d.min||d.csta&&d.csta.length)m.appendChild(h("p",{class:"muted",text:(d.min?"~"+d.min+" min":"")+(d.csta&&d.csta.length?" · CSTA "+d.csta.join(", "):"")}));
@@ -56,11 +56,28 @@ W.RA2DeepRender=function(m,id,A){
   o.appendChild(h("div",{class:"deep-show-in"},[h("p",{class:"deep-show-t",text:text||T("(No answer yet)","(Wala pang sagot)")}),close]));
   o.addEventListener("keydown",function(e){if(e.key==="Escape")o.remove()});document.body.appendChild(o);close.focus()}
  function safetyBox(s){var b=h("aside",{class:"deep-safety",role:"note"},[h("p",{class:"kicker",text:T("Safety","Kaligtasan")})]);b.appendChild(blk(s));return b}
+
+ /* ---- College Bridge: next link, tap-to-load demo, tap-to-load teacher notes (kept out of the lesson file to save data) ---- */
+ function nextBtn(){return h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:d.next.href,text:d.next.label})])}
+ function loadJs(src,ok,bad){var e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=bad;document.head.appendChild(e)}
+ function demo(name){var w=h("div",{class:"deep-demo"}),out=h("div",{"aria-live":"polite"}),b=h("button",{type:"button",class:"btn btn-outline",text:T("Try the demo","Subukan ang demo"),onclick:function(){b.disabled=true;
+   function run(){b.remove();try{W.RA2Demos[name](out)}catch(e){out.textContent=T("The demo couldn't start.","Hindi masimulan ang demo.")}}
+   if((W.RA2Demos||{})[name])run();else loadJs("bridge/demos/"+name+".js",run,function(){b.disabled=false;out.textContent=T("The demo couldn't load. Check your connection.","Hindi ma-load ang demo. Tingnan ang koneksyon.")})}});
+  w.appendChild(b);w.appendChild(out);return w}
+ function teacher(){var det=h("details",{class:"card deep-teacher"}),body=h("div"),done=false;det.appendChild(h("summary",{text:T("For teachers","Para sa mga guro")}));det.appendChild(body);
+  function fill(){var t=((W.RA2BridgeTeacher||{})[d.course]||{lessons:[]}).lessons[d.n-1];if(!t){body.textContent=T("Teacher notes couldn't load.","Hindi ma-load ang notes ng guro.");return}
+   body.appendChild(H("p",{},"<strong>Goal:</strong> "+t.goal));body.appendChild(H("div",{},"<h3>Worked answers</h3>"+t.answers));
+   body.appendChild(h("h3",{text:"Common mistakes"}));body.appendChild(h("ul",{},t.mistakes.map(function(x){return h("li",{text:x})})));
+   body.appendChild(H("p",{},"<strong>College-level extension:</strong> "+t.ext));body.appendChild(h("h3",{text:"Further reading"}));
+   body.appendChild(h("ul",{},t.read.map(function(x){return h("li",{},[h("a",{href:x.u,rel:"noopener",text:x.t})])})))}
+  det.addEventListener("toggle",function(){if(!det.open||done)return;done=true;if((W.RA2BridgeTeacher||{})[d.course])fill();else loadJs("bridge/"+d.course+"-teacher.js",fill,function(){done=false;body.textContent=T("Teacher notes couldn't load. Check your connection.","Hindi ma-load ang notes ng guro. Tingnan ang koneksyon.")})});
+  return det}
  /* ---- lesson ---- */
  if(d.steps){
   A.up(id,1);A.st.last=id;A.save(A.st);
   d.steps.forEach(function(s,i){var c=h("section",{class:"step-card deep-step"},[h("div",{class:"art","aria-hidden":"true",text:s.icon}),h("p",{class:"kicker",text:T("Step ","Hakbang ")+(i+1)+"/"+d.steps.length})]);
    c.appendChild(H("h2",{},s.h));c.appendChild(blk(s.t));
+   if(s.demo)c.appendChild(demo(s.demo));
    if(s.box){var bx=h("div",{class:"deep-note"});bx.appendChild(H("h3",{},s.box.h));bx.appendChild(blk(s.box.t));c.appendChild(bx)}
    m.appendChild(c);
    /* AI L13: the safety lines stay always open, read in order right after Step 4 (Child Safety). */
@@ -73,7 +90,8 @@ W.RA2DeepRender=function(m,id,A){
   d.deeper.qs.forEach(function(q,k){gd.appendChild(mcq(q,k,T("Harder question ","Mas mahirap na tanong ")+(k+1)))});
   var hd=d.deeper.hands;if(hd){gd.appendChild(h("h3",{text:"🛠️ "+T("Hands-on","Gawain")+" "+String(hd.h||"").replace(/<[^>]+>/g,"")}));gd.appendChild(blk(hd.t));checks(gd,hd.ck)}
   m.appendChild(gd);
-  var nx=A.nextAfter(id);m.appendChild(h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:nx?A.href(nx):"index.html",text:nx?T("Next activity","Susunod na gawain"):T("Done","Tapos")})]));
+  if(d.teacher)m.appendChild(teacher());
+  if(d.next){m.appendChild(nextBtn())}else{var nx=A.nextAfter(id);m.appendChild(h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:nx?A.href(nx):"index.html",text:nx?T("Next activity","Susunod na gawain"):T("Done","Tapos")})]))}
  }
  /* ---- unit test: answer all, then score and explanations ---- */
  else if(d.qs){
@@ -92,7 +110,7 @@ W.RA2DeepRender=function(m,id,A){
   var sub=h("button",{type:"button",class:"btn btn-solid",text:T("Check my answers","Tingnan ang mga sagot ko"),onclick:function(){
    if(submitted)return;submitted=true;var ok=0;d.qs.forEach(function(q,k){var right=sel[k]===q.a;if(right)ok++;var it=items[k];[].forEach.call(it.list.children,function(b,j){if(j===q.a)b.classList.add("correct");else if(j===sel[k])b.classList.add("wrong")});
      it.fb.appendChild(H("div",{class:right?"fb-good":"fb-soft"},"<strong>"+(right?T("Right. ","Tama. "):T("Answer: ","Sagot: ")+"ABCD".charAt(q.a)+". ")+"</strong>"+X(q.why)));
-     var key=lessonKey(d.m,q.l);if(right&&key&&D.lessons[key])A.up(key,4)});
+     var key=lessonKey(d.m,q.l);if(right&&key&&(D.lessons[key]||d.m==="cb"))A.up(key,4)});
    A.st.pts+=ok*10;A.save(A.st);var pass=ok>=d.pass;res.innerHTML="";
    res.appendChild(h("div",{class:"quiz"},[h("h2",{text:ok+"/"+d.qs.length+" · "+(pass?T("You passed!","Pasado ka!"):T("Not yet — review and try again.","Hindi pa — balikan at subukan ulit."))}),h("p",{class:"muted",text:T("Explanations are under each question.","Nasa ilalim ng bawat tanong ang paliwanag.")}),h("div",{class:"quiz-actions"},[h("button",{type:"button",class:"btn btn-outline",text:T("Try again","Subukan ulit"),onclick:function(){location.reload()}}),h("a",{class:"btn btn-solid",href:"index.html",text:T("Back to courses","Bumalik sa mga kurso")})])]));
    sub.remove();res.focus()}});
@@ -103,7 +121,9 @@ W.RA2DeepRender=function(m,id,A){
   A.up(id,1);
   d.sec.forEach(function(s){var c=h("section",{class:"card deep-sec"});c.appendChild(H("h2",{},s.h));if(X(s.t))c.appendChild(blk(s.t));
    s.sub.forEach(function(u){c.appendChild(H("h3",{},u.h));c.appendChild(blk(u.t))});m.appendChild(c)});
-  m.appendChild(h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:"index.html",text:T("Back to courses","Bumalik sa mga kurso")})]));
+  var go=d.next?nextBtn():h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:"index.html",text:T("Back to courses","Bumalik sa mga kurso")})]);
+  var na=go.querySelector("a");if(na)na.addEventListener("click",function(){A.up(id,2)});
+  m.appendChild(go);
  }
 };
 })();

@@ -76,10 +76,49 @@ if (sims.hotline.ui.messages.length !== 8) errors.push("hotline ui should have 8
 if (sims.hinog.ui.training.length !== 12) errors.push("hinog training should have 12 cards");
 if (sims.wifi.ui.lights.length !== 4) errors.push("wifi should have 4 lights");
 
+// College Bridge sims (bridge/*-sim.js, built by scripts/new-courses/build.js): English-only, lab-panel board,
+// 8 steps, 3 choices, 2 hints, and a "why" for every wrong choice with "" at the right answer.
+const bdir = path.join(__dirname, "bridge");
+const bridgeCounts = {};
+if (fs.existsSync(bdir)) {
+  for (const f of fs.readdirSync(bdir).filter((x) => /-sim\.js$/.test(x)).sort()) {
+    const win = {};
+    new Function("window", fs.readFileSync(path.join(bdir, f), "utf8"))(win);
+    for (const [id, sim] of Object.entries(win.RA2BridgeSims || {})) {
+      const p0 = "bridge " + id;
+      if (id + ".js" !== f) errors.push(p0 + ": file name should be " + id + ".js");
+      if (!/^cb-[a-z]+-sim$/.test(id)) errors.push(p0 + ": id must look like cb-<course>-sim");
+      if (!sim.title || !sim.badge || !sim.after) errors.push(p0 + ": missing title/badge/after");
+      if (!sim.ui || sim.ui.kind !== "lab-panel") errors.push(p0 + ": needs ui.kind lab-panel");
+      const steps = sim.steps || [];
+      if (steps.length !== 8) errors.push(p0 + ": " + steps.length + " steps, need 8");
+      if (!sim.ui || !Array.isArray(sim.ui.panels) || sim.ui.panels.length !== steps.length) errors.push(p0 + ": need one panel per step");
+      steps.forEach((s, i) => {
+        const p = p0 + " step " + (i + 1);
+        if (!s.q || !s.explain) errors.push(p + ": missing q or explain");
+        if (!Array.isArray(s.choices) || s.choices.length !== 3) errors.push(p + ": need 3 choices");
+        if (!Array.isArray(s.hints) || s.hints.length !== 2) errors.push(p + ": need 2 hints");
+        if (!(s.a >= 0 && s.a < (s.choices || []).length)) errors.push(p + ": answer out of range");
+        if (!Array.isArray(s.why) || s.why.length !== (s.choices || []).length) errors.push(p + ": why must match choices");
+        else s.why.forEach((w, j) => { if (j === s.a ? w !== "" : !w) errors.push(p + ": why[" + j + "] " + (j === s.a ? "must be \"\" at the right answer" : "is empty")); });
+        const pan = sim.ui && sim.ui.panels && sim.ui.panels[i];
+        if (!pan || !pan.title || !Array.isArray(pan.rows) || !pan.rows.length) errors.push(p + ": panel needs a title and rows");
+        if (pan && pan.chart && pan.chart.labels.length !== pan.chart.values.length) errors.push(p + ": chart labels/values mismatch");
+      });
+      const b = JSON.stringify(sim);
+      for (const re of forbidden) if (re.test(b)) errors.push(p0 + ": forbidden pattern " + re);
+      if (/\b0\d{9,10}\b/.test(b) || /\+63\d{8,}/.test(b)) errors.push(p0 + ": possible phone number");
+      let mm; const ipr = /\b(\d{1,3}(?:\.\d{1,3}){3})\b/g;
+      while ((mm = ipr.exec(b))) if (!/^(192\.0\.2|198\.51\.100|203\.0\.113)\./.test(mm[1])) errors.push(p0 + ": non-documentation IP " + mm[1]);
+      bridgeCounts[id] = steps.length;
+    }
+  }
+}
+
 if (errors.length) {
   console.error("FAIL");
   errors.forEach((e) => console.error(" - " + e));
   process.exit(1);
 }
 const counts = Object.fromEntries(ids.map((id) => [id, sims[id].steps.length]));
-console.log("OK", counts);
+console.log("OK", counts, "bridge", bridgeCounts);

@@ -491,13 +491,53 @@
     return { unmount: function () { document.body.classList.remove("sim-pc"); var el = document.getElementById("pc-budget-live"); if (el && el.parentNode) el.parentNode.removeChild(el); }, syncBudget: syncBudget };
   }
 
+
+  /* lab-panel (College Bridge): one data panel per step, a table plus an optional bar chart.
+     ui.panels[i] = { title, cols:[...], rows:[[...]], chart:{ label, labels:[...], values:[...] } } */
+  function labPanel(root, ui) {
+    var wrap = api.h("div", { class: "sim-board lab-panel" }), live = api.h("p", { class: "sr-only", "aria-live": "polite" });
+    root.appendChild(wrap); root.appendChild(live);
+    function setStep(i) {
+      var p = (ui.panels || [])[i];
+      wrap.innerHTML = "";
+      if (!p) return;
+      wrap.appendChild(api.h("p", { class: "kicker", text: api.T("Data panel ", "Data panel ") + (i + 1) + "/" + ui.panels.length }));
+      wrap.appendChild(api.h("h2", { class: "lab-title", text: p.title }));
+      var tb = api.h("table", { class: "lab-table" }), hr = api.h("tr");
+      (p.cols || []).forEach(function (c) { hr.appendChild(api.h("th", { scope: "col", text: c })); });
+      tb.appendChild(api.h("thead", {}, [hr]));
+      var body = api.h("tbody");
+      (p.rows || []).forEach(function (r) {
+        var tr = api.h("tr");
+        r.forEach(function (v, j) { tr.appendChild(api.h(j === 0 ? "th" : "td", j === 0 ? { scope: "row", text: v } : { text: v })); });
+        body.appendChild(tr);
+      });
+      tb.appendChild(body);
+      wrap.appendChild(api.h("div", { class: "lab-scroll" }, [tb]));
+      if (p.chart) {
+        var max = Math.max.apply(null, p.chart.values) || 1, ch = api.h("div", { class: "lab-chart", role: "img", "aria-label": p.chart.label + ": " + p.chart.labels.map(function (l, j) { return l + " " + p.chart.values[j]; }).join(", ") });
+        ch.appendChild(api.h("p", { class: "muted", text: p.chart.label }));
+        p.chart.labels.forEach(function (l, j) {
+          var bar = api.h("span", { class: "lab-bar-fill" }); bar.style.width = Math.round(100 * p.chart.values[j] / max) + "%";
+          ch.appendChild(api.h("div", { class: "lab-bar", "aria-hidden": "true" }, [api.h("span", { class: "lab-bar-l", text: l }), api.h("span", { class: "lab-bar-t" }, [bar]), api.h("span", { class: "lab-bar-v", text: String(p.chart.values[j]) })]));
+        });
+        wrap.appendChild(ch);
+      }
+      live.textContent = api.T("Data panel updated: ", "Na-update ang data panel: ") + p.title;
+    }
+    var st = api.uiState ? api.uiState() : {};
+    setStep(st.step || 0);
+    return { setStep: setStep };
+  }
+
   var kinds = {
     "mango-label-then-test": mango,
     "chatbot-fact-board": facts,
     "phone-inbox": inbox,
     "alert-queue": alerts,
     "router-lights": lights,
-    "budget-pc-builder": pc
+    "budget-pc-builder": pc,
+    "lab-panel": labPanel
   };
 
   function mount(root, sim, deps) {
