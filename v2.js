@@ -310,6 +310,8 @@ else{m.appendChild(h("img",{class:"mar-face",src:"art/mar-avatar.svg",alt:T("Mar
   ensureFaqFil(afterHomeFaq);return {kind:"pending"}}
  var f=h("form",{class:"ask-form",onsubmit:function(e){e.preventDefault();if(inp.value.trim())reply(inp.value.trim())}},[inp,h("button",{type:"submit",class:"btn btn-solid",text:T("Ask","Itanong")})]);
  m.appendChild(chat);m.appendChild(h("p",{class:"ask-tools"},[h("button",{type:"button",class:"btn btn-outline",onclick:function(){teacherCard()}},[ico("teacher",""),T("Ask a teacher","Magtanong sa guro")]),h("button",{type:"button",class:"btn btn-outline",text:T("Clear chat","Linisin"),onclick:function(){chat.innerHTML=""}})]));m.appendChild(f);
+ /* v35: ask.html?q= (Home chips) */
+ if(!side)try{var q0=new URLSearchParams(location.search).get("q");if(q0){history.replaceState(null,"","ask.html");inp.value=q0.slice(0,200);setTimeout(function(){f.requestSubmit()},0)}}catch(e){}
  window.addEventListener("pagehide",function(){inp.value="";chat.innerHTML=""});
  if(window.visualViewport)visualViewport.addEventListener("resize",function(){document.documentElement.style.setProperty("--kb",Math.max(0,innerHeight-visualViewport.height)+"px")})}
 function deep(m,id){function go(){window.RA2DeepRender(m,id,{h:h,T:T,fil:fil,D:D,up:up,st:st,save:save,href:href,nextAfter:nextAfter,teacherCard:teacherCard,ico:ico})}
