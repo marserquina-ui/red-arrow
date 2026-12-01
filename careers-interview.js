@@ -56,3 +56,31 @@ window.RA2Interview={sections:[
 
 /* Renderer, kept here (lazy) so v2.js stays inside the first-load JS budget. h/T/L come from v2.js. */
 window.RA2Interview.render=function(body,h,T,L){var I=window.RA2Interview;I.sections.forEach(function(x){body.appendChild(h("h2",{text:L(x.h)}));if(x.intro)body.appendChild(h("p",{text:L(x.intro)}));if(x.items)body.appendChild(h("ul",{class:"cr-skills"},x.items.map(function(y){return h("li",{text:L(y)})})));if(x.qa)body.appendChild(h("ul",{class:"cr-list"},x.qa.map(function(q){return h("li",{class:"card cr-item"},[h("h3",{class:"cr-name",text:L(q.q)}),h("p",{text:L(q.tip)}),h("p",{class:"cr-ex"},[h("strong",{text:T("Example: ","Halimbawa: ")}),L(q.ex)])])})));if(x.ex)body.appendChild(h("p",{class:"cr-ex"},[h("strong",{text:T("Example: ","Halimbawa: ")}),L(x.ex)]));if(x.mock)body.appendChild(h("ol",{class:"cr-skills"},x.mock.map(function(y){return h("li",{text:L(y)})})))})};
+
+/* v36 Careers page: Interview tab (safety box, checklist saved on this device, practice mode, then every section above).
+   Ticks are stored in localStorage "ra-iv-ticks" as 4 true/false values only. New practice tips: FIL DRAFT (A27). */
+(window.RA2CP=window.RA2CP||{}).interview=function(p,x){var h=x.h,T=x.T,L=x.L,C=x.C,I=window.RA2Interview,S=C.interviewSafety;
+ if(S)p.appendChild(h("section",{class:"cr-warm cr-safety",role:"note","aria-label":L(S.h)},[h("h2",{text:L(S.h)}),h("ul",{},S.lines.concat([["For domestic work abroad, you must be at least 24. An agency that tells you to use another person's name or a fake age is breaking the law.","Sa domestic work sa ibang bansa, dapat 24 taong gulang ka man lang. Lumalabag sa batas ang agency na nagsasabing gumamit ka ng pangalan ng iba o pekeng edad."]]).map(function(y){return h("li",{text:L(y)})})),h("div",{class:"cr-safety-links"},S.links.map(function(o){return x.link(o.url,L(o.name))}))]));
+ p.appendChild(x.askBar(T("Is this job offer text a scam?","Scam ba ang job offer na text na ito?")));
+ var B=I.sections[0],K="ra-iv-ticks",tk;try{tk=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){tk=[]}
+ var cnt=h("p",{class:"cr-count",role:"status"}),boxes=[];
+ function sv(){var n=0;boxes.forEach(function(b,i){tk[i]=b.checked;if(b.checked)n++});try{localStorage.setItem(K,JSON.stringify(tk))}catch(e){}cnt.textContent=T(n+" of 4 done",n+" sa 4 ang tapos")}
+ var ul=h("ul",{class:"cr-check"},B.items.map(function(y,i){var c=h("input",{type:"checkbox",onchange:sv});c.checked=!!tk[i];boxes.push(c);return h("li",{},[h("label",{},[c,h("span",{text:L(y)})])])}));
+ p.appendChild(h("section",{id:"cr-before"},[h("h2",{text:L(B.h)}),h("p",{text:L(B.intro)}),cnt,ul,h("div",{class:"cr-row"},[h("button",{type:"button",class:"btn btn-outline",onclick:function(){x.go("resume")},text:T("Make your resume","Gawin ang resume mo")}),h("button",{type:"button",class:"btn btn-outline",onclick:function(){boxes.forEach(function(b){b.checked=false});sv();try{localStorage.removeItem(K)}catch(e){}},text:T("Clear ticks","Burahin ang tsek")})])]));sv();
+ /* practice mode: the 6 common questions, 3 from the mock interview, and 2 new ones */
+ var M=I.sections[5].mock,Q=I.sections[1].qa.map(function(q){return [q.q,q.tip]}).concat([
+  [M[2],["Use STAR. Name the device, what was wrong and how you fixed it.","Gamitin ang STAR. Banggitin ang device, ano ang sira at paano mo inayos."]],
+  [M[3],["Stay calm and listen. Say sorry for the problem, fix what you can, and ask a senior for help when you can't.","Manatiling kalmado at makinig. Humingi ng paumanhin sa problema, ayusin ang kaya mo, at humingi ng tulong sa senior kapag hindi mo kaya."]],
+  [M[4],["Show a plan to keep learning, like finishing a free course or an NC II.","Ipakita ang plano mong patuloy na matuto, gaya ng pagtatapos ng libreng kurso o NC II."]],
+  [["What do you know about our company or school?","Ano ang alam mo tungkol sa kumpanya o paaralan namin?"],["Say one true fact from their official page and why it matters to you.","Magbanggit ng isang totoong impormasyon mula sa opisyal na page nila at kung bakit ito mahalaga sa iyo."]],
+  [["Do you have any questions for us?","May tanong ka ba sa amin?"],["Always have one ready, like \"What does a normal day look like?\" or \"What training do new staff get?\"","Laging maghanda ng isa, gaya ng \"Ano ang karaniwang araw dito?\" o \"Anong training ang natatanggap ng bagong staff?\""]]]);
+ var qi=0,tm=null,left=60,qt=h("p",{class:"cr-pq","aria-live":"polite"}),num=h("p",{class:"cr-count"}),tip=h("p",{class:"cr-tip"}),clk=h("p",{class:"cr-clock",role:"timer","aria-live":"off"}),
+  tb=h("button",{type:"button",class:"btn cr-go",onclick:function(){if(tm){stop();return}left=60;tick();tm=setInterval(function(){left--;tick();if(left<=0)stop()},1000);tb.textContent=T("Stop timer","Itigil ang timer")}}),
+  rb=h("button",{type:"button",class:"btn btn-outline","aria-expanded":"false",onclick:function(){var o=tip.hidden;tip.hidden=!o;rb.setAttribute("aria-expanded",o?"true":"false");rb.textContent=o?T("Hide tip","Itago ang tip"):T("Show tip","Ipakita ang tip")}});
+ function tick(){clk.textContent=left>0?left+T(" seconds left"," segundo pa"):T("Time! How did it go?","Oras na! Kumusta?")}
+ function stop(){clearInterval(tm);tm=null;tb.textContent=T("Start 60-second timer","Simulan ang 60-segundong timer")}
+ function show(){stop();clk.textContent="";num.textContent=T("Question "+(qi+1)+" of "+Q.length,"Tanong "+(qi+1)+" sa "+Q.length);qt.textContent=L(Q[qi][0]);tip.textContent=L(Q[qi][1]);tip.hidden=true;rb.setAttribute("aria-expanded","false");rb.textContent=T("Show tip","Ipakita ang tip")}
+ function mv(d){qi=(qi+d+Q.length)%Q.length;show()}
+ p.appendChild(h("section",{id:"cr-practice",class:"cr-card cr-pm"},[h("h2",{text:T("Practice mode","Practice mode")}),h("p",{text:T("Answer out loud, then check the tip.","Sumagot nang malakas, tapos tingnan ang tip.")}),num,qt,clk,
+  h("div",{class:"cr-row"},[tb,rb]),tip,h("div",{class:"cr-row"},[h("button",{type:"button",class:"btn btn-outline",onclick:function(){mv(-1)},text:T("← Back","← Bumalik")}),h("button",{type:"button",class:"btn btn-outline",onclick:function(){mv(1)},text:T("Next question →","Susunod na tanong →")})])]));show();
+ var rest=h("div",{class:"cr-iv"}),keep=I.sections;I.sections=keep.slice(1);try{I.render(rest,h,T,L)}finally{I.sections=keep}p.appendChild(rest)};
