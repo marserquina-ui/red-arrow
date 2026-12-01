@@ -1,5 +1,5 @@
 /* Offline cache for the Red Arrow static site (GitHub Pages at /red-arrow/). */
-const CACHE = "red-arrow-hub-v37";
+const CACHE = "red-arrow-hub-v38";
 const ASSETS = [
 "./",
 "./art/alert-panel.svg",
@@ -17,6 +17,7 @@ const ASSETS = [
 "./art/courses/ai.svg",
 "./art/courses/cyber.svg",
 "./art/courses/it.svg",
+"./art/courses/bridge.svg",
 "./art/diagrams/ai-adv-bias-1.svg",
 "./art/diagrams/ai-adv-bias-2.svg",
 "./art/diagrams/ai-adv-honest-use-1.svg",
