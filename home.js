@@ -14,7 +14,17 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
  function svg(cls,id,label){return h("div",label?{class:cls,"data-art":id,role:"img","aria-label":label}:{class:cls,"data-art":id,"aria-hidden":"true"})}
  function pill(kind,text){return h("span",{class:"hm-pill"},[h("i",{class:"hm-pi "+kind,"aria-hidden":"true"}),text])}
  var lesson1="lesson.html?id="+encodeURIComponent(first("ai","ai1"));
- function startBtn(){return h("a",{class:"btn hm-go",href:lesson1,text:T("Start the first lesson","Simulan ang unang aralin")})}
+ /* College Bridge totals (built courses only; written by scripts/new-courses/build.js) */
+var CB=/*BRIDGE*/{"built":7,"lessons":42,"sims":7}/*END*/;
+/* returning student: progress is read from this phone only (same ra2 key v2.js uses) */
+var S={};try{S=JSON.parse(localStorage.getItem("ra2"))||{}}catch(e){S={}}
+var M=S.m||{},fl=[],last=S.last||"";D.modules.forEach(function(mo){mo.items.forEach(function(it){if(it.type==="lesson"||it.type==="sim")fl.push(it.id)})});
+function lv(id){return M[id]||0}
+function hrefOf(id){return D.sims[id]||/-sim$/.test(id)?"sim.html?id="+id:/-(cap|unit)$/.test(id)?"practice.html?id="+id:"lesson.html?id="+id}
+var nd=fl.filter(function(id){return lv(id)>=2}).length,go="",back=fl.some(function(id){return lv(id)>0})||/^cb-/.test(last);
+if(back){go=last&&lv(last)<2&&(D.lessons[last]||D.sims[last]||/^cb-/.test(last))?last:fl.filter(function(id){return lv(id)<2})[0]||""}
+var gt=go&&(D.lessons[go]||D.sims[go]);
+function startBtn(){return go?h("a",{class:"btn hm-go",href:hrefOf(go),text:T("Continue where you left off","Ituloy kung saan ka huminto")}):h("a",{class:"btn hm-go",href:lesson1,text:T("Start the first lesson","Simulan ang unang aralin")})}
  /* counts */
  var nL=0,nS=0,seen={};D.modules.forEach(function(mod){(mod.items||[]).forEach(function(it){if(seen[it.id])return;seen[it.id]=1;if(it.type==="lesson")nL++;if(it.type==="sim")nS++})});
  m.appendChild(h("section",{class:"hm-hero"},[
@@ -24,10 +34,11 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
    h("h1",{},[T("Learn AI, cyber and IT. Free, on your phone, ","Matuto ng AI, cyber at IT. Libre, sa phone mo, "),h("span",{class:"hm-acc",text:T("even offline.","kahit offline.")})]),
    h("p",{class:"hm-lead",text:T("Short lessons, hands-on simulations and quizzes made for Red Arrow High School students.","Maiikling aralin, simulation at quiz na ginawa para sa mga estudyante ng Red Arrow High School.")}),
    h("div",{class:"hm-actions"},[startBtn(),h("a",{class:"btn btn-outline",href:"learn.html",text:T("See all courses","Tingnan ang lahat ng kurso")})]),
+   go&&(gt||nd)?h("p",{class:"hm-note",text:(gt?T("Next: ","Susunod: ")+T(gt.title,gt.titleFil||gt.title_fil||gt.title)+(nd?" · ":""):"")+(nd?nd+" "+T("of","sa")+" "+fl.length+" "+T("done on this phone","tapos sa phone na ito"):"")}):"",
    h("ul",{class:"hm-stats","aria-label":T("What's inside","Ano ang laman")},[
-    h("li",{text:nL+" "+T(nL===1?"lesson":"lessons","na aralin")}),
-    h("li",{text:D.modules.length+" "+T(D.modules.length===1?"course":"courses","kurso")}),
-    h("li",{text:nS+" "+T(nS===1?"simulation":"simulations","simulation")})])])]));
+    h("li",{text:(nL+CB.lessons)+" "+T("lessons","na aralin")}),
+    h("li",{text:(D.modules.length+CB.built)+" "+T("courses","kurso")}),
+    h("li",{text:(nS+CB.sims)+" "+T("simulations","simulation")})])])]));
  m.appendChild(sec("hm-mission",T("Our mission","Ang aming misyon"),[
   h("ol",{class:"hm-steps hm-mlist"},[
    h("li",{},[h("span",{class:"hm-n","aria-hidden":"true",text:"1"}),h("span",{text:T("Give every Red Arrow High School student a free, private, hands-on way to learn AI, cybersecurity, and IT.","Bigyan ang bawat estudyante ng Red Arrow High School ng libre, pribado at hands-on na paraan para matuto ng AI, cybersecurity at IT.")})]),
@@ -47,7 +58,7 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
   [T("It's free and open.","Libre at bukas ito."),T("Red Arrow Hub is free for every student. The code is open source, and most lessons can be shared and adapted by other schools.","Libre ang Red Arrow Hub para sa bawat estudyante. Open source ang code, at puwedeng i-share at i-adapt ng ibang paaralan ang karamihan ng aralin."),[pill("gd",T("Free","Libre")),pill("ok","Open source")]]];
  var grid=h("div",{class:"hm-why"});
  why.forEach(function(w,i){grid.appendChild(h("div",{class:"hm-wcard"},[svg("hm-wi","hmW"+i),h("div",{},[h("h3",{text:w[0]}),h("p",{text:w[1]}),h("div",{class:"hm-pills"},w[2])])]))});
- m.appendChild(sec("hm-diff",T("Why we're different","Bakit kami naiiba"),[grid,h("div",{class:"hm-actions"},[startBtn()])]));
+ m.appendChild(sec("hm-diff",T("Why we're different","Bakit kami naiiba"),[grid]));
  /* ---- courses ---- */
  var courses=[
   ["ai","AI Basics","Find out how AI learns, spot when it gets things wrong, and use it honestly for schoolwork.","Alamin kung paano natututo ang AI, kilalanin kapag nagkakamali ito, at gamitin ito nang tapat sa pag-aaral.","hinog","Try it: train a mango sorter","Subukan: sanayin ang mango sorter"],
@@ -58,6 +69,9 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
   cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-"+c[0]),h("h3",{text:mod.title||c[1]}),h("p",{text:T(c[2],c[3])}),
    h("a",{class:"btn btn-outline",href:"learn.html?course="+c[0],text:T("Start the course","Simulan ang kurso")}),
    D.sims[c[4]]?h("a",{class:"hm-try",href:"sim.html?id="+c[4],text:T(c[5],c[6])}):""]))});
+ cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-bridge"),h("h3",{text:"College Bridge"}),h("p",{text:T("College-level AI courses: probability, statistics, vectors, Python and more, to prepare you for AI programs at Philippine colleges.","Mga kursong pang-kolehiyo sa AI: probability, statistics, vectors, Python at iba pa, para maghanda sa mga AI program sa kolehiyo sa Pilipinas.")}),
+  h("a",{class:"btn btn-outline",href:"learn.html?course=college-bridge",text:T("Explore College Bridge","Tuklasin ang College Bridge")}),
+  h("a",{class:"hm-try",href:"sim.html?id=cb-prob-sim",text:T("Try it: fix a scam-text filter","Subukan: ayusin ang scam-text filter")})]));
  /* ---- how it works + badges ---- */
  var steps=h("ol",{class:"hm-steps"});
  [T("Read a short lesson. Most take about 5 minutes.","Magbasa ng maikling aralin. Karamihan ay mga 5 minuto lang."),T("Try a simulation or quiz. Hints are there if you get stuck.","Subukan ang simulation o quiz. May pahiwatig kung mahirapan ka."),T("Pass a simulation twice to reach Mastered and earn its badge.","Ipasa ang simulation nang dalawang beses para maging Dalubhasa at makuha ang badge.")].forEach(function(t,i){steps.appendChild(h("li",{},[h("span",{class:"hm-n","aria-hidden":"true",text:String(i+1)}),h("span",{text:t})]))});

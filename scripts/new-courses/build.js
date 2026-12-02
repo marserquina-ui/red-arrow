@@ -114,4 +114,7 @@ write(path.join(OUT, "catalog.js"), "window.RA2Bridge=" + js(catalog) + ";\n");
 var lf = path.join(ROOT, "learn.js"), src = fs.readFileSync(lf, "utf8"), re = /\/\*BRIDGE\*\/[\s\S]*?\/\*END\*\//;
 if (!re.test(src)) { console.error("learn.js is missing the /*BRIDGE*/…/*END*/ markers"); process.exit(1); }
 fs.writeFileSync(lf, src.replace(re, function () { return "/*BRIDGE*/" + js(catalog.totals) + "/*END*/"; }));
+var hf = path.join(ROOT, "home.js"), hs = fs.readFileSync(hf, "utf8");
+if (!re.test(hs)) { console.error("home.js is missing the /*BRIDGE*/…/*END*/ markers"); process.exit(1); }
+fs.writeFileSync(hf, hs.replace(re, function () { return "/*BRIDGE*/" + js({ built: built, lessons: built * plan.perCourse.lessons, sims: built * plan.perCourse.sims }) + "/*END*/"; }));
 console.log("College Bridge catalog: " + built + " of " + nc + " courses built (bridge/catalog.js; totals in learn.js)");
