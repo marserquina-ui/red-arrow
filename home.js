@@ -29,7 +29,11 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
     h("li",{text:D.modules.length+" "+T(D.modules.length===1?"course":"courses","kurso")}),
     h("li",{text:nS+" "+T(nS===1?"simulation":"simulations","simulation")})])])]));
  m.appendChild(sec("hm-mission",T("Our mission","Ang aming misyon"),[
-  h("p",{class:"hm-mtext"},[T("Red Arrow Hub gives every student at Red Arrow High School a free, private and practical way to learn AI, cybersecurity and IT, on whatever phone they have and whatever load they can afford, and ","Binibigyan ng Red Arrow Hub ang bawat estudyante ng Red Arrow High School ng libre, pribado at praktikal na paraan para matuto ng AI, cybersecurity at IT, anuman ang phone nila at gaano man kalaki ang load nila, at "),h("a",{href:"careers.html",text:T("a clear path to college and work.","malinaw na daan papunta sa kolehiyo at trabaho.")})]),
+  h("ol",{class:"hm-steps hm-mlist"},[
+   h("li",{},[h("span",{class:"hm-n","aria-hidden":"true",text:"1"}),h("span",{text:T("Give every Red Arrow High School student a free, private, hands-on way to learn AI, cybersecurity, and IT.","Bigyan ang bawat estudyante ng Red Arrow High School ng libre, pribado at hands-on na paraan para matuto ng AI, cybersecurity at IT.")})]),
+   h("li",{},[h("span",{class:"hm-n","aria-hidden":"true",text:"2"}),h("span",{text:T("Work on any phone and any data budget, even with no signal at all.","Gumagana sa anumang phone at anumang data budget, kahit walang signal.")})]),
+   h("li",{},[h("span",{class:"hm-n","aria-hidden":"true",text:"3"}),h("a",{href:"careers.html",text:T("Build a clear path from the classroom to college and a career.","Bumuo ng malinaw na daan mula sa silid-aralan papunta sa kolehiyo at sa isang karera.")})])
+  ]),
   h("figure",{class:"hm-scene"},[
    h("figcaption",{},[T("Free, world-class learning, ","Libre at de-kalidad na pag-aaral, "),h("span",{class:"hm-acc",text:T("wherever you are, on any device.","nasaan ka man, sa kahit anong device.")})]),
    h("div",{class:"hm-sc-box"},[
