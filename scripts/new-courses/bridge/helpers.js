@@ -14,14 +14,21 @@
 function Q(q, right, wrong, why, no) {
   return { q: q, right: right, wrong: wrong, why: why, no: no };
 }
-function S(q, right, wrong, hints, explain, no, panel) {
-  return { q: q, right: right, wrong: wrong, hints: hints, explain: explain, no: no, panel: panel };
+function S(q, right, wrong, hints, explain, no, panel, extra) {
+  var o = { q: q, right: right, wrong: wrong, hints: hints, explain: explain, no: no, panel: panel };
+  if (extra) {
+    if (extra.id) o.id = extra.id;
+    if (extra.gate) o.gate = extra.gate;
+    if (extra.transfer) o.transfer = true;
+    if (extra.ev) o.ev = extra.ev;
+  }
+  return o;
 }
 /* Lesson 1 note. group = the plan.js group name. */
-function programNote(group) {
+function programNote(group, tail) {
   return "<p><strong>Red Arrow College Bridge · " + group + ".</strong> College-level, in English. Paper is enough: " +
-    "every lesson works with a notebook and a basic calculator. Read slowly, work every example yourself, and " +
-    "check your numbers before you look at the answer.</p>";
+    (tail || "every lesson works with a notebook and a basic calculator. Read slowly, work every example yourself, and " +
+    "check your numbers before you look at the answer.") + "</p>";
 }
 function objectives(list) {
   return "<p><strong>By the end of this lesson you can:</strong></p><ul>" +

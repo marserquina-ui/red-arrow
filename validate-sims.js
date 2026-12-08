@@ -83,7 +83,7 @@ const bridgeCounts = {};
 if (fs.existsSync(bdir)) {
   for (const f of fs.readdirSync(bdir).filter((x) => /-sim\.js$/.test(x)).sort()) {
     const win = {};
-    new Function("window", fs.readFileSync(path.join(bdir, f), "utf8"))(win);
+    new Function("window", "document", fs.readFileSync(path.join(bdir, f), "utf8"))(win, { addEventListener() {}, querySelector() { return null; } });
     for (const [id, sim] of Object.entries(win.RA2BridgeSims || {})) {
       const p0 = "bridge " + id;
       if (id + ".js" !== f) errors.push(p0 + ": file name should be " + id + ".js");
@@ -91,13 +91,21 @@ if (fs.existsSync(bdir)) {
       if (!sim.title || !sim.badge || !sim.after) errors.push(p0 + ": missing title/badge/after");
       if (!sim.ui || sim.ui.kind !== "lab-panel") errors.push(p0 + ": needs ui.kind lab-panel");
       const steps = sim.steps || [];
-      if (steps.length !== 8) errors.push(p0 + ": " + steps.length + " steps, need 8");
+      /* AI-rules slot sims (ai-rules-sims.js): 9 steps (8 slots + transfer), 4 choices, 1 hint, a pool of 2 variants per slot + 2 transfers */
+      const slot = sim.format === "slot", NC = slot ? 4 : 3, NH = slot ? 1 : 2;
+      if (steps.length !== (slot ? 9 : 8)) errors.push(p0 + ": " + steps.length + " steps, need " + (slot ? 9 : 8));
+      if (slot) {
+        if (!Array.isArray(sim.pool) || sim.pool.length !== 18) errors.push(p0 + ": slot pool needs 18 cards");
+        if (!steps.length || !steps[steps.length - 1].transfer) errors.push(p0 + ": the transfer must be the last step");
+        (sim.pool || []).forEach((s) => { if (!s.q_fil || !Array.isArray(s.choices_fil) || s.choices_fil.length !== s.choices.length) errors.push(p0 + " " + s.id + ": FIL draft fields missing"); });
+        if ((sim.pool || []).filter((s) => s.gate && !s.transfer).length !== 4) errors.push(p0 + ": two gate slots (4 cards) expected");
+      }
       if (!sim.ui || !Array.isArray(sim.ui.panels) || sim.ui.panels.length !== steps.length) errors.push(p0 + ": need one panel per step");
       steps.forEach((s, i) => {
         const p = p0 + " step " + (i + 1);
         if (!s.q || !s.explain) errors.push(p + ": missing q or explain");
-        if (!Array.isArray(s.choices) || s.choices.length !== 3) errors.push(p + ": need 3 choices");
-        if (!Array.isArray(s.hints) || s.hints.length !== 2) errors.push(p + ": need 2 hints");
+        if (!Array.isArray(s.choices) || s.choices.length !== NC) errors.push(p + ": need " + NC + " choices");
+        if (!Array.isArray(s.hints) || s.hints.length !== NH) errors.push(p + ": need " + NH + " hints");
         if (!(s.a >= 0 && s.a < (s.choices || []).length)) errors.push(p + ": answer out of range");
         if (!Array.isArray(s.why) || s.why.length !== (s.choices || []).length) errors.push(p + ": why must match choices");
         else s.why.forEach((w, j) => { if (j === s.a ? w !== "" : !w) errors.push(p + ": why[" + j + "] " + (j === s.a ? "must be \"\" at the right answer" : "is empty")); });

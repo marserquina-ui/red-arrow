@@ -22,8 +22,7 @@ html[data-theme="dark"] .home-page{--hm-acc:#fca5a5;--hm-dot:#3d5f73;--hm-arc:#f
 /* mission */
 .hm-mlist{margin:0}.hm-mlist li>span:last-child{font-size:1.05rem;line-height:1.55}.hm-mlist a{font-weight:700;color:var(--hm-acc)!important;display:inline-block;min-height:48px;line-height:1.55}
 .hm-scene{margin:1rem 0 0;border:1px solid var(--line);border-radius:18px;background:var(--sc-card);overflow:hidden}
-.hm-scene figcaption{padding:.8rem 1rem;text-align:center;font-weight:800;font-size:1.05rem;border-bottom:1px solid var(--line)}
-.hm-sc-box{position:relative}
+.hm-sc-box{position:relative;padding:.4rem 0}
 .hm-sc{min-height:120px}
 .hm-sc-pills{position:absolute;top:6%;right:2.5%;display:grid;gap:.4rem;justify-items:end}
 .hm-sc-pills div{display:flex;gap:.35rem}

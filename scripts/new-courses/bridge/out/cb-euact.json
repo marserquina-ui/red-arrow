@@ -1,0 +1,4828 @@
+{
+ "id": "cb-euact",
+ "title": "The EU AI Act",
+ "group": "AI, ethics and the law",
+ "lessons": [
+  {
+   "id": "cb-euact-l1",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 1,
+   "title": [
+    "Why a European law matters in Pangasinan",
+    ""
+   ],
+   "min": "9",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>Red Arrow College Bridge · AI, ethics and the law.</strong> College-level, in English. Paper is enough: every lesson works with a notebook. Read slowly, and check each article number as you go.</p>",
+     ""
+    ],
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>explain why EU AI rules can reach jobs and apps in the Philippines</li><li>say what the EU AI Act is and when it entered into force</li><li>tell which laws bind Red Arrow today and which don't</li><li>read a short quote from the Act and restate it in plain words</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "💬",
+     "h": "A call from Germany",
+     "t": [
+      "<p>Liza, 19, works nights at Dagatlaya Contact Services (made up), a BPO in Dagupan. Her team answers customers of Grenzhaven (made up), a German online store. One morning her team leader says, 'From now on, our AI chat helper must tell every customer it is AI, because our client follows EU rules.' Liza lives in Pangasinan, yet a European law just changed her work. This course explains why.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔎",
+     "h": "What the EU AI Act is",
+     "t": [
+      "<p>The EU AI Act is Regulation (EU) 2024/1689, a law of the European Union. It was published in July 2024 and entered into force on 1 August 2024, but its rules switch on in stages until 2028.</p><p><strong>Plain meaning:</strong> an EU regulation is a law that applies directly in all 27 member countries, without each country rewriting it.</p><p>The Act sorts AI uses by how much harm they could cause.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "⚖️",
+     "h": "Why it reaches the Philippines",
+     "t": [
+      "<p>Article 2 says the Act covers providers who sell or offer AI in the EU, even if they are based outside Europe. It also covers AI whose output is used in the EU. So a Philippine BPO or app maker with EU clients may have to follow it. Many global companies also apply one set of rules everywhere, because that is cheaper than building a different version for each country.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "⚖️",
+     "h": "What binds Red Arrow",
+     "t": [
+      "<p>The Act does not bind Red Arrow High School, because the school doesn't offer AI in the EU. In the Philippines, the Data Privacy Act of 2012 (RA 10173) already protects personal data, including data that AI uses. As of December 2026, Congress has passed no AI law, and several AI bills are still pending. A November 2026 executive order created a National AI Council to guide government agencies.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📖",
+     "h": "How to read this course",
+     "t": [
+      "<p>We study the Act as an example of how other countries regulate AI, the way you might compare the rules of two schools. Short quotes from the Act appear with their article number, followed by plain words. This course is general education. It is not legal advice, and it is not affiliated with or endorsed by the European Union. A real case needs a lawyer.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Why might a Philippine BPO have to follow the EU AI Act?",
+      ""
+     ],
+     "ch": [
+      [
+       "Philippine law copies every EU rule word for word",
+       "Its AI serves customers in the EU",
+       "The EU directly runs all call centers in Asia",
+       "Every BPO worker must hold an EU license"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "The Act reaches AI offered in the EU or whose output is used there (Art. 2).",
+      ""
+     ],
+     "pk": [
+      "A) EU rules are not copied into Philippine law. · C) BPOs are run by companies, not by the EU. · D) Workers need no EU license.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "When did the EU AI Act enter into force?",
+      ""
+     ],
+     "ch": [
+      [
+       "12 July 2024",
+       "2 February 2025",
+       "2 August 2026",
+       "1 August 2024"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "It entered into force on 1 August 2024, twenty days after it was published. Most of its rules apply later.",
+      ""
+     ],
+     "pk": [
+      "A) That is the day it was published. · B) That is when the bans started. · C) That is when most rules applied.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which law protects Red Arrow students' personal data today?",
+      ""
+     ],
+     "ch": [
+      [
+       "The Data Privacy Act, RA 10173",
+       "The EU AI Act, Regulation 2024/1689",
+       "A Philippine AI law passed in 2025",
+       "The National AI Council's student code"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "RA 10173 is Philippine law. The EU Act doesn't bind the school, and Congress hasn't passed an AI law.",
+      ""
+     ],
+     "pk": [
+      "B) The EU Act doesn't bind Red Arrow. · C) Congress has passed no AI law yet. · D) The council guides agencies; it isn't a law.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>Liza's chat helper must now say it is AI. Is that good for customers, for workers, or for both?</li><li>Should the Philippines write its own AI law, or rely on the Data Privacy Act and global company rules? Why?</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, explain to a classmate why a European law can matter to a job in Pangasinan, and name one law that does bind Red Arrow.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I named the EU AI Act and said it is a European law",
+      "I explained how it reaches Philippine companies (EU clients or global company rules)",
+      "I said it does not bind Red Arrow",
+      "I named RA 10173 as a law that does apply"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "The 'Brussels effect'",
+     "t": [
+      "<p>Researchers use the name 'Brussels effect' for EU rules spreading worldwide because big companies find one global standard easier. It happened with the EU's data protection law (GDPR). It may happen with AI too, but it isn't guaranteed: some firms may simply offer fewer features in Europe instead.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A Philippine app maker sells only to Philippine users, and its outputs are never used in the EU. Does the Act apply to it?",
+       ""
+      ],
+      "ch": [
+       [
+        "Yes, the Act covers every AI app in every country",
+        "Yes, because the Philippines signed the Act in 2024",
+        "No, it offers nothing in the EU market",
+        "No, the Act covers only hardware made in Europe"
+       ],
+       []
+      ],
+      "a": 2,
+      "why": [
+       "Article 2 ties the Act to the EU market and to outputs used in the EU.",
+       ""
+      ],
+      "pk": [
+       "A) The Act covers AI tied to the EU market. · B) The Philippines isn't part of the EU. · D) The Act covers software, not only hardware.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>List three jobs or businesses in your town that might have EU customers, such as a BPO, a freelancer or an online seller. For each, write one way an EU rule could reach it, and one Philippine law that already applies.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I listed three local jobs or businesses",
+       "each one has a way an EU rule could reach it",
+       "each one names a Philippine law that already applies, such as RA 10173",
+       "I used only made-up business names"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-euact-l2",
+    "label": "Next lesson"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  },
+  {
+   "id": "cb-euact-l2",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 2,
+   "title": [
+    "Four risk levels",
+    ""
+   ],
+   "min": "9",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>name the Act's four risk levels and give an example of each</li><li>explain why the use of an AI, not its technology, sets its level</li><li>spot when one AI falls under two levels at once</li><li>say where general-purpose AI models fit</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📊",
+     "h": "A ladder of risk",
+     "t": [
+      "<p>The Act doesn't treat all AI the same. It takes a risk-based approach: the more harm an AI use could cause, the stricter the rules. Think of a ladder with four rungs, shown on this site as chips: Banned, High-risk, Must tell users and Minimal.</p><p><strong>Plain meaning:</strong> risk means 'the combination of the probability of an occurrence of harm and the severity of that harm' (Art. 3(2)).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🚫",
+     "h": "Banned and High-risk",
+     "t": [
+      "<p>Banned (unacceptable risk): practices the EU decided are too harmful to allow at all, such as social scoring (Lesson 3).</p><p>High-risk: AI used where a mistake can change a person's life, such as school admissions, hiring or credit scoring. It is allowed, but the provider must meet strict duties before selling it, such as testing, records and human oversight (Lesson 4).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🏷️",
+     "h": "Must tell users and Minimal",
+     "t": [
+      "<p>Must tell users (limited or transparency risk): AI whose main danger is fooling people. A chatbot must say it is AI, and deepfakes must be labeled (Art. 50, Lesson 5).</p><p>Minimal: most AI, such as spam filters or a game's computer player. The Act adds no special duties here, though other laws, like data privacy law, still apply. Companies may also follow voluntary codes of conduct.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📊",
+     "h": "Same tech, different level",
+     "t": [
+      "<p>The level depends on how the AI is used, not on the technology inside it. Face matching that unlocks your own phone is low risk. Similar software that watches students for cheating during a test is High-risk (Annex III). Used to read students' emotions in class, it is Banned (Art. 5). Always ask two questions: what is it used for, and on whom?</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "💡",
+     "h": "One more track",
+     "t": [
+      "<p>Big general-purpose AI models, the engines behind many chatbots, have their own rules (Lesson 6), alongside the four levels. One app can also sit on two levels at once: a High-risk hiring chatbot must also tell applicants it is AI. In the sim 'Sort the AI', you will place made-up Filipino AI tools on the ladder and pick the rule each one must follow.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "A spam filter sorts a school's email. Which level fits best?",
+      ""
+     ],
+     "ch": [
+      [
+       "Banned",
+       "High-risk",
+       "Minimal",
+       "Must tell users"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "A spam filter rarely changes someone's life, so the Act adds no special duties.",
+      ""
+     ],
+     "pk": [
+      "A) Sorting email isn't a banned practice. · B) It doesn't decide anything about a person's life. · D) It doesn't chat with people or make content.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "What decides an AI's risk level under the Act?",
+      ""
+     ],
+     "ch": [
+      [
+       "How and on whom it is used",
+       "How many lines of code it has",
+       "Which country and company built it",
+       "How fast its computer chips run"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "The Act looks at the use and the people affected, not the technology.",
+      ""
+     ],
+     "pk": [
+      "B) A big program can still be low risk. · C) Where it was built doesn't set the level. · D) Fast chips don't make an AI risky.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A barangay chatbot answers permit questions. Which duty fits best?",
+      ""
+     ],
+     "ch": [
+      [
+       "It is banned in every EU country",
+       "It needs a full High-risk check",
+       "It has no duties under any law",
+       "It must tell people it is AI"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Chatbots fall under Must tell users (Art. 50). C is wrong because privacy law still applies.",
+      ""
+     ],
+     "pk": [
+      "A) A permit chatbot isn't a banned practice. · B) Answering questions isn't a High-risk use. · C) Privacy law applies to any AI that uses data.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>Why do you think the EU didn't simply ban all risky AI, or allow all AI?</li><li>Pick one AI app you use. Which level would you give it, and what would change your answer?</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, explain the four levels with one example each, and why the same tool can land on different levels.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I named all four levels",
+      "each level has a fitting example",
+      "I explained that the use, not the technology, sets the level",
+      "I noted that other laws still apply to Minimal AI"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Where the levels come from",
+     "t": [
+      "<p>The Act never prints the word 'ladder'. Banned practices are in Article 5, High-risk rules in Chapter III with Annex III's list, and transparency duties in Article 50. Everything else falls outside those duties. The four-level picture is a teaching shortcut that the European Commission itself uses to explain the law.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A hiring chatbot screens job applications and chats with applicants. Which is true?",
+       ""
+      ],
+      "ch": [
+       [
+        "It is Minimal, because every chatbot is low risk",
+        "High-risk, and it must also say it is AI",
+        "It is Banned, because it judges people's work history",
+        "It only has to say it is AI, and nothing more"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "Hiring tools are High-risk (Annex III, point 4), and as chatbots they must also disclose AI (Art. 50).",
+       ""
+      ],
+      "pk": [
+       "A) Hiring AI is listed as High-risk. · C) Hiring tools are allowed if they meet the duties. · D) A disclosure doesn't replace the High-risk duties.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Draw a ladder with four rungs. Put two made-up Filipino AI tools on each rung, for example a jeepney route app or a scholarship scorer. Write the reason beside each, then circle any tool that could sit on two rungs.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My ladder has four rungs with the four level chips",
+       "each rung has two made-up Filipino AI tools",
+       "each tool has a reason for its rung",
+       "I circled at least one tool that could sit on two rungs"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-euact-l3",
+    "label": "Next lesson"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  },
+  {
+   "id": "cb-euact-l3",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 3,
+   "title": [
+    "Banned practices (Article 5)",
+    ""
+   ],
+   "min": "9",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>say when the Article 5 bans started to apply</li><li>explain manipulation, exploiting vulnerability and social scoring in plain words</li><li>explain the ban on emotion recognition at school and work, and its exceptions</li><li>name the newest bans added in 2026</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📌",
+     "h": "Lines the EU won't cross",
+     "t": [
+      "<p>Article 5 lists AI practices that are banned in the EU. These bans have applied since 2 February 2025, and breaking one can bring the Act's highest fines (Lesson 8).</p><p><strong>Plain meaning:</strong> a prohibited practice is a use of AI the law forbids completely, no matter how careful the company is.</p><p>Most bans describe a use, so the same software may be allowed for a different purpose.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔎",
+     "h": "Manipulation and exploiting the young",
+     "t": [
+      "<p>Two bans protect people's choices. Art. 5(1)(a) bans AI using subliminal, manipulative or deceptive techniques that distort behavior and cause significant harm. Art. 5(1)(b) bans AI that exploits vulnerabilities 'due to their age, disability or a specific social or economic situation'.</p><p>Example (made up): a loan app's chatbot spots stressed teenagers late at night and pushes instant loans. That would cross the line.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📖",
+     "h": "Social scoring",
+     "t": [
+      "<p>Art. 5(1)(c) bans social scoring: rating people over time based on their social behavior or personal traits, when the score leads to unfair treatment in unrelated situations, or treatment out of proportion to what they did.</p><p>Example (made up): a town app gives residents points for attending events, then uses low scores to deny scholarships. That mixes unrelated contexts and punishes people unfairly.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎓",
+     "h": "Emotion recognition at school and work",
+     "t": [
+      "<p>Art. 5(1)(f) bans AI that infers people's emotions in workplaces and education institutions, except where it is meant 'for medical or safety reasons'.</p><p><strong>Plain meaning:</strong> no AI guessing whether students are bored, angry or sad in class, or whether workers are happy at their desks.</p><p>A BPO tool that scores agents' moods from their webcams would be banned in the EU. A medical tool used by a doctor could be allowed.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🚫",
+     "h": "More bans, including new ones",
+     "t": [
+      "<p>Other bans cover crime prediction from profiling alone, scraping faces to build face databases, guessing race or religion from biometric data, and most live police face recognition in public. Since 2 December 2026, an amendment also bans 'nudifier' AI that makes fake intimate images of real people without consent, and AI that makes child sexual abuse material. Both cause serious harm to real people.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Since when have the Article 5 bans applied?",
+      ""
+     ],
+     "ch": [
+      [
+       "1 August 2024",
+       "2 August 2026",
+       "2 December 2027",
+       "2 February 2025"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Chapters I and II, which hold the bans, applied from 2 February 2025 (Art. 113).",
+      ""
+     ],
+     "pk": [
+      "A) That is when the Act entered into force. · B) Most other rules applied then, not the bans. · C) That is a High-risk date.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A school buys an AI camera that rates whether students look bored. Under the Act, this is:",
+      ""
+     ],
+     "ch": [
+      [
+       "Minimal, because it only watches faces",
+       "Banned: emotion recognition at school",
+       "Allowed if the camera is cheap enough",
+       "Must tell users, with a small sign"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Art. 5(1)(f) bans inferring emotions in education institutions, except for medical or safety reasons.",
+      ""
+     ],
+     "pk": [
+      "A) Watching faces for emotions at school is banned. · C) Price has nothing to do with the ban. · D) A sign doesn't make a banned use legal.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which is the best example of banned social scoring?",
+      ""
+     ],
+     "ch": [
+      [
+       "A teacher grading one essay with a rubric",
+       "A store giving points for each purchase",
+       "Behavior points that block scholarships",
+       "A bank checking one loan's repayment record"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "Scores from social behavior that cause unfair treatment in an unrelated area are banned (Art. 5(1)(c)).",
+      ""
+     ],
+     "pk": [
+      "A) One essay grade isn't scoring people over time. · B) Points for buying stay in the same context. · D) One loan check judges that loan only.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>Why might lawmakers ban emotion recognition at school, but allow it in a doctor's office?</li><li>Is a points app for joining barangay clean-ups harmful? When would it become social scoring?</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, pick one Article 5 ban, explain it in plain words, give a made-up Filipino example, and say why you think the EU banned it.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I named one ban and its Article 5 point",
+      "I explained it in plain words",
+      "my example fits the ban and is made up",
+      "I gave a reason linked to harm or fairness"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Bans can be updated",
+     "t": [
+      "<p>Article 112 tells the Commission to check every year whether the list of banned practices needs changing. The first big update came quickly: the 2026 Digital Omnibus amendment added the 'nudifier' and child abuse bans after such apps spread. Laws about technology need a way to change as fast as new harms appear.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A BPO tool scores agents' moods from their webcams to decide bonuses. Which Article 5 point is closest?",
+       ""
+      ],
+      "ch": [
+       [
+        "5(1)(f), emotion recognition at work",
+        "5(1)(c), social scoring by a town",
+        "5(1)(e), scraping faces from the web",
+        "5(1)(h), live police face recognition"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "Inferring emotions in the workplace is banned under Art. 5(1)(f).",
+       ""
+      ],
+      "pk": [
+       "B) Social scoring rates people over time. · C) A webcam feed isn't scraped web images. · D) It isn't police face recognition in public.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Make a two-column table: 'Banned in the EU' and 'Allowed in the EU'. Sort six made-up tools into it, such as a mood-scoring classroom camera, a doctor's mood-check tool and a jeepney fare app, and write the Article 5 point beside each banned one.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My table has the two columns 'Banned in the EU' and 'Allowed in the EU'",
+       "I sorted six made-up tools",
+       "each banned tool has its Article 5 point beside it",
+       "my allowed column includes at least one tool allowed for its purpose, such as a doctor's mood-check tool"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": [
+    "<p><strong>If this ever happens to you or a friend:</strong> it's not your fault. Don't share or forward the image, even to warn someone. Tell a trusted adult like a parent, teacher or the guidance counselor, and they'll help report it.</p>",
+    ""
+   ],
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-euact-l4",
+    "label": "Next lesson"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  },
+  {
+   "id": "cb-euact-l4",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 4,
+   "title": [
+    "High-risk AI and provider duties",
+    ""
+   ],
+   "min": "10",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>explain the two roads to High-risk in Article 6</li><li>list the four school uses in Annex III, point 3</li><li>name the seven provider duties in Articles 9 to 15</li><li>apply those duties to a made-up proctoring app</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📊",
+     "h": "Two roads to High-risk",
+     "t": [
+      "<p>Article 6 gives two roads to High-risk. First, AI that is a safety part of a regulated product, like a medical device or a lift (Annex I). Second, AI used in sensitive areas listed in Annex III, such as education, jobs, credit, policing and migration. A listed use can escape if it poses no significant risk, but AI that profiles people always stays High-risk.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔎",
+     "h": "Education is on the list",
+     "t": [
+      "<p>Annex III, point 3 lists four school uses as High-risk:</p><p>deciding admission, or placing students in schools</p><p>evaluating learning outcomes, including steering a student's learning</p><p>assessing what level of education a person should get</p><p>'monitoring and detecting prohibited behaviour of students during tests'</p><p><strong>Plain meaning:</strong> if an AI can open or close a student's path, it must be built and checked with extra care.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎓",
+     "h": "Jobs and loans too",
+     "t": [
+      "<p>Annex III also lists hiring and work AI (point 4): tools that filter job applications, rank candidates, or decide promotions and firing. Point 5(b) lists AI that scores a person's creditworthiness, except tools used only to catch fraud. Think of a BPO applicant rejected by a screening tool, or a sari-sari store owner refused a loan by an app. Both decisions shape a life.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "✅",
+     "h": "Meet MasidQuiz (made up)",
+     "t": [
+      "<p>MasidQuiz (made up) is an app that watches students through the phone camera during online tests and flags possible cheating. Annex III, point 3(d) makes it High-risk. Its maker, the provider, must meet seven duties in Articles 9 to 15 before selling it in the EU. Most of these duties apply from 2 December 2027, after the 2026 Digital Omnibus amendment delayed them.</p><ul><li>Art. 9 Risk management: find and reduce risks through the app's whole life</li><li>Art. 10 Data governance: training and test data that is relevant, representative and checked for bias</li><li>Art. 11 Technical documentation: a full written description for regulators</li><li>Art. 12 Record-keeping: automatic logs of what the system did</li><li>Art. 13 Transparency: clear instructions for the school that uses it</li><li>Art. 14 Human oversight: a trained person can check, overrule or stop it</li><li>Art. 15 Accuracy, robustness and cybersecurity</li></ul>",
+      ""
+     ]
+    },
+    {
+     "icon": "📋",
+     "h": "The duties in action",
+     "t": [
+      "<p>For MasidQuiz, data governance means testing on many skin tones, lighting conditions and cheap phone cameras, not just bright city classrooms. Logs let an investigator trace a wrong flag back to its cause. Human oversight means a teacher reviews every flag before any penalty and can overrule it. Robustness means a weak signal in a barangay doesn't turn a frozen video into a 'cheating' alert.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Which school AI is listed as High-risk in Annex III?",
+      ""
+     ],
+     "ch": [
+      [
+       "An app deciding who gets admitted",
+       "A spell checker inside a word processor",
+       "A tool that shrinks photo file sizes",
+       "A chatbot that shows the class schedule"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Deciding admission is the first school use in Annex III, point 3.",
+      ""
+     ],
+     "pk": [
+      "B) A spell checker doesn't judge students. · C) Shrinking photos affects no one's path. · D) A schedule chatbot only has to say it is AI.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which article covers human oversight for High-risk AI?",
+      ""
+     ],
+     "ch": [
+      [
+       "Article 10",
+       "Article 12",
+       "Article 14",
+       "Article 15"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "Article 14 requires that people can oversee, overrule and stop a High-risk system.",
+      ""
+     ],
+     "pk": [
+      "A) Article 10 is data governance. · B) Article 12 is record-keeping. · D) Article 15 is accuracy, robustness and cybersecurity.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "After the 2026 Digital Omnibus amendment, when do most Annex III High-risk rules apply?",
+      ""
+     ],
+     "ch": [
+      [
+       "2 August 2026",
+       "2 December 2027",
+       "2 February 2025",
+       "2 August 2028"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "The amendment moved them from 2 August 2026. The 2 August 2028 date is for AI inside regulated products (Annex I).",
+      ""
+     ],
+     "pk": [
+      "A) That was the original date, before the delay. · C) That is when the bans began. · D) That is the date for Annex I products.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>MasidQuiz flags a student whose screen froze on a weak signal. Which of the seven duties should have caught this, and how?</li><li>Should a school use AI proctoring at all, even if a teacher reviews every flag?</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, explain why MasidQuiz is High-risk, and describe two of its duties in plain words using local conditions like weak signal or shared phones.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I cited Annex III, point 3(d), or 'monitoring students during tests'",
+      "I explained two duties correctly, with article numbers",
+      "I connected a duty to a real local condition",
+      "I said a person must be able to review or overrule a flag"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "The 'no significant risk' exit",
+     "t": [
+      "<p>Article 6(3) lets a provider argue that a listed AI isn't High-risk, for example if it only does a narrow procedural task, like copying handwritten scores into a spreadsheet. The provider must write down that judgment and still register the system in the EU database. A tool that profiles people can never use this exit.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A tool only copies teachers' handwritten scores into a spreadsheet, without judging anyone. What can its provider argue?",
+       ""
+      ],
+      "ch": [
+       [
+        "It is Banned under Article 5(1)(c)",
+        "It is High-risk with no possible exit",
+        "It needs no records of its reasoning",
+        "It may escape under Article 6(3)"
+       ],
+       []
+      ],
+      "a": 3,
+      "why": [
+       "A narrow procedural task can fall outside High-risk under Art. 6(3), if the provider documents why.",
+       ""
+      ],
+      "pk": [
+       "A) Copying scores isn't social scoring. · B) Article 6(3) gives a narrow-task exit. · C) The provider must write down why it isn't High-risk.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Copy the seven duties. Beside each, write one thing MasidQuiz's maker should do for students in San Nicolas, such as testing with low-light phone cameras or letting a teacher overrule a flag.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "I copied all seven duties, Arts. 9 to 15",
+       "each duty has one action for MasidQuiz in San Nicolas",
+       "at least one action fits a local condition, such as weak signal or cheap phone cameras",
+       "I included human oversight, so a teacher can overrule a flag"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-euact-l5",
+    "label": "Next lesson"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  },
+  {
+   "id": "cb-euact-l5",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 5,
+   "title": [
+    "Must tell users: chatbots and deepfakes (Article 50)",
+    ""
+   ],
+   "min": "9",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>explain what Article 50 asks of chatbots</li><li>explain who must label deepfakes and AI-made text</li><li>tell providers' duties apart from deployers' duties</li><li>give the dates when Article 50 started to apply</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "💬",
+     "h": "'Am I talking to a person?'",
+     "t": [
+      "<p>Kapitbot (made up) is a barangay's chat helper that answers permit questions. If it were offered in the EU, it would have to tell users they are chatting with AI. Article 50(1) requires that people 'are informed that they are interacting with an AI system, unless this is obvious'.</p><p><strong>Plain meaning:</strong> if an AI could be mistaken for a person, it must say it's AI.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "👥",
+     "h": "Who must do what",
+     "t": [
+      "<p>Article 50 splits the job. Providers, who build the system, must design chatbots to disclose they're AI. They must also mark AI-made audio, images, video and text in a machine-readable way, so tools can detect it (Art. 50(2)). Deployers, who use the system, must disclose deepfakes they publish (Art. 50(4)), and tell people when emotion recognition is used on them.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🏷️",
+     "h": "Deepfakes and labels",
+     "t": [
+      "<p>A deepfake is AI-made or AI-changed image, audio or video that resembles real people or events and could falsely seem real (Art. 3(60)). Example (made up): a video of a mayor 'announcing' a jeepney fare he never set. Under Article 50(4), whoever publishes it must disclose that it is AI-made. Clearly artistic, satirical or fictional work needs only a light disclosure that doesn't spoil it.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🏷️",
+     "h": "AI-written public notices",
+     "t": [
+      "<p>Text gets its own rule. If a deployer publishes AI-generated text 'with the purpose of informing the public on matters of public interest', it must disclose that, unless a person reviewed it and someone holds editorial responsibility (Art. 50(4)). So an AI-written barangay health notice posted with no human check would need a label. An AI-assisted article edited and signed by an editor would not.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📅",
+     "h": "Dates and a Philippine link",
+     "t": [
+      "<p>Article 50 has applied since 2 August 2026. Generators already on the market before then got until 2 December 2026 to add machine-readable marks. The Philippines has no AI labeling law yet, but RA 10173 already expects transparency when personal data is processed. Ask Mar's screen shows the line 'Mar is a learning helper, not a person', a first step toward the EU idea, though it doesn't say 'AI' yet.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Under Article 50(1), what must a chatbot do?",
+      ""
+     ],
+     "ch": [
+      [
+       "Show its full source code to users",
+       "Tell people they're talking to AI",
+       "Answer only in the English language",
+       "Ask each user for a government ID"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "People must be told they are interacting with AI, unless it's obvious.",
+      ""
+     ],
+     "pk": [
+      "A) No source code has to be shown. · C) The Act doesn't require English. · D) Chatbots don't need users' IDs.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A fake video shows a mayor announcing a fare he never set. Who must disclose that it is AI-made?",
+      ""
+     ],
+     "ch": [
+      [
+       "The deployer who publishes it",
+       "Only the viewers who share it",
+       "No one, if the video is short",
+       "The local jeepney drivers' group"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Article 50(4) puts the deepfake disclosure duty on the deployer who publishes it.",
+      ""
+     ],
+     "pk": [
+      "B) Viewers aren't the deployer. · C) Length doesn't remove the duty. · D) Drivers didn't publish the video.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "An AI drafts a public health notice, and a nurse edits it and signs off as responsible. Does it need an AI label under Art. 50(4)?",
+      ""
+     ],
+     "ch": [
+      [
+       "Yes, every text an AI touched needs one",
+       "Yes, health topics are banned and need one",
+       "No, because health notices are fully exempt",
+       "No, a nurse checked it and took charge"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Human review plus editorial responsibility removes the label duty for AI-generated public-interest text.",
+      ""
+     ],
+     "pk": [
+      "A) Review plus responsibility removes the label. · B) Health topics aren't banned. · C) The topic alone isn't an exemption.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>Would a small 'AI-made' label stop a fake jeepney-fare video from spreading in group chats? What else would help?</li><li>Should Philippine law require chatbots to say they are AI? Who should enforce it?</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, explain what Article 50 asks of chatbots and deepfakes, and give one made-up local example of each.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I said chatbots must disclose that they are AI",
+      "I said the deployer must disclose deepfakes it publishes",
+      "each example is made up and local",
+      "I mentioned one exception (obvious, artistic, or human-edited text)"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Labels and hidden marks",
+     "t": [
+      "<p>Two tools work together. A visible label tells people. A machine-readable mark, like a watermark or data hidden in the file, lets software spot AI content even after it is shared. Neither is perfect: marks can be stripped and labels ignored, which is why media literacy still matters.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A provider sells an AI image generator in the EU. What does Article 50(2) require of the provider?",
+       ""
+      ],
+      "ch": [
+       [
+        "Ban every image that shows a person",
+        "Ask each user to sign a paper form",
+        "Mark each output as AI-made",
+        "Post each image on a public website"
+       ],
+       []
+      ],
+      "a": 2,
+      "why": [
+       "Providers must mark outputs in a machine-readable format so they can be detected as AI-made.",
+       ""
+      ],
+      "pk": [
+       "A) Images of people aren't banned. · B) No signed form is required. · D) Posting images isn't the duty.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Design an 'AI-made' label for a phone screen in English and Filipino. Sketch where it would sit on a video, a chat window and a poster, and write one sentence on why each spot works on a small screen.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My label is in English and Filipino",
+       "I showed where it sits on a video, a chat window and a poster",
+       "each spot has one sentence on why it works on a small screen",
+       "the label is easy to read and doesn't rely on color alone"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-euact-l6",
+    "label": "Next lesson"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  },
+  {
+   "id": "cb-euact-l6",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 6,
+   "title": [
+    "General-purpose AI models (Articles 51 to 55)",
+    ""
+   ],
+   "min": "9",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>explain what a general-purpose AI model is</li><li>name the four duties every model provider has under Article 53</li><li>explain systemic risk and the extra duties in Article 55</li><li>say who carries the duties when an app is built on a model</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "📌",
+     "h": "The engines behind the apps",
+     "t": [
+      "<p>A general-purpose AI model is a large model, trained on huge amounts of data, that can do many different tasks, like writing, translating or coding (Art. 3(63)). Many chatbots and apps you use are built on top of one. The Act gives these models their own rules in Articles 51 to 55, and those rules have applied since 2 August 2025.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔎",
+     "h": "Meet Lindqvara-9 (made up)",
+     "t": [
+      "<p>Lindqvara (made up), a European lab, releases Lindqvara-9, a general-purpose model. A Filipino startup builds a Tagalog homework helper on top of it. Under Article 53, Lindqvara must keep technical documentation for regulators, give app builders the information they need to use the model properly, have a policy to respect EU copyright law, and publish a summary of its training content.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📖",
+     "h": "Copyright and training data",
+     "t": [
+      "<p>Why copyright? Models learn from books, news, songs and art made by people. Article 53(1)(c) requires a policy to follow EU copyright law, including respecting creators who opt out of text and data mining. Article 53(1)(d) requires a 'sufficiently detailed summary' of the training content, using a template from the EU's AI Office. A Pangasinan songwriter could read it to look for her songs.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📊",
+     "h": "Systemic risk",
+     "t": [
+      "<p>Some models are so capable that they could cause wide harm, called systemic risk. A model is presumed to have it when its training used more than 10²⁵ floating-point operations, a huge amount of computing (Art. 51(2)). Its provider must also evaluate the model, including adversarial testing, reduce those risks, report serious incidents to the AI Office and keep strong cybersecurity (Art. 55).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔨",
+     "h": "Codes, open source and fines",
+     "t": [
+      "<p>Providers can show they comply by following the EU's General-Purpose AI Code of Practice (Art. 56). Free and open-source models get lighter duties, but the copyright and training-summary duties remain, and systemic-risk models get no break. The Commission can fine model providers up to EUR 15 million or 3% of worldwide turnover (Art. 101), and those fines have applied since 2 August 2026.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "Which is a general-purpose AI model?",
+      ""
+     ],
+     "ch": [
+      [
+       "A calculator app that can only add up numbers",
+       "A thermostat that turns fans on and off",
+       "A system that writes, codes and translates",
+       "A spam filter for one school's email"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "A general-purpose model can do many different tasks (Art. 3(63)).",
+      ""
+     ],
+     "pk": [
+      "A) It does only one kind of task. · B) It switches a fan, nothing else. · D) It sorts one type of email.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which duty does Article 53 place on every general-purpose model provider?",
+      ""
+     ],
+     "ch": [
+      [
+       "Get a license from each EU country",
+       "Delete the model after one year",
+       "Share its source code with all users",
+       "Publish a training-content summary"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "Article 53(1)(d) requires a public summary of the content used for training.",
+      ""
+     ],
+     "pk": [
+      "A) No license from each country is needed. · B) There is no one-year deletion rule. · C) Source code isn't required to be shared.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "When is a model presumed to have systemic risk?",
+      ""
+     ],
+     "ch": [
+      [
+       "Training compute above 10²⁵ FLOPs",
+       "It has more than 1,000 users each day",
+       "It was built outside the EU",
+       "It can answer in two languages"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Article 51(2) sets the presumption at more than 10²⁵ floating-point operations of training compute.",
+      ""
+     ],
+     "pk": [
+      "B) User numbers aren't the test. · C) Where it was built isn't the test. · D) The number of languages isn't the test.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>Should a Pangasinan songwriter be able to stop AI companies from training on her songs? What would that cost the companies, and what would it protect?</li><li>A Filipino startup builds on Lindqvara-9. If the app gives wrong homework answers, who should be responsible: the model maker or the app maker?</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, explain what a general-purpose AI model is and describe two duties its provider has under Article 53.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I explained a general-purpose model in plain words",
+      "I named two Article 53 duties correctly",
+      "I explained why copyright matters for training data",
+      "I said what extra duties systemic-risk models carry, or when a model has systemic risk"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Downstream builders",
+     "t": [
+      "<p>A company that builds an app on a general-purpose model becomes the provider of its own AI system. If that app is used for a High-risk purpose, like grading exams, the app maker carries the High-risk duties. That is why Article 53(1)(b) makes model makers share documentation with the builders downstream.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A Filipino startup builds an exam-grading app on Lindqvara-9 and sells it to EU schools. Who carries the High-risk duties for the grading app?",
+       ""
+      ],
+      "ch": [
+       [
+        "Only Lindqvara, the model's maker",
+        "The startup, as app provider",
+        "The EU schools that buy the app",
+        "No one, because models are exempt"
+       ],
+       []
+      ],
+      "a": 1,
+      "why": [
+       "The startup places the grading system on the market under its name, so it is the provider of a High-risk system.",
+       ""
+      ],
+      "pk": [
+       "A) The model maker has model duties, not the app's. · C) The schools use the app; they are deployers. · D) Building on a model doesn't remove duties.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Draw a stack: model at the bottom, app in the middle, users on top. Beside each layer, write who is responsible for what, using Lindqvara-9 and the Tagalog homework helper.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My stack has three layers: model, app, users",
+       "each layer says who is responsible for what",
+       "I used Lindqvara-9 and the Tagalog homework helper",
+       "I showed that the app maker carries the duties for its own app"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-euact-l7",
+    "label": "Next lesson"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  },
+  {
+   "id": "cb-euact-l7",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 7,
+   "title": [
+    "Who does what: roles, AI literacy and rights checks",
+    ""
+   ],
+   "min": "9",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>tell a provider, deployer, importer and distributor apart</li><li>follow a made-up AI tool through its supply chain</li><li>explain AI literacy under Article 4, as amended in 2026</li><li>say who must do a fundamental rights impact assessment (Article 27)</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "👥",
+     "h": "Four roles",
+     "t": [
+      "<p>The Act gives different duties to different roles (Art. 3). The provider develops the AI and puts its name on it. The deployer uses it professionally, like a school or a company. The importer, based in the EU, brings in AI made by a company outside the EU. The distributor sells or passes it along in the supply chain, like a reseller.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔎",
+     "h": "MasidQuiz's supply chain",
+     "t": [
+      "<p>Follow MasidQuiz (made up). A Philippine developer builds it: provider. A Belgian company brings it into the EU: importer. An online reseller lists it: distributor. A Spanish high school uses it for tests: deployer. The importer checks documents and markings (Art. 23), the distributor checks the CE marking (Art. 24), and the school follows instructions and assigns trained people to oversee it (Art. 26).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "👥",
+     "h": "AI literacy (Article 4)",
+     "t": [
+      "<p>Article 4 is about AI literacy: people who run or use AI for an organization should understand it well enough to use it wisely. It has applied since 2 February 2025. The 2026 Digital Omnibus amendment softened the wording: providers and deployers must now 'take measures to support' their staff's AI literacy, while EU countries and the Commission help promote it.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "👥",
+     "h": "A rights check before use (Article 27)",
+     "t": [
+      "<p>Before using a High-risk AI from Annex III, some deployers must do a fundamental rights impact assessment (FRIA, Art. 27). This covers public bodies, private groups providing public services, and users of credit scoring or life and health insurance pricing. They describe the use, who is affected, the risks of harm, human oversight and what happens if harm occurs.</p><p><strong>Plain meaning:</strong> before switching it on, check whose rights could be hurt.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "💡",
+     "h": "Back to Red Arrow",
+     "t": [
+      "<p>Red Arrow isn't under the Act, but the roles still help us think. Mariano's team builds Ask Mar and the school would use it, so they would be both provider and deployer. This project's teacher training on AI is like Article 4 AI literacy. The privacy reviews required before students use Ask Mar work a bit like a FRIA, alongside the privacy impact assessment RA 10173 expects.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "A Spanish school uses MasidQuiz during tests. What is the school's role?",
+      ""
+     ],
+     "ch": [
+      [
+       "Provider",
+       "Importer",
+       "Distributor",
+       "Deployer"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "A deployer uses an AI system under its authority in its professional work (Art. 3(4)).",
+      ""
+     ],
+     "pk": [
+      "A) The school didn't build it. · B) The school didn't bring it into the EU. · C) The school doesn't resell it.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which article covers AI literacy?",
+      ""
+     ],
+     "ch": [
+      [
+       "Article 27",
+       "Article 50",
+       "Article 4",
+       "Article 53"
+      ],
+      []
+     ],
+     "a": 2,
+     "why": [
+      "Article 4 covers AI literacy. Article 27 is the rights check, Article 50 transparency and Article 53 model duties.",
+      ""
+     ],
+     "pk": [
+      "A) Article 27 is the rights check. · B) Article 50 is transparency. · D) Article 53 is model duties.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Who must do a fundamental rights impact assessment before using High-risk AI?",
+      ""
+     ],
+     "ch": [
+      [
+       "Every student who uses an AI app",
+       "Some deployers, like public bodies",
+       "Only providers of general-purpose models",
+       "Distributors selling AI in online stores"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Article 27 places the FRIA on certain deployers, such as public bodies and private groups providing public services.",
+      ""
+     ],
+     "pk": [
+      "A) Students aren't deployers. · C) Model providers aren't the ones named in Article 27. · D) Distributors sell AI; they don't deploy it.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>At Red Arrow, who should be trained before using an AI tool: teachers, students, or both? What should the training cover?</li><li>MasidQuiz flags a student unfairly. Which role should fix the cause, and which should fix the student's grade?</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, name the four roles with an example from MasidQuiz's supply chain, and say what a FRIA checks.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I named all four roles correctly",
+      "each role has an example from the supply chain",
+      "I said what a FRIA checks (use, people affected, risks, oversight, response)",
+      "I linked AI literacy or the FRIA to Red Arrow"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Roles can change",
+     "t": [
+      "<p>Under Article 25, a deployer, importer or distributor becomes a provider if it puts its own name on a High-risk system, makes a substantial change to it, or changes its purpose so it becomes High-risk. A school that rebranded MasidQuiz as its own app would take on the provider's duties.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A Belgian company brings a Philippine-made AI into the EU under the Philippine maker's name. What is the Belgian company?",
+       ""
+      ],
+      "ch": [
+       [
+        "The importer",
+        "The provider",
+        "The deployer",
+        "The end user"
+       ],
+       []
+      ],
+      "a": 0,
+      "why": [
+       "An importer is based in the EU and places on the market AI bearing the name of a company outside the EU (Art. 3(6)).",
+       ""
+      ],
+      "pk": [
+       "B) The provider is the maker whose name is on it. · C) It brought the AI in; it doesn't use it. · D) An end user is outside the supply chain.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Draw MasidQuiz's supply chain as four boxes with arrows. Under each box, write the role, one duty and the article number. Then add a fifth box for the students and write one right they should have.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My supply chain has four boxes with arrows",
+       "each box names the role, one duty and its article number",
+       "the flow runs from the provider to the school that uses it",
+       "my fifth box names one right students should have"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "lesson.html?id=cb-euact-l8",
+    "label": "Next lesson"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  },
+  {
+   "id": "cb-euact-l8",
+   "m": "cb",
+   "course": "cb-euact",
+   "n": 8,
+   "title": [
+    "Enforcement, fines, timeline and careers",
+    ""
+   ],
+   "min": "10",
+   "csta": [
+    "3A-IC-24",
+    "3A-IC-29",
+    "3A-IC-30",
+    "3B-IC-25",
+    "3B-IC-28"
+   ],
+   "ai4k12": "Big Idea 5 (Societal Impact)",
+   "notes": [
+    [
+     "<p><strong>By the end of this lesson you can:</strong></p><ul><li>explain who enforces the Act and what they can do</li><li>name the three fine tiers in Article 99</li><li>read the Act's timeline as it stands in December 2026</li><li>link the Act to ISO/IEC 42001 and the NIST AI RMF, and name GRC careers</li></ul>",
+     ""
+    ]
+   ],
+   "steps": [
+    {
+     "icon": "👥",
+     "h": "Who enforces it",
+     "t": [
+      "<p>Each EU country names market surveillance authorities to check AI and enforce the Act. The European Commission's AI Office supervises general-purpose AI models, and an AI Board of national representatives keeps the rules consistent. Authorities can demand documents, order fixes, pull products off the market and fine companies. People can also complain to an authority if they think the Act was broken (Art. 85).</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🔨",
+     "h": "Fines in three tiers",
+     "t": [
+      "<p>Article 99 sets maximum fines, whichever amount is higher:</p><p>Banned practices: up to EUR 35 million or 7% of worldwide annual turnover.</p><p>Most other duties, including Article 50: up to EUR 15 million or 3%.</p><p>Wrong or misleading information to authorities: up to EUR 7.5 million or 1%.</p><p>For smaller firms, it's whichever is lower.</p><p><strong>Plain meaning:</strong> turnover means a company's total yearly sales.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "📅",
+     "h": "The timeline",
+     "t": [
+      "<p>The Act switches on in stages. The 2026 Digital Omnibus amendment, Regulation (EU) 2026/1744, has been in force since 27 July 2026. It moved the High-risk dates later and added new bans. These are the dates as they stand in December 2026. Laws can change again, so treat this list as a snapshot and check the date at the top before you rely on it.</p><ul><li>1 August 2024: the Act enters into force</li><li>2 February 2025: bans (Art. 5) and AI literacy (Art. 4) apply</li><li>2 August 2025: rules for general-purpose AI models apply</li><li>2 August 2026: most rules apply, including Art. 50 transparency, and enforcement starts</li><li>2 December 2026: new bans on 'nudifier' and child abuse AI apply</li><li>2 August 2027: models already on the market before 2 August 2025 must comply</li><li>2 December 2027: High-risk rules for Annex III uses (education, jobs, credit) apply</li><li>2 August 2028: High-risk rules for AI inside regulated products (Annex I) apply</li></ul>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎓",
+     "h": "Law, standard, framework",
+     "t": [
+      "<p>The EU AI Act is a binding law. ISO/IEC 42001 (Course 3) is a voluntary, certifiable management-system standard. The NIST AI Risk Management Framework (Course 2) is voluntary US guidance built on Govern, Map, Measure and Manage. They fit together: a company might use NIST to find risks and ISO/IEC 42001 to run its AI program. A certificate alone doesn't prove the Act is followed.</p>",
+      ""
+     ]
+    },
+    {
+     "icon": "🎓",
+     "h": "Careers in AI governance",
+     "t": [
+      "<p>Every rule in this course needs people to apply it: AI governance analysts, privacy officers, auditors, risk managers and compliance engineers. Mariano Serquina, who works in GRC (governance, risk and compliance), does this kind of work. Philippine BPO and tech firms with EU clients need these skills too. A path can start in IT, law, business or data, with certifications later.</p>",
+      ""
+     ]
+    }
+   ],
+   "qs": [
+    {
+     "q": [
+      "What is the highest fine for a banned practice?",
+      ""
+     ],
+     "ch": [
+      [
+       "EUR 35 million or 7% of turnover",
+       "EUR 15 million or 3% of turnover",
+       "EUR 7.5 million or 1% of turnover",
+       "EUR 35,000 or 1% of turnover"
+      ],
+      []
+     ],
+     "a": 0,
+     "why": [
+      "Article 99(3) sets up to EUR 35 million or 7% of worldwide annual turnover, whichever is higher.",
+      ""
+     ],
+     "pk": [
+      "B) That is the tier for most other duties. · C) That tier is for misleading information. · D) The Act has no such fine.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "A company gives misleading information to an authority. Which fine tier applies?",
+      ""
+     ],
+     "ch": [
+      [
+       "Up to EUR 35 million or 7%",
+       "Up to EUR 7.5 million or 1%",
+       "Up to EUR 15 million or 3%",
+       "No fine, only a warning letter"
+      ],
+      []
+     ],
+     "a": 1,
+     "why": [
+      "Article 99(5) covers incorrect, incomplete or misleading information.",
+      ""
+     ],
+     "pk": [
+      "A) That tier is for banned practices. · C) That tier covers most operator duties. · D) Warnings are possible, but fines exist too.",
+      ""
+     ]
+    },
+    {
+     "q": [
+      "Which pair is correct?",
+      ""
+     ],
+     "ch": [
+      [
+       "ISO/IEC 42001: a binding EU law",
+       "NIST AI RMF: a certifiable standard",
+       "EU AI Act: voluntary US guidance",
+       "EU AI Act: a binding law"
+      ],
+      []
+     ],
+     "a": 3,
+     "why": [
+      "The Act is binding EU law. ISO/IEC 42001 is a voluntary standard and the NIST AI RMF is voluntary guidance.",
+      ""
+     ],
+     "pk": [
+      "A) ISO/IEC 42001 is a voluntary standard. · B) NIST gives no certificate. · C) The Act is binding EU law.",
+      ""
+     ]
+    }
+   ],
+   "written": {
+    "p": [
+     "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>Is a 7% fine fair for a giant company and a small startup alike? Why do you think the EU lowered the cap for smaller firms?</li><li>The EU delayed its High-risk rules by over a year. Is the delay a smart fix or a weakness? Use the timeline.</li></ol><p><strong>Write:</strong> In 3 to 5 sentences, explain how the Act is enforced, describe one fine tier, and say how the Act connects to the NIST AI RMF or ISO/IEC 42001.</p>",
+     ""
+    ],
+    "ck": [
+     [
+      "I named who enforces the Act (national authorities or the AI Office)",
+      "I described one fine tier with the right amount and percentage",
+      "I said the Act is binding while NIST and ISO/IEC 42001 are voluntary",
+      "I gave one way they work together"
+     ],
+     []
+    ]
+   },
+   "deeper": {
+    "concept": {
+     "h": "Why the delay?",
+     "t": [
+      "<p>The 2026 amendment says the High-risk deadlines moved because technical standards and national authorities weren't ready, making compliance heavier than expected. Supporters say this avoids confusion; critics say people stay less protected for longer. The bans stayed in place, and the transparency rules still started on 2 August 2026.</p>",
+      ""
+     ]
+    },
+    "qs": [
+     {
+      "q": [
+       "A school-placement AI is first used in the EU in January 2028. Which timeline date set when its High-risk duties began?",
+       ""
+      ],
+      "ch": [
+       [
+        "2 August 2026",
+        "2 August 2028",
+        "2 December 2027",
+        "2 February 2025"
+       ],
+       []
+      ],
+      "a": 2,
+      "why": [
+       "School placement is an Annex III use, and Annex III High-risk rules apply from 2 December 2027.",
+       ""
+      ],
+      "pk": [
+       "A) That was the old Annex III date. · B) That date is for AI in products (Annex I). · D) That is when the bans began.",
+       ""
+      ]
+     }
+    ],
+    "hands": {
+     "h": "(paper)",
+     "t": [
+      "<p>Copy the timeline as a vertical list. Beside each date, write how old you were or will be. Then play the sim 'Sort the AI' again and, for each tool you sorted, write the date its rule starts.</p>",
+      ""
+     ],
+     "ck": [
+      [
+       "My timeline is a vertical list in date order",
+       "each date has my age then or later",
+       "I played 'Sort the AI' again",
+       "each tool I sorted has the date its rule starts"
+      ],
+      []
+     ]
+    }
+   },
+   "safety": null,
+   "teacher": true,
+   "next": {
+    "href": "sim.html?id=cb-euact-sim",
+    "label": "Try the sim"
+   },
+   "of": 8,
+   "path": {
+    "label": "AI rules",
+    "n": 1,
+    "of": 3,
+    "first": {
+     "id": "cb-euact",
+     "title": "The EU AI Act",
+     "href": "learn.html?course=college-bridge#cb-euact"
+    },
+    "next": {
+     "id": "cb-nist",
+     "n": 2,
+     "title": "NIST AI Risk Management Framework",
+     "built": true,
+     "href": "lesson.html?id=cb-nist-l1"
+    }
+   }
+  }
+ ],
+ "unit": {
+  "id": "cb-euact-unit",
+  "m": "cb",
+  "course": "cb-euact",
+  "title": [
+   "The EU AI Act: unit test (10 questions)",
+   ""
+  ],
+  "pass": 8,
+  "intro": [
+   "<p>Pass with 8 of 10. This course is not affiliated with or endorsed by the European Union, and it is not legal advice.</p>",
+   ""
+  ],
+  "qs": [
+   {
+    "q": [
+     "Why can the EU AI Act matter to a BPO in Pangasinan?",
+     ""
+    ],
+    "ch": [
+     [
+      "It replaced RA 10173 in 2024",
+      "The Philippines adopted it as national law",
+      "Its EU clients' AI is covered",
+      "Every BPO must register in Brussels"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "The Act reaches AI offered in the EU or whose output is used there (Art. 2).<br><span class='deep-pk'>Why not the others: A) RA 10173 is still Philippine law. · B) The Philippines has not adopted it. · D) There is no such rule.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 1
+   },
+   {
+    "q": [
+     "An AI that ranks job applicants sits on which level?",
+     ""
+    ],
+    "ch": [
+     [
+      "High-risk",
+      "Minimal",
+      "Banned",
+      "Must tell users"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "Recruitment and candidate ranking are listed in Annex III, point 4.<br><span class='deep-pk'>Why not the others: B) It can change a person's life, so it isn't Minimal. · C) It is allowed with strict duties. · D) Disclosure alone isn't enough for hiring tools.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 2
+   },
+   {
+    "q": [
+     "Which practice is banned under Article 5?",
+     ""
+    ],
+    "ch": [
+     [
+      "A chatbot that says it is AI",
+      "A spam filter for school email",
+      "A tool turning scores into a sheet",
+      "AI that reads moods in class"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "Inferring emotions in education institutions is banned, except for medical or safety reasons (Art. 5(1)(f)).<br><span class='deep-pk'>Why not the others: A) That is the Article 50 duty, not a ban. · B) A spam filter is Minimal. · C) A narrow procedural task may even escape High-risk.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 3
+   },
+   {
+    "q": [
+     "Which duty lets a teacher overrule MasidQuiz's cheating flag?",
+     ""
+    ],
+    "ch": [
+     [
+      "Data governance",
+      "Human oversight",
+      "Record-keeping",
+      "Technical documentation"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "Article 14 requires that a person can check, overrule or stop a High-risk system.<br><span class='deep-pk'>Why not the others: A) Article 10 is about data quality. · C) Article 12 is about logs. · D) Article 11 is the written description for regulators.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   },
+   {
+    "q": [
+     "A news page posts a realistic AI video of a mayor saying words he never said. Which article requires a disclosure?",
+     ""
+    ],
+    "ch": [
+     [
+      "Article 50",
+      "Article 27",
+      "Article 6",
+      "Article 99"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "Article 50(4) requires deployers to disclose deepfakes they publish.<br><span class='deep-pk'>Why not the others: B) Article 27 is the rights check for High-risk AI. · C) Article 6 classifies High-risk AI. · D) Article 99 sets fines.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 5
+   },
+   {
+    "q": [
+     "What must every general-purpose model provider have about copyright?",
+     ""
+    ],
+    "ch": [
+     [
+      "A license for every song online",
+      "No duty, since copyright isn't covered",
+      "Written permission from each EU country",
+      "A policy to respect EU copyright"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "Article 53(1)(c) requires a policy to comply with EU copyright law.<br><span class='deep-pk'>Why not the others: A) No license for every work is required. · B) Copyright is covered in Article 53. · C) Permission from countries isn't the rule.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 6
+   },
+   {
+    "q": [
+     "A company resells an AI tool in its online store without changing it. What is its role?",
+     ""
+    ],
+    "ch": [
+     [
+      "An authorised representative",
+      "The distributor",
+      "The deployer",
+      "The provider"
+     ],
+     []
+    ],
+    "a": 1,
+    "why": [
+     "A distributor makes AI available in the supply chain without being the provider or importer (Art. 3(7)).<br><span class='deep-pk'>Why not the others: A) An authorised representative acts for a non-EU provider under a written mandate. · C) A deployer uses the AI. · D) The provider develops it and puts its name on it.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 7
+   },
+   {
+    "q": [
+     "Which breach can bring the highest fine tier, up to EUR 35 million or 7%?",
+     ""
+    ],
+    "ch": [
+     [
+      "Late paperwork",
+      "Misleading info to authorities",
+      "Banned practices",
+      "Missing chatbot labels"
+     ],
+     []
+    ],
+    "a": 2,
+    "why": [
+     "Article 99(3) sets the top tier for Article 5 banned practices.<br><span class='deep-pk'>Why not the others: A) Paperwork breaches fall in lower tiers. · B) That tier is up to EUR 7.5 million or 1%. · D) Article 50 breaches are up to EUR 15 million or 3%.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 8
+   },
+   {
+    "q": [
+     "After the 2026 Digital Omnibus amendment, when do the Annex III High-risk rules apply?",
+     ""
+    ],
+    "ch": [
+     [
+      "2 December 2027",
+      "2 August 2026",
+      "2 February 2025",
+      "2 August 2028"
+     ],
+     []
+    ],
+    "a": 0,
+    "why": [
+     "Regulation (EU) 2026/1744 moved them from 2 August 2026 to 2 December 2027.<br><span class='deep-pk'>Why not the others: B) That was the original date, before the delay. · C) That is when the bans began. · D) That date is for AI inside regulated products (Annex I).</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 8
+   },
+   {
+    "q": [
+     "Which school AI is High-risk under Annex III, point 3?",
+     ""
+    ],
+    "ch": [
+     [
+      "A spell checker in a notes app",
+      "A chatbot sharing the bell schedule",
+      "A tool shrinking photo files",
+      "An app grading final exams"
+     ],
+     []
+    ],
+    "a": 3,
+    "why": [
+     "Evaluating learning outcomes is a listed school use.<br><span class='deep-pk'>Why not the others: A) Spell checking doesn't judge students. · B) A schedule chatbot only has to say it is AI. · C) Shrinking photos affects no one's path.</span>",
+     ""
+    ],
+    "pk": [
+     "",
+     ""
+    ],
+    "l": 4
+   }
+  ],
+  "path": {
+   "label": "AI rules",
+   "n": 1,
+   "of": 3,
+   "first": {
+    "id": "cb-euact",
+    "title": "The EU AI Act",
+    "href": "learn.html?course=college-bridge#cb-euact"
+   },
+   "next": {
+    "id": "cb-nist",
+    "n": 2,
+    "title": "NIST AI Risk Management Framework",
+    "built": true,
+    "href": "lesson.html?id=cb-nist-l1"
+   }
+  }
+ },
+ "sim": {
+  "title": "Sort the AI",
+  "title_fil": "Isaayos ang AI",
+  "badge": "AI Sorter",
+  "badge_fil": "AI Sorter",
+  "bridge": true,
+  "format": "slot",
+  "course": "cb-euact",
+  "after": "You sorted AI the way the EU AI Act does (Banned, High-risk, Must tell users, Minimal), picked the duty each level brings, tried it on Ask Mar and used it on a new case.",
+  "path": {
+   "n": 1,
+   "label": "AI rules",
+   "of": 3,
+   "first": {
+    "id": "cb-euact",
+    "title": "The EU AI Act",
+    "href": "learn.html?course=college-bridge#cb-euact"
+   }
+  },
+  "ui": {
+   "kind": "lab-panel",
+   "tapOnly": true,
+   "panels": [
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "About the Act",
+       "The EU AI Act is a law of the European Union. It is not a law in the Philippines, and this is not legal advice. Here we sort AI the way the Act does, as if each case were used in the EU."
+      ],
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    }
+   ]
+  },
+  "defaultIds": [
+   "S1a",
+   "S2a",
+   "S3a",
+   "S4a",
+   "S5a",
+   "S6a",
+   "S7a",
+   "S8a",
+   "X1"
+  ],
+  "mixSlots": [
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ],
+  "pool": [
+   {
+    "id": "S1a",
+    "q": "SORT round. A made-up barangay plans IskorBayan, an AI that gives each resident a 'good neighbor' score from their posts and chats, then uses the score to decide who gets rice aid. Which level fits?",
+    "q_fil": "Round ng SORT. Plano ng isang gawa-gawang barangay ang IskorBayan, isang AI na nagbibigay sa bawat residente ng iskor na 'mabuting kapitbahay' mula sa posts at chats nila, saka ginagamit ang iskor para magpasya kung sino ang makakakuha ng ayudang bigas. Aling level ang bagay?",
+    "hints": [
+     "Ask what the score is used for. Losing help because of how you post is a warning sign."
+    ],
+    "hints_fil": [
+     "Itanong kung para saan ang iskor. Babala ang mawalan ng tulong dahil sa paraan mo ng pag-post."
+    ],
+    "choices": [
+     "Banned: scoring people's social behavior to decide who gets help is not allowed (Art. 5)",
+     "High-risk: allowed as long as a barangay official checks each score before any rice aid is given out (Annex III)",
+     "Must tell users: fine if residents are told the score comes from AI",
+     "Minimal: posts are public, so no rules apply"
+    ],
+    "choices_fil": [
+     "Bawal: hindi puwede ang pag-iskor sa ugali ng tao para magpasya kung sino ang tutulungan (Art. 5)",
+     "Mataas na risk: puwede basta may opisyal ng barangay na susuri sa bawat iskor bago ibigay ang ayudang bigas (Annex III)",
+     "Dapat ipaalam na AI: ayos kung sasabihin sa residente na galing sa AI ang iskor",
+     "Mababang risk: publiko ang posts, kaya walang patakaran"
+    ],
+    "a": 0,
+    "explain": "Art. 5 bans social scoring that leads to unfair treatment, like losing aid because of your posts.",
+    "explain_fil": "Ipinagbabawal ng Art. 5 ang social scoring na humahantong sa hindi patas na trato, tulad ng pagkawala ng ayuda dahil sa posts mo.",
+    "why": [
+     "",
+     "A human check doesn't fix a banned use. Social scoring that leads to unfair treatment is on the Art. 5 list.",
+     "Telling people doesn't make a banned use allowed. Art. 50 is for limited-risk AI, not this.",
+     "Public posts can still be misused. Scoring people's behavior to decide aid is banned under Art. 5."
+    ],
+    "why_fil": [
+     "",
+     "Hindi naaayos ng pagsusuri ng tao ang bawal na gamit. Nasa listahan ng Art. 5 ang social scoring na humahantong sa hindi patas na trato.",
+     "Hindi nagiging puwede ang bawal na gamit dahil lang sinabi ito. Para sa limited-risk na AI ang Art. 50, hindi para dito.",
+     "Puwede pa ring abusuhin ang publikong posts. Bawal sa ilalim ng Art. 5 ang pag-iskor sa ugali para magpasya sa ayuda."
+    ],
+    "slot": "S1",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "About the Act",
+       "The EU AI Act is a law of the European Union. It is not a law in the Philippines, and this is not legal advice. Here we sort AI the way the Act does, as if each case were used in the EU."
+      ],
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "gate": "S1",
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S1b",
+    "q": "SORT round. A made-up school buys MukhaBasa, a classroom camera AI that reads students' faces to guess if they are bored or upset, and sends a 'mood report' to teachers. Which level fits?",
+    "q_fil": "Round ng SORT. Bumili ang isang gawa-gawang paaralan ng MukhaBasa, isang AI na camera sa classroom na binabasa ang mukha ng estudyante para hulaan kung bored o malungkot sila, at nagpapadala ng 'mood report' sa titser. Aling level ang bagay?",
+    "hints": [
+     "The Act has a short list of uses that are not allowed at all. One is about reading emotions in certain places."
+    ],
+    "hints_fil": [
+     "May maikling listahan ang Act ng mga gamit na hindi talaga puwede. Ang isa ay tungkol sa pagbasa ng damdamin sa ilang lugar."
+    ],
+    "choices": [
+     "Banned: AI that reads emotions in schools is not allowed, except for medical or safety reasons (Art. 5)",
+     "High-risk: allowed if the school keeps the camera's mood reports private and a counselor reads every single one of them",
+     "Must tell users: fine if a sign says the camera uses AI (Art. 50)",
+     "Minimal: it only helps teachers notice moods"
+    ],
+    "choices_fil": [
+     "Bawal: hindi puwede ang AI na nagbabasa ng damdamin sa paaralan, maliban sa dahilang medikal o pangkaligtasan (Art. 5)",
+     "Mataas na risk: puwede kung pribado ang mood reports ng camera at isang counselor ang nagbabasa ng bawat isa sa mga ito",
+     "Dapat ipaalam na AI: ayos kung may karatulang AI ang camera (Art. 50)",
+     "Mababang risk: tumutulong lang ito sa titser"
+    ],
+    "a": 0,
+    "explain": "Art. 5 bans emotion-reading AI at school and work, except for medical or safety reasons. Feelings are better shared with a trusted person.",
+    "explain_fil": "Bawal ng Art. 5 ang AI na nagbabasa ng damdamin sa paaralan at trabaho, maliban sa dahilang medikal o pangkaligtasan. Mas mabuting ibahagi ang damdamin sa taong pinagkakatiwalaan.",
+    "why": [
+     "",
+     "Privacy steps don't fix a banned use. Reading emotions in schools is on the Art. 5 list.",
+     "A sign doesn't make it allowed. Art. 5 bans emotion recognition at school, told or not.",
+     "Guessing moods from faces is often wrong and can hurt students. Art. 5 bans it in schools."
+    ],
+    "why_fil": [
+     "",
+     "Hindi naaayos ng hakbang sa privacy ang bawal na gamit. Nasa listahan ng Art. 5 ang pagbasa ng damdamin sa paaralan.",
+     "Hindi ito nagiging puwede dahil sa karatula. Bawal ng Art. 5 ang emotion recognition sa paaralan, sinabi man o hindi.",
+     "Madalas mali ang paghula ng damdamin mula sa mukha at puwedeng makasakit sa estudyante. Bawal ito sa paaralan ayon sa Art. 5."
+    ],
+    "note": [
+     "If you or a friend are going through something hard, tell a trusted adult like a parent, teacher or the guidance counselor. You can also tap 'Need help? / Kailangan ng tulong?'",
+     "Kung ikaw o ang isang kaibigan mo ay nahihirapan, sabihin ito sa pinagkakatiwalaang nakatatanda, tulad ng magulang, titser o guidance counselor. Puwede mo ring i-tap ang 'Need help? / Kailangan ng tulong?'"
+    ],
+    "slot": "S1",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "About the Act",
+       "The EU AI Act is a law of the European Union. It is not a law in the Philippines, and this is not legal advice. Here we sort AI the way the Act does, as if each case were used in the EU."
+      ],
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "gate": "S1",
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S2a",
+    "q": "A made-up college uses PasokSuri, an AI that scores entrance essays and decides who is admitted. Which level fits?",
+    "q_fil": "Gumagamit ang isang gawa-gawang kolehiyo ng PasokSuri, isang AI na nagmamarka ng entrance essay at nagpapasya kung sino ang tatanggapin. Aling level ang bagay?",
+    "hints": [
+     "Allowed, but it shapes someone's future. Look for the list of uses that need extra care."
+    ],
+    "hints_fil": [
+     "Puwede, pero hinuhubog nito ang kinabukasan ng tao. Hanapin ang listahan ng mga gamit na kailangan ng dagdag na ingat."
+    ],
+    "choices": [
+     "Banned: AI may never be used to judge students or their written work in any way (Art. 5)",
+     "High-risk: deciding who gets into a school is on the Annex III list",
+     "Must tell users: applicants just need a note that says their essays were scored by an AI tool before the results come out",
+     "Minimal: it only reads essays, like a spell checker"
+    ],
+    "choices_fil": [
+     "Bawal: hindi kailanman puwedeng gamitin ang AI para husgahan ang estudyante o ang isinulat nila (Art. 5)",
+     "Mataas na risk: nasa listahan ng Annex III ang pagpapasya kung sino ang papasok",
+     "Dapat ipaalam na AI: kailangan lang ng mga aplikante ng paalala na AI ang nagmarka sa essay nila bago lumabas ang resulta ng pagsusulit",
+     "Mababang risk: nagbabasa lang ito ng essay, parang spell checker"
+    ],
+    "a": 1,
+    "explain": "Annex III, point 3 lists AI that decides admission. It is allowed, but with strict duties like human oversight.",
+    "explain_fil": "Nakalista sa Annex III, point 3 ang AI na nagpapasya sa pagtanggap. Puwede ito, pero may mahigpit na tungkulin tulad ng human oversight.",
+    "why": [
+     "AI may help judge work, but deciding admission is high-risk, not banned. Art. 5 is a short list.",
+     "",
+     "Telling applicants is not enough. Admission decisions are high-risk, with duties like human oversight.",
+     "A spell checker suggests; this decides who gets in. That makes it high-risk (Annex III)."
+    ],
+    "why_fil": [
+     "Puwedeng tumulong ang AI sa paghusga, pero high-risk ang pagpapasya sa pagtanggap, hindi bawal. Maikling listahan ang Art. 5.",
+     "",
+     "Hindi sapat ang pagsasabi sa aplikante. High-risk ang pagpapasya sa pagtanggap, may tungkulin tulad ng human oversight.",
+     "Nagmumungkahi ang spell checker; ito ang nagpapasya kung sino ang papasok. Kaya high-risk ito (Annex III)."
+    ],
+    "slot": "S2",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S2b",
+    "q": "Imagine this is used in the EU. Dagatlaya Contact Services, the made-up call center from Lesson 1, buys an AI that reads job applications and drops the lowest-ranked ones before any person sees them. Which level fits?",
+    "q_fil": "Isipin na ginagamit ito sa EU. Bumili ang Dagatlaya Contact Services, ang gawa-gawang call center mula sa Lesson 1, ng AI na nagbabasa ng job application at tinatanggal ang pinakamababa ang ranggo bago pa makita ng sinumang tao. Aling level ang bagay?",
+    "hints": [
+     "Hiring is one of the life areas the Act lists for extra care."
+    ],
+    "hints_fil": [
+     "Isa ang pagkuha ng empleyado sa mga bahagi ng buhay na inilista ng Act para sa dagdag na ingat."
+    ],
+    "choices": [
+     "Banned: computers must never be allowed to read job applications, because only people can judge them fairly (Art. 5)",
+     "High-risk: filtering job applicants is on the Annex III list",
+     "Must tell users: telling applicants is enough",
+     "Minimal: hiring is the company's own business, so the AI needs no extra rules at all"
+    ],
+    "choices_fil": [
+     "Bawal: hindi kailanman dapat payagang magbasa ng job application ang computer, dahil tao lang ang makahuhusga nang patas (Art. 5)",
+     "Mataas na risk: nasa Annex III ang pagsala ng aplikante sa trabaho",
+     "Dapat ipaalam na AI: sapat na ang sabihan sila",
+     "Mababang risk: sariling negosyo ng kumpanya ang pagkuha ng tao, kaya walang dagdag na patakaran ang AI"
+    ],
+    "a": 1,
+    "explain": "Annex III, point 4 lists AI used to filter job applications. It needs checks for bias and human oversight.",
+    "explain_fil": "Nakalista sa Annex III, point 4 ang AI na sumasala ng job application. Kailangan nito ng pagsusuri sa bias at human oversight.",
+    "why": [
+     "AI may help with hiring, but filtering applicants is high-risk, not banned.",
+     "",
+     "Telling is good but not enough for high-risk AI; it also needs bias checks and a person who can step in.",
+     "Hiring shapes people's lives. AI that filters applicants is high-risk under Annex III, point 4."
+    ],
+    "why_fil": [
+     "Puwedeng tumulong ang AI sa pagkuha ng tao, pero high-risk ang pagsala ng aplikante, hindi bawal.",
+     "",
+     "Mabuti ang pagsasabi pero hindi sapat sa high-risk na AI; kailangan din ng pagsusuri sa bias at taong puwedeng makialam.",
+     "Hinuhubog ng trabaho ang buhay ng tao. High-risk ang AI na sumasala ng aplikante, ayon sa Annex III, point 4."
+    ],
+    "slot": "S2",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S3a",
+    "q": "SORT round. A made-up café chain adds KapeKausap, an AI chatbot on its page that answers questions about the menu and opening hours. Which level fits?",
+    "q_fil": "Round ng SORT. Nagdagdag ang isang gawa-gawang café chain ng KapeKausap, isang AI chatbot sa page nila na sumasagot ng tanong tungkol sa menu at oras ng bukas. Aling level ang bagay?",
+    "hints": [
+     "The risk here is small, but people have a right to know who, or what, they are talking to."
+    ],
+    "hints_fil": [
+     "Maliit ang risk dito, pero may karapatan ang tao na malaman kung sino, o ano, ang kausap nila."
+    ],
+    "choices": [
+     "Banned: chatbots can fool people into thinking they're human, so none are allowed (Art. 5)",
+     "High-risk: any AI that talks with the public needs a full safety review before it can launch (Annex III)",
+     "Must tell users: people must know it's an AI (Art. 50)",
+     "Minimal: menu questions are harmless, so it can act like a human staff member"
+    ],
+    "choices_fil": [
+     "Bawal: kayang lokohin ng chatbot ang tao na tao rin ito, kaya walang pinapayagan (Art. 5)",
+     "Mataas na risk: kailangan ng buong safety review ang anumang AI na nakikipag-usap sa publiko bago ito ilunsad (Annex III)",
+     "Dapat ipaalam na AI: dapat alam ng tao na AI ito (Art. 50)",
+     "Mababang risk: walang panganib ang tanong sa menu, kaya puwede itong umasta na parang tao"
+    ],
+    "a": 2,
+    "explain": "Art. 50 says people must be told they are chatting with an AI, unless it's obvious.",
+    "explain_fil": "Sabi ng Art. 50, dapat sabihan ang tao na AI ang kausap nila, maliban kung halata.",
+    "why": [
+     "Chatbots are allowed. The rule is to be honest that it's an AI (Art. 50).",
+     "Talking to the public isn't on the Annex III list. A menu chatbot is limited-risk.",
+     "",
+     "Harmless topics are fine, but pretending to be human isn't. Art. 50 says tell people it's an AI."
+    ],
+    "why_fil": [
+     "Pinapayagan ang chatbot. Ang patakaran ay maging tapat na AI ito (Art. 50).",
+     "Wala sa listahan ng Annex III ang pakikipag-usap sa publiko. Limited-risk ang chatbot ng menu.",
+     "",
+     "Ayos ang walang-panganib na paksa, pero hindi ang pagpapanggap na tao. Sabi ng Art. 50, sabihin na AI ito."
+    ],
+    "slot": "S3",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S3b",
+    "q": "A made-up Filipino app lets anyone type a few words and get a realistic AI photo. Which level fits?",
+    "q_fil": "Hinahayaan ng isang gawa-gawang Filipino app ang kahit sino na mag-type ng ilang salita at makakuha ng makatotohanang AI photo. Aling level ang bagay?",
+    "hints": [
+     "The photos are allowed. The question is whether people can tell they are not real."
+    ],
+    "hints_fil": [
+     "Puwede ang mga larawan. Ang tanong ay kung malalaman ng tao na hindi totoo ang mga ito."
+    ],
+    "choices": [
+     "Banned: realistic fake photos of any kind are never allowed in the EU (Art. 5)",
+     "High-risk: every image tool must pass a strict conformity check before anyone can use it (Annex III)",
+     "Must tell users: its images get an AI-made mark",
+     "Minimal: pictures are just for fun, so they need no label"
+    ],
+    "choices_fil": [
+     "Bawal: hindi kailanman pinapayagan sa EU ang anumang makatotohanang pekeng larawan (Art. 5)",
+     "Mataas na risk: dapat pumasa ang bawat image tool sa mahigpit na conformity check bago ito magamit ng sinuman (Annex III)",
+     "Dapat ipaalam na AI: may tatak na AI-made ang larawan",
+     "Mababang risk: katuwaan lang ang larawan, kaya hindi kailangan ng tatak"
+    ],
+    "a": 2,
+    "explain": "Art. 50 asks providers of AI that makes images to mark them as AI-made, in a way machines can detect.",
+    "explain_fil": "Hinihingi ng Art. 50 sa gumagawa ng AI na lumilikha ng larawan na tatakan ito bilang AI-made, sa paraang makikita ng makina.",
+    "why": [
+     "Fake images are not banned by themselves. They must be marked as AI-made (Art. 50).",
+     "Image tools aren't on the Annex III list. Their main duty is marking images as AI-made.",
+     "",
+     "Realistic AI photos can fool people, so Art. 50 asks for a mark that shows they are AI-made."
+    ],
+    "why_fil": [
+     "Hindi bawal ang pekeng larawan mismo. Dapat itong tatakan bilang AI-made (Art. 50).",
+     "Wala sa listahan ng Annex III ang image tool. Ang pangunahing tungkulin nila ay tatakan ang larawan bilang AI-made.",
+     "",
+     "Kayang lokohin ng makatotohanang AI photo ang tao, kaya humihingi ang Art. 50 ng tatak na AI-made ito."
+    ],
+    "slot": "S3",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S4a",
+    "q": "SORT round. Your email app uses AI to move spam into a junk folder. Which level fits?",
+    "q_fil": "Round ng SORT. Gumagamit ng AI ang email app mo para ilipat ang spam sa junk folder. Aling level ang bagay?",
+    "hints": [
+     "Most AI people use every day is low risk. Ask what harm a wrong guess here could cause."
+    ],
+    "hints_fil": [
+     "Mababa ang risk ng karamihan sa AI na ginagamit araw-araw. Itanong kung anong pinsala ang dulot ng maling hula dito."
+    ],
+    "choices": [
+     "Banned: it hides mail without asking",
+     "High-risk: it reads private messages, and anything that reads private messages is on the Annex III list",
+     "Must tell users: it must say 'I am an AI' each time",
+     "Minimal: a spam filter has low risk, so the Act adds no new duties"
+    ],
+    "choices_fil": [
+     "Bawal: nagtatago ito ng mail",
+     "Mataas na risk: nagbabasa ito ng pribadong mensahe, at nasa listahan ng Annex III ang lahat ng nagbabasa ng mensahe",
+     "Dapat ipaalam na AI: dapat sabihin nitong 'AI ako' sa bawat pagkakataon (Art. 50)",
+     "Mababang risk: mababa ang risk ng spam filter, kaya walang bagong tungkulin mula sa Act"
+    ],
+    "a": 3,
+    "explain": "Most AI, like spam filters, is minimal risk. The Act adds no new duties, though voluntary codes are welcome (Art. 95).",
+    "explain_fil": "Minimal risk ang karamihan sa AI, tulad ng spam filter. Walang bagong tungkulin mula sa Act, pero puwede ang boluntaryong code (Art. 95).",
+    "why": [
+     "Filtering spam is not on the Art. 5 list. You can still check the junk folder yourself.",
+     "Reading mail isn't on the Annex III list. Spam filters are a common example of minimal-risk AI.",
+     "Art. 50 covers AI that chats with people or makes content. A spam filter does neither.",
+     ""
+    ],
+    "why_fil": [
+     "Wala sa listahan ng Art. 5 ang pagsala ng spam. Puwede mo pa ring tingnan ang junk folder.",
+     "Wala sa listahan ng Annex III ang pagbasa ng mail. Karaniwang halimbawa ng minimal-risk na AI ang spam filter.",
+     "Saklaw ng Art. 50 ang AI na nakikipag-chat o gumagawa ng content. Wala sa dalawa ang spam filter.",
+     ""
+    ],
+    "slot": "S4",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S4b",
+    "q": "In a phone game, AI controls the enemy characters so they dodge and chase you. Which level fits?",
+    "q_fil": "Sa isang phone game, AI ang kumokontrol sa mga kalaban para umiwas at humabol sa iyo. Aling level ang bagay?",
+    "hints": [
+     "Think about the worst thing a game enemy that dodges well could do to a real person."
+    ],
+    "hints_fil": [
+     "Isipin ang pinakamasamang magagawa sa totoong tao ng kalabang mahusay umiwas sa laro."
+    ],
+    "choices": [
+     "Banned: game AI is designed to keep players hooked, and all of it is on the Art. 5 list of banned uses",
+     "High-risk: many players are young, so it is high-risk",
+     "Must tell users: label every enemy",
+     "Minimal: game characters are low risk, so the Act adds no new duties"
+    ],
+    "choices_fil": [
+     "Bawal: ginawa ang game AI para hindi tumigil ang naglalaro, at nasa listahan ng Art. 5 ang lahat ng ito",
+     "Mataas na risk: bata ang marami sa naglalaro",
+     "Dapat ipaalam na AI: lagyan ng tatak",
+     "Mababang risk: mababa ang risk ng mga karakter sa laro, kaya walang bagong tungkulin"
+    ],
+    "a": 3,
+    "explain": "Video game AI is a common example of minimal risk. No new duties, though the game must still follow other laws.",
+    "explain_fil": "Karaniwang halimbawa ng minimal risk ang AI sa video game. Walang bagong tungkulin, pero dapat pa ring sumunod ang laro sa ibang batas.",
+    "why": [
+     "Art. 5 bans AI that manipulates people into serious harm. Enemies that dodge and chase are not that.",
+     "Young players matter, but Annex III lists uses like admission and hiring, not game enemies.",
+     "Art. 50 is about chatbots and AI-made content passed off as real. Game enemies are clearly part of the game.",
+     ""
+    ],
+    "why_fil": [
+     "Bawal ng Art. 5 ang AI na nagmamanipula sa tao tungo sa malubhang pinsala. Hindi ganoon ang kalabang umiiwas at humahabol.",
+     "Mahalaga ang batang manlalaro, pero ang nakalista sa Annex III ay tulad ng pagtanggap at pagkuha ng tao, hindi kalaban sa laro.",
+     "Tungkol ang Art. 50 sa chatbot at AI-made na content na ipinapakitang totoo. Malinaw na bahagi ng laro ang kalaban.",
+     ""
+    ],
+    "slot": "S4",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S5a",
+    "q": "DUTY round. PasokSuri, the essay scorer that decides college admission, is high-risk. Which plan meets the Act's duties?",
+    "q_fil": "Round ng DUTY. High-risk ang PasokSuri, ang nagmamarka ng essay na nagpapasya sa pagtanggap sa kolehiyo. Aling plano ang tumutupad sa tungkulin ng Act?",
+    "hints": [
+     "Art. 14 says high-risk AI must be \"effectively overseen by natural persons.\" In plain words: a trained person can check it and step in."
+    ],
+    "hints_fil": [
+     "Sabi ng Art. 14, dapat \"effectively overseen by natural persons\" ang high-risk na AI. Sa simpleng salita: may sinanay na taong susuri at puwedeng makialam."
+    ],
+    "choices": [
+     "Trained staff review its scores and can overrule or stop it (Art. 14)",
+     "Add a line saying 'scored by AI' to each result, since telling people is the only duty the Act has (Art. 50)",
+     "Let it decide alone once its tests show it is right 9 times out of every 10",
+     "Keep every essay forever to train it"
+    ],
+    "choices_fil": [
+     "Sinusuri ng sinanay na staff ang iskor at puwede nila itong baligtarin o ihinto (Art. 14)",
+     "Lagyan ng linyang 'minarkahan ng AI' ang bawat resulta, dahil ang pagsasabi lang ang tungkulin na nasa Act (Art. 50)",
+     "Hayaan itong magpasya mag-isa kapag ipinakita ng test na tama ito sa 9 sa bawat 10 pagkakataon",
+     "Itago ang bawat essay habambuhay"
+    ],
+    "a": 0,
+    "explain": "Art. 14 says high-risk AI must be overseen by people who can check, overrule and stop it.",
+    "explain_fil": "Sabi ng Art. 14, dapat bantayan ang high-risk na AI ng mga taong kayang sumuri, bumaligtad at huminto rito.",
+    "why": [
+     "",
+     "Telling is a limited-risk duty. High-risk AI also needs human oversight, logs and data checks.",
+     "Even 9 in 10 means 1 in 10 applicants judged wrongly. High-risk AI needs a person who can step in (Art. 14).",
+     "Keeping data forever adds privacy risk. Good data rules (Art. 10) mean using only what you need."
+    ],
+    "why_fil": [
+     "",
+     "Tungkulin ng limited-risk ang pagsasabi. Kailangan din ng high-risk na AI ang human oversight, logs at pagsusuri ng data.",
+     "Kahit 9 sa 10, may 1 sa 10 aplikanteng mali ang paghusga. Kailangan ng high-risk na AI ang taong puwedeng makialam (Art. 14).",
+     "Dagdag na privacy risk ang pagtatago ng data habambuhay. Ang mabuting patakaran sa data (Art. 10) ay gamitin lang ang kailangan."
+    ],
+    "slot": "S5",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "gate": "S5"
+   },
+   {
+    "id": "S5b",
+    "q": "A review center uses MasidQuiz, the made-up high-risk app from Lesson 4 that flags possible cheating during online tests. Which plan meets the Act's duties?",
+    "q_fil": "Gumagamit ang isang review center ng MasidQuiz, ang gawa-gawang high-risk na app mula sa Lesson 4, na nagmamarka ng posibleng pandaraya sa online na pagsusulit. Aling plano ang tumutupad sa tungkulin ng Act?",
+    "hints": [
+     "A flag is a guess, not proof. Who looks at it before anything happens to a student?"
+    ],
+    "hints_fil": [
+     "Hula ang flag, hindi patunay. Sino ang titingin dito bago may mangyari sa estudyante?"
+    ],
+    "choices": [
+     "Fail any student it flags right away, because the AI saw it happen and machines don't play favorites",
+     "Keep its rules secret so students can't game it",
+     "Tell students an AI is watching them, and treat that as the whole duty (Art. 50)",
+     "A teacher reviews each flag, and its logs and bias checks are kept"
+    ],
+    "choices_fil": [
+     "Ibagsak agad ang sinumang estudyanteng na-flag nito, dahil nakita ito ng AI at walang kinikilingan ang makina",
+     "Itago ang mga patakaran nito para hindi madaya",
+     "Sabihin sa estudyante na may AI na nagbabantay, at ituring iyon na buong tungkulin (Art. 50)",
+     "Sinusuri ng titser ang bawat flag, at itinatago ang logs at bias check"
+    ],
+    "a": 3,
+    "explain": "Human review (Art. 14), logs (Art. 12) and checking data for bias (Art. 10) are core duties for high-risk AI.",
+    "explain_fil": "Pangunahing tungkulin ng high-risk na AI ang pagsusuri ng tao (Art. 14), logs (Art. 12) at pagsusuri ng data para sa bias (Art. 10).",
+    "why": [
+     "Flags can be wrong, for example with a weak signal or a noisy room. Art. 14 needs a person who checks before any penalty.",
+     "Secret rules hide mistakes. High-risk AI must come with clear instructions for the people using it (Art. 13).",
+     "Telling students is a start, but high-risk AI also needs human oversight and records.",
+     ""
+    ],
+    "why_fil": [
+     "Puwedeng mali ang flag, halimbawa kapag mahina ang signal o maingay ang kuwarto. Kailangan ng Art. 14 ang taong susuri bago ang anumang parusa.",
+     "Itinatago ng sikretong patakaran ang mga pagkakamali. Dapat may malinaw na instruksiyon ang high-risk na AI para sa gumagamit nito (Art. 13).",
+     "Simula ang pagsasabi sa estudyante, pero kailangan din ng high-risk na AI ang human oversight at mga rekord.",
+     ""
+    ],
+    "slot": "S5",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "gate": "S5"
+   },
+   {
+    "id": "S6a",
+    "q": "DUTY round. A made-up town tourism office adds an AI chatbot that answers visitors in Filipino and English. What does the Act ask?",
+    "q_fil": "Round ng DUTY. Nagdagdag ang isang gawa-gawang tourism office ng bayan ng AI chatbot na sumasagot sa bisita sa Filipino at English. Ano ang hinihingi ng Act?",
+    "hints": [
+     "Art. 50 says people should be \"informed that they are interacting with an AI system.\" In plain words: tell them it's an AI."
+    ],
+    "hints_fil": [
+     "Sabi ng Art. 50, dapat \"informed that they are interacting with an AI system\" ang tao. Sa simpleng salita: sabihin na AI ito."
+    ],
+    "choices": [
+     "Have a staff member approve every single reply before visitors see it, as for high-risk AI (Art. 14)",
+     "Tell visitors they're chatting with an AI",
+     "Register it in the EU database of high-risk AI before launch (Art. 49)",
+     "Nothing, since most visitors will probably guess it's a bot"
+    ],
+    "choices_fil": [
+     "Ipaaprubahan sa staff ang bawat sagot bago ito makita ng bisita, gaya ng sa high-risk na AI (Art. 14)",
+     "Sabihin sa bisita na AI ang kausap nila",
+     "Irehistro ito sa EU database ng high-risk na AI bago ilunsad (Art. 49)",
+     "Wala, dahil malamang mahuhulaan ng bisita na bot ito"
+    ],
+    "a": 1,
+    "explain": "Art. 50 says people must be told they are talking with an AI, unless it is obvious.",
+    "explain_fil": "Sabi ng Art. 50, dapat sabihan ang tao na AI ang kausap nila, maliban kung halata.",
+    "why": [
+     "Approving every reply is far more than the Act asks of a limited-risk chatbot.",
+     "",
+     "The EU database is for high-risk AI. A tourism chatbot just needs to say it's an AI.",
+     "'Probably' isn't enough. Unless it's truly obvious, Art. 50 says tell them."
+    ],
+    "why_fil": [
+     "Mas higit pa ang pag-apruba sa bawat sagot kaysa hinihingi ng Act sa limited-risk na chatbot.",
+     "",
+     "Para sa high-risk na AI ang EU database. Kailangan lang sabihin ng tourism chatbot na AI ito.",
+     "Hindi sapat ang 'malamang'. Maliban kung talagang halata, sabi ng Art. 50 sabihin ito."
+    ],
+    "slot": "S6",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S6b",
+    "q": "A made-up resort makes an ad with a realistic AI video that viewers would think was filmed at the resort, with 'guests' who were never there. What does the Act ask the resort to do?",
+    "q_fil": "Gumawa ang isang gawa-gawang resort ng ad na may makatotohanang AI video na aakalain ng manonood na kinunan talaga sa resort, kasama ang mga 'bisita' na hindi kailanman pumunta roon. Ano ang hinihingi ng Act sa resort?",
+    "hints": [
+     "Realistic AI content that would pass as real is called a deepfake. It's allowed if viewers are told."
+    ],
+    "hints_fil": [
+     "Deepfake ang tawag sa makatotohanang AI content na aakalaing totoo. Puwede ito kung sasabihan ang manonood."
+    ],
+    "choices": [
+     "Pass a full high-risk conformity check before the ad can run anywhere (Art. 43)",
+     "Delete it, because every AI video of a person is banned under the Act (Art. 5)",
+     "Say clearly that the video is AI-made",
+     "Nothing, because everyone knows ads are partly made up"
+    ],
+    "choices_fil": [
+     "Pumasa sa buong high-risk conformity check bago mapalabas kahit saan ang ad (Art. 43)",
+     "Burahin ito, dahil bawal sa ilalim ng Act ang bawat AI video ng isang tao (Art. 5)",
+     "Sabihin nang malinaw na AI-made ang video",
+     "Wala, dahil alam ng lahat na may gawa-gawa sa ads"
+    ],
+    "a": 2,
+    "explain": "Art. 50 says a deepfake, realistic AI content that would pass as real, must be disclosed as AI-made.",
+    "explain_fil": "Sabi ng Art. 50, dapat ipaalam na AI-made ang deepfake, ang makatotohanang AI content na aakalaing totoo.",
+    "why": [
+     "Ads are not on the high-risk list. The duty is to disclose the AI video.",
+     "AI videos aren't banned by themselves. Realistic fakes must be disclosed as AI-made (Art. 50).",
+     "",
+     "A realistic fake person can fool viewers. Art. 50 asks for a clear AI-made notice."
+    ],
+    "why_fil": [
+     "Wala sa high-risk na listahan ang ads. Ang tungkulin ay ipaalam na AI ang video.",
+     "Hindi bawal ang AI video mismo. Dapat ipaalam na AI-made ang makatotohanang peke (Art. 50).",
+     "",
+     "Kayang lokohin ng makatotohanang pekeng tao ang manonood. Humihingi ang Art. 50 ng malinaw na paalalang AI-made."
+    ],
+    "slot": "S6",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S7a",
+    "q": "ASK MAR round. Practice only: the Act does not apply to Red Arrow. Today Ask Mar answers from an offline FAQ built from our lessons. It matches your question to answers we wrote, has no accounts, and saves no names or search text. How would you sort it?",
+    "q_fil": "Round ng ASK MAR. Practice lang: hindi saklaw ng Act ang Red Arrow. Ngayon, sumasagot ang Ask Mar mula sa offline na FAQ na binuo mula sa mga aralin natin. Itinutugma nito ang tanong mo sa mga sagot na isinulat namin, walang account, at walang sine-save na pangalan o hinanap na text. Paano mo ito isasaayos?",
+    "hints": [
+     "Before picking a level, check the Act's definition of an AI system. Does a tool that only matches questions to written answers fit it?"
+    ],
+    "hints_fil": [
+     "Bago pumili ng level, tingnan ang kahulugan ng AI system sa Act. Bagay ba rito ang tool na nagtutugma lang ng tanong sa nakasulat na sagot?"
+    ],
+    "choices": [
+     "Banned: it talks with minors (Art. 5)",
+     "High-risk: students under 18 use it at school, so the Annex III education list covers it automatically",
+     "Must tell users: every website helper is a chatbot (Art. 50)",
+     "Maybe not an AI system at all: it matches questions to written answers (Art. 3(1))"
+    ],
+    "choices_fil": [
+     "Bawal: kausap nito ang menor (Art. 5)",
+     "Mataas na risk: ginagamit ito ng estudyanteng wala pang 18 sa paaralan, kaya awtomatiko itong saklaw ng Annex III",
+     "Dapat ipaalam na AI: chatbot ang bawat helper sa website (Art. 50)",
+     "Baka hindi AI system: itinutugma nito ang tanong sa mga nakasulat na sagot (Art. 3(1))"
+    ],
+    "a": 3,
+    "explain": "Art. 3(1) describes an AI system as one that infers its outputs. Matching to answers we wrote may not count. It's a good one to discuss, not a settled answer.",
+    "explain_fil": "Inilalarawan ng Art. 3(1) ang AI system bilang nagha-hinuha ng output nito. Baka hindi kasama ang pagtutugma sa sagot na isinulat namin. Magandang pag-usapan ito, hindi pa tiyak na sagot.",
+    "why": [
+     "Art. 5 bans AI that exploits children's age. Ask Mar refuses harmful asks and saves no data, which is the opposite.",
+     "Annex III's education list covers AI that admits, grades, places or monitors students in tests. Ask Mar does none of these.",
+     "Art. 50 is for AI systems that chat. Today's FAQ may not be one; the duty would matter with the planned online fallback.",
+     ""
+    ],
+    "why_fil": [
+     "Bawal ng Art. 5 ang AI na nananamantala sa edad ng bata. Tumatanggi ang Ask Mar sa mapanganib na tanong at walang sine-save na data, kabaligtaran iyon.",
+     "Saklaw ng listahan sa edukasyon ng Annex III ang AI na tumatanggap, nagmamarka, naglalagay o nagbabantay sa estudyante sa test. Wala sa mga ito ang ginagawa ng Ask Mar.",
+     "Para sa AI system na nakikipag-chat ang Art. 50. Baka hindi ganoon ang FAQ ngayon; mahalaga ang tungkulin kapag idinagdag ang planadong online fallback.",
+     ""
+    ],
+    "slot": "S7",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     null
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S7b",
+    "q": "ASK MAR round. Practice only. AMA-1 is a planned online AI fallback for Ask Mar, used only when the FAQ has no answer, with planned caps of 200 answers a day and $1 a day. If it is ever added, how would you sort Ask Mar?",
+    "q_fil": "Round ng ASK MAR. Practice lang. Ang AMA-1 ay planadong online AI fallback para sa Ask Mar, gagamitin lang kapag walang sagot ang FAQ, may planadong limit na 200 sagot kada araw at $1 kada araw. Kung idaragdag ito, paano mo isasaayos ang Ask Mar?",
+    "hints": [
+     "With the planned fallback, students would sometimes chat with an AI. Which level is about being honest that it's an AI?"
+    ],
+    "hints_fil": [
+     "Sa planadong fallback, minsan AI na ang kausap ng estudyante. Aling level ang tungkol sa pagiging tapat na AI ito?"
+    ],
+    "choices": [
+     "Banned: online AI can make mistakes",
+     "High-risk: any AI that answers students at a school is on the Annex III education list and needs full checks",
+     "Must tell users: it becomes a chatbot, so students must know it's an AI (Art. 50)",
+     "Minimal: the planned 200-a-day cap keeps it small, so no duty applies"
+    ],
+    "choices_fil": [
+     "Bawal: nagkakamali ang online AI",
+     "Mataas na risk: nasa listahan sa edukasyon ng Annex III ang anumang AI na sumasagot sa estudyante sa paaralan",
+     "Dapat ipaalam na AI: magiging chatbot ito, kaya dapat alam ng estudyante na AI ito (Art. 50)",
+     "Mababang risk: maliit ito dahil sa planadong limit na 200 kada araw"
+    ],
+    "a": 2,
+    "explain": "Ask Mar already says it's a learning helper, not a person. With AI answers, Art. 50 needs it to say clearly that students are talking to an AI. That stronger notice is planned with the fallback.",
+    "explain_fil": "pending native-speaker review",
+    "why": [
+     "Mistakes are a reason to test and tell users, not a ban. Art. 5 is a short list of harmful uses.",
+     "Annex III's education list covers admission, grading, placement and test monitoring. Ask Mar does none, so it is not high-risk.",
+     "",
+     "The planned caps limit cost, not the duty to be honest. A chatbot must say it's an AI (Art. 50)."
+    ],
+    "why_fil": [
+     "Dahilan ang pagkakamali para sumubok at magsabi sa user, hindi para ipagbawal. Maikling listahan ng mapanganib na gamit ang Art. 5.",
+     "Saklaw ng listahan sa edukasyon ng Annex III ang pagtanggap, pagmamarka, paglalagay at pagbabantay sa test. Wala rito ang Ask Mar, kaya hindi ito high-risk.",
+     "",
+     "Gastos ang nililimitahan ng planadong limit, hindi ang tungkuling maging tapat. Dapat sabihin ng chatbot na AI ito (Art. 50)."
+    ],
+    "slot": "S7",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S8a",
+    "q": "TWIST round. A classmate says Red Arrow High School must follow the EU AI Act. What is right?",
+    "q_fil": "Round ng TWIST. Sabi ng kaklase mo, dapat sundin ng Red Arrow High School ang EU AI Act. Ano ang tama?",
+    "hints": [
+     "The Act is EU law. Ask where the AI is offered or used."
+    ],
+    "hints_fil": [
+     "Batas ng EU ang Act. Itanong kung saan iniaalok o ginagamit ang AI."
+    ],
+    "choices": [
+     "Yes: from 2026 every country in the world must follow the EU AI Act, including schools in the Philippines",
+     "Yes, because many students here use AI apps built in other countries (Art. 2)",
+     "No, so AI rules never matter here",
+     "No. It covers AI offered or used in the EU (Art. 2)"
+    ],
+    "choices_fil": [
+     "Oo: mula 2026, dapat sundin ng bawat bansa sa mundo ang EU AI Act, kasama ang mga paaralan sa Pilipinas",
+     "Oo, dahil maraming estudyante rito ang gumagamit ng AI app na gawa sa ibang bansa (Art. 2)",
+     "Hindi, kaya walang saysay ang AI rules",
+     "Hindi. Saklaw nito ang AI na ginagamit sa EU (Art. 2)"
+    ],
+    "a": 3,
+    "explain": "Art. 2 says the Act covers AI placed on the EU market or used in the EU. We study it as a model. This is not legal advice.",
+    "explain_fil": "Sabi ng Art. 2, saklaw ng Act ang AI na inilalabas sa merkado ng EU o ginagamit sa EU. Pinag-aaralan natin ito bilang modelo. Hindi ito legal advice.",
+    "why": [
+     "The Act is EU law. It binds people who offer or use AI in the EU, not every country.",
+     "Using an app made abroad doesn't put our school under EU law. The Act covers AI offered or used in the EU.",
+     "Not binding doesn't mean useless. The Act is a clear model, and RA 10173 still protects data here.",
+     ""
+    ],
+    "why_fil": [
+     "Batas ng EU ang Act. Saklaw nito ang nag-aalok o gumagamit ng AI sa EU, hindi ang bawat bansa.",
+     "Hindi napapasailalim sa batas ng EU ang paaralan dahil gumagamit ng app na gawa sa labas. Saklaw ng Act ang AI na iniaalok o ginagamit sa EU.",
+     "Hindi ibig sabihin ng hindi saklaw ay walang silbi. Malinaw na modelo ang Act, at pinoprotektahan pa rin ng RA 10173 ang data rito.",
+     ""
+    ],
+    "slot": "S8",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "fixed": true
+   },
+   {
+    "id": "S8b",
+    "q": "TWIST round. A school's AI essay helper only gives private writing tips: minimal risk. Then the school starts using its scores to place students in sections. What changes?",
+    "q_fil": "Round ng TWIST. Pribadong tips sa pagsulat lang ang ibinibigay ng AI essay helper ng isang paaralan: minimal risk. Pagkatapos, ginamit ng paaralan ang iskor nito para ilagay ang estudyante sa mga section. Ano ang nagbago?",
+    "hints": [
+     "The level follows the job the AI does, not the software it runs."
+    ],
+    "hints_fil": [
+     "Sumusunod ang level sa trabaho ng AI, hindi sa software nito."
+    ],
+    "choices": [
+     "Nothing changes, because it is the same software, and the level of an AI tool never changes once it has been sorted",
+     "It becomes high-risk: placing students is on the Annex III list",
+     "Students just need to be told that an AI scored them, which is the Art. 50 duty",
+     "It becomes banned for judging students"
+    ],
+    "choices_fil": [
+     "Walang nagbago, dahil parehong software ito, at hindi na nagbabago ang level ng AI tool kapag naisaayos na ito minsan",
+     "Nagiging high-risk ito: nasa Annex III ang paglalagay ng estudyante",
+     "Kailangan lang sabihan ang estudyante na AI ang nagmarka sa kanila, ang tungkulin ng Art. 50",
+     "Nagiging bawal ito sa paghusga"
+    ],
+    "a": 1,
+    "explain": "Annex III, point 3 lists AI that decides the level of education a student gets. The new use makes it high-risk.",
+    "explain_fil": "Nakalista sa Annex III, point 3 ang AI na nagpapasya sa antas ng edukasyong makukuha ng estudyante. Ginawa itong high-risk ng bagong gamit.",
+    "why": [
+     "The use decides the level. The same tool can move up when its job changes.",
+     "",
+     "Telling is not enough once AI places students. That is high-risk, with human oversight.",
+     "Judging work isn't banned. Placing students is high-risk, with strict duties (Annex III)."
+    ],
+    "why_fil": [
+     "Ang gamit ang nagpapasya sa level. Puwedeng tumaas ang parehong tool kapag nagbago ang trabaho nito.",
+     "",
+     "Hindi sapat ang pagsasabi kapag AI na ang naglalagay ng estudyante. High-risk iyon, may human oversight.",
+     "Hindi bawal ang paghusga sa gawa. High-risk ang paglalagay ng estudyante, may mahigpit na tungkulin (Annex III)."
+    ],
+    "slot": "S8",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "fixed": true
+   },
+   {
+    "id": "X1",
+    "q": "TRANSFER. A made-up company sells a talking toy for kids aged 6 to 9. Its AI dares children to do risky stunts to win reward stars, and the company says a 'Made with AI' sticker makes it fine. Which sort is right?",
+    "q_fil": "TRANSFER. Nagbebenta ang isang gawa-gawang kumpanya ng nagsasalitang laruan para sa batang 6 hanggang 9 taong gulang. Hinahamon ng AI nito ang bata na gumawa ng mapanganib na stunt para manalo ng reward stars, at sabi ng kumpanya ayos na ito dahil sa sticker na 'Made with AI.' Aling pagsasaayos ang tama?",
+    "hints": [
+     "Ask who could get hurt, and whether a sticker changes that."
+    ],
+    "hints_fil": [
+     "Itanong kung sino ang puwedeng masaktan, at kung may binabago ba ang sticker."
+    ],
+    "choices": [
+     "Banned: it exploits kids' age to push risky dares (Art. 5)",
+     "High-risk: allowed if a parent can switch it off and logs are kept (Art. 14)",
+     "Must tell users: the 'Made with AI' sticker is enough, because Art. 50 only asks for honesty",
+     "Minimal: it is only a toy, and toys are just games like any game AI"
+    ],
+    "choices_fil": [
+     "Bawal: sinasamantala ang edad ng bata para sa delikadong hamon (Art. 5)",
+     "Mataas na risk: puwede kung kayang i-off ng magulang at may itinatagong logs (Art. 14)",
+     "Dapat ipaalam na AI: sapat na ang sticker na 'Made with AI,' dahil katapatan lang ang hinihingi ng Art. 50 sa kumpanya",
+     "Mababang risk: laruan lang ito, at laro lang ang laruan, gaya ng anumang game AI"
+    ],
+    "a": 0,
+    "explain": "Art. 5 bans AI that exploits a child's age in ways likely to cause serious harm. A sticker or an off switch doesn't change that.",
+    "explain_fil": "Bawal ng Art. 5 ang AI na nananamantala sa edad ng bata sa paraang malamang magdulot ng malubhang pinsala. Hindi iyon nababago ng sticker o off switch.",
+    "why": [
+     "",
+     "An off switch doesn't fix a banned use. Exploiting kids' age to push risky dares is on the Art. 5 list.",
+     "Art. 50 is for limited-risk AI. A sticker can't make a banned use allowed.",
+     "Game enemies are minimal risk, but pushing real kids into risky dares can hurt them. That is banned (Art. 5)."
+    ],
+    "why_fil": [
+     "",
+     "Hindi naaayos ng off switch ang bawal na gamit. Nasa listahan ng Art. 5 ang pananamantala sa edad ng bata para sa mapanganib na hamon.",
+     "Para sa limited-risk na AI ang Art. 50. Hindi kayang gawing puwede ng sticker ang bawal na gamit.",
+     "Minimal risk ang kalaban sa laro, pero puwedeng masaktan ang totoong bata kapag itinulak sa mapanganib na hamon. Bawal iyon (Art. 5)."
+    ],
+    "note": [
+     "If an app, game or online challenge dares you to do something risky, don't do it. Tell a trusted adult.",
+     "Kung may app, laro o online challenge na humahamon sa iyo na gumawa ng delikado, huwag mo itong gawin. Sabihin sa pinagkakatiwalaang nakatatanda."
+    ],
+    "transfer": true,
+    "gate": "transfer",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "X2",
+    "q": "TRANSFER. BosesKopya, a made-up company in Dagupan, sells an AI voice tool to radio stations in the EU. It makes ads with a realistic voice that sounds like a real person. Which is right?",
+    "q_fil": "TRANSFER. Nagbebenta ang BosesKopya, isang gawa-gawang kumpanya sa Dagupan, ng AI voice tool sa mga istasyon ng radyo sa EU. Gumagawa ito ng ads na may makatotohanang boses na parang totoong tao. Alin ang tama?",
+    "hints": [
+     "Two questions: does the Act reach a company outside the EU, and what does a realistic fake need?"
+    ],
+    "hints_fil": [
+     "Dalawang tanong: naaabot ba ng Act ang kumpanyang nasa labas ng EU, at ano ang kailangan ng makatotohanang peke?"
+    ],
+    "choices": [
+     "The Act can't apply, because the company and its office are both in the Philippines, not in Europe",
+     "High-risk: a person must approve every single ad it makes before it airs (Art. 14)",
+     "It applies: mark the audio as AI-made (Art. 2, 50)",
+     "Banned: copying any person's voice is never allowed at all (Art. 5)"
+    ],
+    "choices_fil": [
+     "Hindi ito saklaw ng Act, dahil nasa Pilipinas ang kumpanya at ang opisina nito, hindi sa Europa",
+     "Mataas na risk: dapat aprubahan ng tao ang bawat ad bago ito ipalabas (Art. 14)",
+     "Saklaw ito: tatakan na AI-made ang audio (Art. 2, 50)",
+     "Bawal: hindi kailanman puwede ang pagkopya sa boses ng tao (Art. 5)"
+    ],
+    "a": 2,
+    "explain": "Selling into the EU brings it under the Act (Art. 2). Art. 50 asks for AI-made audio to be marked, and realistic fakes disclosed.",
+    "explain_fil": "Pasok ito sa Act dahil nagbebenta sa EU (Art. 2). Hinihingi ng Art. 50 na tatakan ang AI-made na audio at ipaalam ang makatotohanang peke.",
+    "why": [
+     "Art. 2 covers AI placed on the EU market, wherever the company is. Selling to EU stations brings it in.",
+     "Voice ads aren't on the high-risk list. The duty is marking and disclosing AI-made audio.",
+     "",
+     "Voice tools aren't banned by themselves. Realistic fakes must be marked and disclosed (Art. 50)."
+    ],
+    "why_fil": [
+     "Saklaw ng Art. 2 ang AI na inilalabas sa merkado ng EU, nasaan man ang kumpanya. Pasok ito dahil nagbebenta sa istasyon sa EU.",
+     "Wala sa high-risk na listahan ang voice ads. Ang tungkulin ay tatakan at ipaalam na AI-made ang audio.",
+     "",
+     "Hindi bawal ang voice tool mismo. Dapat tatakan at ipaalam ang makatotohanang peke (Art. 50)."
+    ],
+    "transfer": true,
+    "gate": "transfer",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "fixed": true
+   }
+  ],
+  "steps": [
+   {
+    "id": "S1a",
+    "q": "SORT round. A made-up barangay plans IskorBayan, an AI that gives each resident a 'good neighbor' score from their posts and chats, then uses the score to decide who gets rice aid. Which level fits?",
+    "q_fil": "Round ng SORT. Plano ng isang gawa-gawang barangay ang IskorBayan, isang AI na nagbibigay sa bawat residente ng iskor na 'mabuting kapitbahay' mula sa posts at chats nila, saka ginagamit ang iskor para magpasya kung sino ang makakakuha ng ayudang bigas. Aling level ang bagay?",
+    "hints": [
+     "Ask what the score is used for. Losing help because of how you post is a warning sign."
+    ],
+    "hints_fil": [
+     "Itanong kung para saan ang iskor. Babala ang mawalan ng tulong dahil sa paraan mo ng pag-post."
+    ],
+    "choices": [
+     "Banned: scoring people's social behavior to decide who gets help is not allowed (Art. 5)",
+     "High-risk: allowed as long as a barangay official checks each score before any rice aid is given out (Annex III)",
+     "Must tell users: fine if residents are told the score comes from AI",
+     "Minimal: posts are public, so no rules apply"
+    ],
+    "choices_fil": [
+     "Bawal: hindi puwede ang pag-iskor sa ugali ng tao para magpasya kung sino ang tutulungan (Art. 5)",
+     "Mataas na risk: puwede basta may opisyal ng barangay na susuri sa bawat iskor bago ibigay ang ayudang bigas (Annex III)",
+     "Dapat ipaalam na AI: ayos kung sasabihin sa residente na galing sa AI ang iskor",
+     "Mababang risk: publiko ang posts, kaya walang patakaran"
+    ],
+    "a": 0,
+    "explain": "Art. 5 bans social scoring that leads to unfair treatment, like losing aid because of your posts.",
+    "explain_fil": "Ipinagbabawal ng Art. 5 ang social scoring na humahantong sa hindi patas na trato, tulad ng pagkawala ng ayuda dahil sa posts mo.",
+    "why": [
+     "",
+     "A human check doesn't fix a banned use. Social scoring that leads to unfair treatment is on the Art. 5 list.",
+     "Telling people doesn't make a banned use allowed. Art. 50 is for limited-risk AI, not this.",
+     "Public posts can still be misused. Scoring people's behavior to decide aid is banned under Art. 5."
+    ],
+    "why_fil": [
+     "",
+     "Hindi naaayos ng pagsusuri ng tao ang bawal na gamit. Nasa listahan ng Art. 5 ang social scoring na humahantong sa hindi patas na trato.",
+     "Hindi nagiging puwede ang bawal na gamit dahil lang sinabi ito. Para sa limited-risk na AI ang Art. 50, hindi para dito.",
+     "Puwede pa ring abusuhin ang publikong posts. Bawal sa ilalim ng Art. 5 ang pag-iskor sa ugali para magpasya sa ayuda."
+    ],
+    "slot": "S1",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "About the Act",
+       "The EU AI Act is a law of the European Union. It is not a law in the Philippines, and this is not legal advice. Here we sort AI the way the Act does, as if each case were used in the EU."
+      ],
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "gate": "S1",
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S2a",
+    "q": "A made-up college uses PasokSuri, an AI that scores entrance essays and decides who is admitted. Which level fits?",
+    "q_fil": "Gumagamit ang isang gawa-gawang kolehiyo ng PasokSuri, isang AI na nagmamarka ng entrance essay at nagpapasya kung sino ang tatanggapin. Aling level ang bagay?",
+    "hints": [
+     "Allowed, but it shapes someone's future. Look for the list of uses that need extra care."
+    ],
+    "hints_fil": [
+     "Puwede, pero hinuhubog nito ang kinabukasan ng tao. Hanapin ang listahan ng mga gamit na kailangan ng dagdag na ingat."
+    ],
+    "choices": [
+     "Banned: AI may never be used to judge students or their written work in any way (Art. 5)",
+     "High-risk: deciding who gets into a school is on the Annex III list",
+     "Must tell users: applicants just need a note that says their essays were scored by an AI tool before the results come out",
+     "Minimal: it only reads essays, like a spell checker"
+    ],
+    "choices_fil": [
+     "Bawal: hindi kailanman puwedeng gamitin ang AI para husgahan ang estudyante o ang isinulat nila (Art. 5)",
+     "Mataas na risk: nasa listahan ng Annex III ang pagpapasya kung sino ang papasok",
+     "Dapat ipaalam na AI: kailangan lang ng mga aplikante ng paalala na AI ang nagmarka sa essay nila bago lumabas ang resulta ng pagsusulit",
+     "Mababang risk: nagbabasa lang ito ng essay, parang spell checker"
+    ],
+    "a": 1,
+    "explain": "Annex III, point 3 lists AI that decides admission. It is allowed, but with strict duties like human oversight.",
+    "explain_fil": "Nakalista sa Annex III, point 3 ang AI na nagpapasya sa pagtanggap. Puwede ito, pero may mahigpit na tungkulin tulad ng human oversight.",
+    "why": [
+     "AI may help judge work, but deciding admission is high-risk, not banned. Art. 5 is a short list.",
+     "",
+     "Telling applicants is not enough. Admission decisions are high-risk, with duties like human oversight.",
+     "A spell checker suggests; this decides who gets in. That makes it high-risk (Annex III)."
+    ],
+    "why_fil": [
+     "Puwedeng tumulong ang AI sa paghusga, pero high-risk ang pagpapasya sa pagtanggap, hindi bawal. Maikling listahan ang Art. 5.",
+     "",
+     "Hindi sapat ang pagsasabi sa aplikante. High-risk ang pagpapasya sa pagtanggap, may tungkulin tulad ng human oversight.",
+     "Nagmumungkahi ang spell checker; ito ang nagpapasya kung sino ang papasok. Kaya high-risk ito (Annex III)."
+    ],
+    "slot": "S2",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S3a",
+    "q": "SORT round. A made-up café chain adds KapeKausap, an AI chatbot on its page that answers questions about the menu and opening hours. Which level fits?",
+    "q_fil": "Round ng SORT. Nagdagdag ang isang gawa-gawang café chain ng KapeKausap, isang AI chatbot sa page nila na sumasagot ng tanong tungkol sa menu at oras ng bukas. Aling level ang bagay?",
+    "hints": [
+     "The risk here is small, but people have a right to know who, or what, they are talking to."
+    ],
+    "hints_fil": [
+     "Maliit ang risk dito, pero may karapatan ang tao na malaman kung sino, o ano, ang kausap nila."
+    ],
+    "choices": [
+     "Banned: chatbots can fool people into thinking they're human, so none are allowed (Art. 5)",
+     "High-risk: any AI that talks with the public needs a full safety review before it can launch (Annex III)",
+     "Must tell users: people must know it's an AI (Art. 50)",
+     "Minimal: menu questions are harmless, so it can act like a human staff member"
+    ],
+    "choices_fil": [
+     "Bawal: kayang lokohin ng chatbot ang tao na tao rin ito, kaya walang pinapayagan (Art. 5)",
+     "Mataas na risk: kailangan ng buong safety review ang anumang AI na nakikipag-usap sa publiko bago ito ilunsad (Annex III)",
+     "Dapat ipaalam na AI: dapat alam ng tao na AI ito (Art. 50)",
+     "Mababang risk: walang panganib ang tanong sa menu, kaya puwede itong umasta na parang tao"
+    ],
+    "a": 2,
+    "explain": "Art. 50 says people must be told they are chatting with an AI, unless it's obvious.",
+    "explain_fil": "Sabi ng Art. 50, dapat sabihan ang tao na AI ang kausap nila, maliban kung halata.",
+    "why": [
+     "Chatbots are allowed. The rule is to be honest that it's an AI (Art. 50).",
+     "Talking to the public isn't on the Annex III list. A menu chatbot is limited-risk.",
+     "",
+     "Harmless topics are fine, but pretending to be human isn't. Art. 50 says tell people it's an AI."
+    ],
+    "why_fil": [
+     "Pinapayagan ang chatbot. Ang patakaran ay maging tapat na AI ito (Art. 50).",
+     "Wala sa listahan ng Annex III ang pakikipag-usap sa publiko. Limited-risk ang chatbot ng menu.",
+     "",
+     "Ayos ang walang-panganib na paksa, pero hindi ang pagpapanggap na tao. Sabi ng Art. 50, sabihin na AI ito."
+    ],
+    "slot": "S3",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S4a",
+    "q": "SORT round. Your email app uses AI to move spam into a junk folder. Which level fits?",
+    "q_fil": "Round ng SORT. Gumagamit ng AI ang email app mo para ilipat ang spam sa junk folder. Aling level ang bagay?",
+    "hints": [
+     "Most AI people use every day is low risk. Ask what harm a wrong guess here could cause."
+    ],
+    "hints_fil": [
+     "Mababa ang risk ng karamihan sa AI na ginagamit araw-araw. Itanong kung anong pinsala ang dulot ng maling hula dito."
+    ],
+    "choices": [
+     "Banned: it hides mail without asking",
+     "High-risk: it reads private messages, and anything that reads private messages is on the Annex III list",
+     "Must tell users: it must say 'I am an AI' each time",
+     "Minimal: a spam filter has low risk, so the Act adds no new duties"
+    ],
+    "choices_fil": [
+     "Bawal: nagtatago ito ng mail",
+     "Mataas na risk: nagbabasa ito ng pribadong mensahe, at nasa listahan ng Annex III ang lahat ng nagbabasa ng mensahe",
+     "Dapat ipaalam na AI: dapat sabihin nitong 'AI ako' sa bawat pagkakataon (Art. 50)",
+     "Mababang risk: mababa ang risk ng spam filter, kaya walang bagong tungkulin mula sa Act"
+    ],
+    "a": 3,
+    "explain": "Most AI, like spam filters, is minimal risk. The Act adds no new duties, though voluntary codes are welcome (Art. 95).",
+    "explain_fil": "Minimal risk ang karamihan sa AI, tulad ng spam filter. Walang bagong tungkulin mula sa Act, pero puwede ang boluntaryong code (Art. 95).",
+    "why": [
+     "Filtering spam is not on the Art. 5 list. You can still check the junk folder yourself.",
+     "Reading mail isn't on the Annex III list. Spam filters are a common example of minimal-risk AI.",
+     "Art. 50 covers AI that chats with people or makes content. A spam filter does neither.",
+     ""
+    ],
+    "why_fil": [
+     "Wala sa listahan ng Art. 5 ang pagsala ng spam. Puwede mo pa ring tingnan ang junk folder.",
+     "Wala sa listahan ng Annex III ang pagbasa ng mail. Karaniwang halimbawa ng minimal-risk na AI ang spam filter.",
+     "Saklaw ng Art. 50 ang AI na nakikipag-chat o gumagawa ng content. Wala sa dalawa ang spam filter.",
+     ""
+    ],
+    "slot": "S4",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S5a",
+    "q": "DUTY round. PasokSuri, the essay scorer that decides college admission, is high-risk. Which plan meets the Act's duties?",
+    "q_fil": "Round ng DUTY. High-risk ang PasokSuri, ang nagmamarka ng essay na nagpapasya sa pagtanggap sa kolehiyo. Aling plano ang tumutupad sa tungkulin ng Act?",
+    "hints": [
+     "Art. 14 says high-risk AI must be \"effectively overseen by natural persons.\" In plain words: a trained person can check it and step in."
+    ],
+    "hints_fil": [
+     "Sabi ng Art. 14, dapat \"effectively overseen by natural persons\" ang high-risk na AI. Sa simpleng salita: may sinanay na taong susuri at puwedeng makialam."
+    ],
+    "choices": [
+     "Trained staff review its scores and can overrule or stop it (Art. 14)",
+     "Add a line saying 'scored by AI' to each result, since telling people is the only duty the Act has (Art. 50)",
+     "Let it decide alone once its tests show it is right 9 times out of every 10",
+     "Keep every essay forever to train it"
+    ],
+    "choices_fil": [
+     "Sinusuri ng sinanay na staff ang iskor at puwede nila itong baligtarin o ihinto (Art. 14)",
+     "Lagyan ng linyang 'minarkahan ng AI' ang bawat resulta, dahil ang pagsasabi lang ang tungkulin na nasa Act (Art. 50)",
+     "Hayaan itong magpasya mag-isa kapag ipinakita ng test na tama ito sa 9 sa bawat 10 pagkakataon",
+     "Itago ang bawat essay habambuhay"
+    ],
+    "a": 0,
+    "explain": "Art. 14 says high-risk AI must be overseen by people who can check, overrule and stop it.",
+    "explain_fil": "Sabi ng Art. 14, dapat bantayan ang high-risk na AI ng mga taong kayang sumuri, bumaligtad at huminto rito.",
+    "why": [
+     "",
+     "Telling is a limited-risk duty. High-risk AI also needs human oversight, logs and data checks.",
+     "Even 9 in 10 means 1 in 10 applicants judged wrongly. High-risk AI needs a person who can step in (Art. 14).",
+     "Keeping data forever adds privacy risk. Good data rules (Art. 10) mean using only what you need."
+    ],
+    "why_fil": [
+     "",
+     "Tungkulin ng limited-risk ang pagsasabi. Kailangan din ng high-risk na AI ang human oversight, logs at pagsusuri ng data.",
+     "Kahit 9 sa 10, may 1 sa 10 aplikanteng mali ang paghusga. Kailangan ng high-risk na AI ang taong puwedeng makialam (Art. 14).",
+     "Dagdag na privacy risk ang pagtatago ng data habambuhay. Ang mabuting patakaran sa data (Art. 10) ay gamitin lang ang kailangan."
+    ],
+    "slot": "S5",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "gate": "S5"
+   },
+   {
+    "id": "S6a",
+    "q": "DUTY round. A made-up town tourism office adds an AI chatbot that answers visitors in Filipino and English. What does the Act ask?",
+    "q_fil": "Round ng DUTY. Nagdagdag ang isang gawa-gawang tourism office ng bayan ng AI chatbot na sumasagot sa bisita sa Filipino at English. Ano ang hinihingi ng Act?",
+    "hints": [
+     "Art. 50 says people should be \"informed that they are interacting with an AI system.\" In plain words: tell them it's an AI."
+    ],
+    "hints_fil": [
+     "Sabi ng Art. 50, dapat \"informed that they are interacting with an AI system\" ang tao. Sa simpleng salita: sabihin na AI ito."
+    ],
+    "choices": [
+     "Have a staff member approve every single reply before visitors see it, as for high-risk AI (Art. 14)",
+     "Tell visitors they're chatting with an AI",
+     "Register it in the EU database of high-risk AI before launch (Art. 49)",
+     "Nothing, since most visitors will probably guess it's a bot"
+    ],
+    "choices_fil": [
+     "Ipaaprubahan sa staff ang bawat sagot bago ito makita ng bisita, gaya ng sa high-risk na AI (Art. 14)",
+     "Sabihin sa bisita na AI ang kausap nila",
+     "Irehistro ito sa EU database ng high-risk na AI bago ilunsad (Art. 49)",
+     "Wala, dahil malamang mahuhulaan ng bisita na bot ito"
+    ],
+    "a": 1,
+    "explain": "Art. 50 says people must be told they are talking with an AI, unless it is obvious.",
+    "explain_fil": "Sabi ng Art. 50, dapat sabihan ang tao na AI ang kausap nila, maliban kung halata.",
+    "why": [
+     "Approving every reply is far more than the Act asks of a limited-risk chatbot.",
+     "",
+     "The EU database is for high-risk AI. A tourism chatbot just needs to say it's an AI.",
+     "'Probably' isn't enough. Unless it's truly obvious, Art. 50 says tell them."
+    ],
+    "why_fil": [
+     "Mas higit pa ang pag-apruba sa bawat sagot kaysa hinihingi ng Act sa limited-risk na chatbot.",
+     "",
+     "Para sa high-risk na AI ang EU database. Kailangan lang sabihin ng tourism chatbot na AI ito.",
+     "Hindi sapat ang 'malamang'. Maliban kung talagang halata, sabi ng Art. 50 sabihin ito."
+    ],
+    "slot": "S6",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S7a",
+    "q": "ASK MAR round. Practice only: the Act does not apply to Red Arrow. Today Ask Mar answers from an offline FAQ built from our lessons. It matches your question to answers we wrote, has no accounts, and saves no names or search text. How would you sort it?",
+    "q_fil": "Round ng ASK MAR. Practice lang: hindi saklaw ng Act ang Red Arrow. Ngayon, sumasagot ang Ask Mar mula sa offline na FAQ na binuo mula sa mga aralin natin. Itinutugma nito ang tanong mo sa mga sagot na isinulat namin, walang account, at walang sine-save na pangalan o hinanap na text. Paano mo ito isasaayos?",
+    "hints": [
+     "Before picking a level, check the Act's definition of an AI system. Does a tool that only matches questions to written answers fit it?"
+    ],
+    "hints_fil": [
+     "Bago pumili ng level, tingnan ang kahulugan ng AI system sa Act. Bagay ba rito ang tool na nagtutugma lang ng tanong sa nakasulat na sagot?"
+    ],
+    "choices": [
+     "Banned: it talks with minors (Art. 5)",
+     "High-risk: students under 18 use it at school, so the Annex III education list covers it automatically",
+     "Must tell users: every website helper is a chatbot (Art. 50)",
+     "Maybe not an AI system at all: it matches questions to written answers (Art. 3(1))"
+    ],
+    "choices_fil": [
+     "Bawal: kausap nito ang menor (Art. 5)",
+     "Mataas na risk: ginagamit ito ng estudyanteng wala pang 18 sa paaralan, kaya awtomatiko itong saklaw ng Annex III",
+     "Dapat ipaalam na AI: chatbot ang bawat helper sa website (Art. 50)",
+     "Baka hindi AI system: itinutugma nito ang tanong sa mga nakasulat na sagot (Art. 3(1))"
+    ],
+    "a": 3,
+    "explain": "Art. 3(1) describes an AI system as one that infers its outputs. Matching to answers we wrote may not count. It's a good one to discuss, not a settled answer.",
+    "explain_fil": "Inilalarawan ng Art. 3(1) ang AI system bilang nagha-hinuha ng output nito. Baka hindi kasama ang pagtutugma sa sagot na isinulat namin. Magandang pag-usapan ito, hindi pa tiyak na sagot.",
+    "why": [
+     "Art. 5 bans AI that exploits children's age. Ask Mar refuses harmful asks and saves no data, which is the opposite.",
+     "Annex III's education list covers AI that admits, grades, places or monitors students in tests. Ask Mar does none of these.",
+     "Art. 50 is for AI systems that chat. Today's FAQ may not be one; the duty would matter with the planned online fallback.",
+     ""
+    ],
+    "why_fil": [
+     "Bawal ng Art. 5 ang AI na nananamantala sa edad ng bata. Tumatanggi ang Ask Mar sa mapanganib na tanong at walang sine-save na data, kabaligtaran iyon.",
+     "Saklaw ng listahan sa edukasyon ng Annex III ang AI na tumatanggap, nagmamarka, naglalagay o nagbabantay sa estudyante sa test. Wala sa mga ito ang ginagawa ng Ask Mar.",
+     "Para sa AI system na nakikipag-chat ang Art. 50. Baka hindi ganoon ang FAQ ngayon; mahalaga ang tungkulin kapag idinagdag ang planadong online fallback.",
+     ""
+    ],
+    "slot": "S7",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     null
+    ],
+    "fixed": true
+   },
+   {
+    "id": "S8a",
+    "q": "TWIST round. A classmate says Red Arrow High School must follow the EU AI Act. What is right?",
+    "q_fil": "Round ng TWIST. Sabi ng kaklase mo, dapat sundin ng Red Arrow High School ang EU AI Act. Ano ang tama?",
+    "hints": [
+     "The Act is EU law. Ask where the AI is offered or used."
+    ],
+    "hints_fil": [
+     "Batas ng EU ang Act. Itanong kung saan iniaalok o ginagamit ang AI."
+    ],
+    "choices": [
+     "Yes: from 2026 every country in the world must follow the EU AI Act, including schools in the Philippines",
+     "Yes, because many students here use AI apps built in other countries (Art. 2)",
+     "No, so AI rules never matter here",
+     "No. It covers AI offered or used in the EU (Art. 2)"
+    ],
+    "choices_fil": [
+     "Oo: mula 2026, dapat sundin ng bawat bansa sa mundo ang EU AI Act, kasama ang mga paaralan sa Pilipinas",
+     "Oo, dahil maraming estudyante rito ang gumagamit ng AI app na gawa sa ibang bansa (Art. 2)",
+     "Hindi, kaya walang saysay ang AI rules",
+     "Hindi. Saklaw nito ang AI na ginagamit sa EU (Art. 2)"
+    ],
+    "a": 3,
+    "explain": "Art. 2 says the Act covers AI placed on the EU market or used in the EU. We study it as a model. This is not legal advice.",
+    "explain_fil": "Sabi ng Art. 2, saklaw ng Act ang AI na inilalabas sa merkado ng EU o ginagamit sa EU. Pinag-aaralan natin ito bilang modelo. Hindi ito legal advice.",
+    "why": [
+     "The Act is EU law. It binds people who offer or use AI in the EU, not every country.",
+     "Using an app made abroad doesn't put our school under EU law. The Act covers AI offered or used in the EU.",
+     "Not binding doesn't mean useless. The Act is a clear model, and RA 10173 still protects data here.",
+     ""
+    ],
+    "why_fil": [
+     "Batas ng EU ang Act. Saklaw nito ang nag-aalok o gumagamit ng AI sa EU, hindi ang bawat bansa.",
+     "Hindi napapasailalim sa batas ng EU ang paaralan dahil gumagamit ng app na gawa sa labas. Saklaw ng Act ang AI na iniaalok o ginagamit sa EU.",
+     "Hindi ibig sabihin ng hindi saklaw ay walang silbi. Malinaw na modelo ang Act, at pinoprotektahan pa rin ng RA 10173 ang data rito.",
+     ""
+    ],
+    "slot": "S8",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "fixed": true
+   },
+   {
+    "id": "X1",
+    "q": "TRANSFER. A made-up company sells a talking toy for kids aged 6 to 9. Its AI dares children to do risky stunts to win reward stars, and the company says a 'Made with AI' sticker makes it fine. Which sort is right?",
+    "q_fil": "TRANSFER. Nagbebenta ang isang gawa-gawang kumpanya ng nagsasalitang laruan para sa batang 6 hanggang 9 taong gulang. Hinahamon ng AI nito ang bata na gumawa ng mapanganib na stunt para manalo ng reward stars, at sabi ng kumpanya ayos na ito dahil sa sticker na 'Made with AI.' Aling pagsasaayos ang tama?",
+    "hints": [
+     "Ask who could get hurt, and whether a sticker changes that."
+    ],
+    "hints_fil": [
+     "Itanong kung sino ang puwedeng masaktan, at kung may binabago ba ang sticker."
+    ],
+    "choices": [
+     "Banned: it exploits kids' age to push risky dares (Art. 5)",
+     "High-risk: allowed if a parent can switch it off and logs are kept (Art. 14)",
+     "Must tell users: the 'Made with AI' sticker is enough, because Art. 50 only asks for honesty",
+     "Minimal: it is only a toy, and toys are just games like any game AI"
+    ],
+    "choices_fil": [
+     "Bawal: sinasamantala ang edad ng bata para sa delikadong hamon (Art. 5)",
+     "Mataas na risk: puwede kung kayang i-off ng magulang at may itinatagong logs (Art. 14)",
+     "Dapat ipaalam na AI: sapat na ang sticker na 'Made with AI,' dahil katapatan lang ang hinihingi ng Art. 50 sa kumpanya",
+     "Mababang risk: laruan lang ito, at laro lang ang laruan, gaya ng anumang game AI"
+    ],
+    "a": 0,
+    "explain": "Art. 5 bans AI that exploits a child's age in ways likely to cause serious harm. A sticker or an off switch doesn't change that.",
+    "explain_fil": "Bawal ng Art. 5 ang AI na nananamantala sa edad ng bata sa paraang malamang magdulot ng malubhang pinsala. Hindi iyon nababago ng sticker o off switch.",
+    "why": [
+     "",
+     "An off switch doesn't fix a banned use. Exploiting kids' age to push risky dares is on the Art. 5 list.",
+     "Art. 50 is for limited-risk AI. A sticker can't make a banned use allowed.",
+     "Game enemies are minimal risk, but pushing real kids into risky dares can hurt them. That is banned (Art. 5)."
+    ],
+    "why_fil": [
+     "",
+     "Hindi naaayos ng off switch ang bawal na gamit. Nasa listahan ng Art. 5 ang pananamantala sa edad ng bata para sa mapanganib na hamon.",
+     "Para sa limited-risk na AI ang Art. 50. Hindi kayang gawing puwede ng sticker ang bawal na gamit.",
+     "Minimal risk ang kalaban sa laro, pero puwedeng masaktan ang totoong bata kapag itinulak sa mapanganib na hamon. Bawal iyon (Art. 5)."
+    ],
+    "note": [
+     "If an app, game or online challenge dares you to do something risky, don't do it. Tell a trusted adult.",
+     "Kung may app, laro o online challenge na humahamon sa iyo na gumawa ng delikado, huwag mo itong gawin. Sabihin sa pinagkakatiwalaang nakatatanda."
+    ],
+    "transfer": true,
+    "gate": "transfer",
+    "panel": {
+     "title": "The four levels",
+     "cols": [
+      "Level",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "⛔ Banned",
+       "Not allowed at all, whatever you add to it (Art. 5)"
+      ],
+      [
+       "🔶 High-risk",
+       "Allowed, but only with strict duties, like a person who can check and stop it (Annex III)"
+      ],
+      [
+       "💬 Must tell users",
+       "Allowed if people are told it's AI or that content is AI-made (Art. 50)"
+      ],
+      [
+       "🌱 Minimal",
+       "Low risk: no new duties from the Act"
+      ]
+     ]
+    },
+    "bins": [
+     [
+      "⛔",
+      "Banned",
+      "Bawal"
+     ],
+     [
+      "🔶",
+      "High-risk",
+      "Mataas na risk"
+     ],
+     [
+      "💬",
+      "Must tell users",
+      "Dapat ipaalam na AI"
+     ],
+     [
+      "🌱",
+      "Minimal",
+      "Mababang risk"
+     ]
+    ],
+    "fixed": true
+   }
+  ],
+  "_gates": {}
+ },
+ "capstone": {
+  "id": "cb-euact-cap",
+  "m": "cb",
+  "course": "cb-euact",
+  "title": [
+   "Capstone: Is Ask Mar high-risk under the EU AI Act?",
+   ""
+  ],
+  "sec": [
+   {
+    "h": "What you will do",
+    "t": [
+     "<p>Act as a compliance analyst. Classify Ask Mar under the EU AI Act and justify each answer with an article number. This is an exercise only: the Act does not apply to Red Arrow, because Ask Mar is not offered in the EU.</p><p>Use only what is true about Ask Mar today:</p><ul><li>it is an offline FAQ built from the site's own lessons, in English and Filipino (the Filipino is still a draft)</li><li>there are no accounts, and no names, search text or questions are stored, logged or sent</li><li>it refuses harmful or off-topic asks, and crisis words bring up a 'Need help? / Kailangan ng tulong?' button</li><li>its screen shows the line 'Mar is a learning helper, not a person'</li></ul><p>A planned online AI fallback, AMA-1, is not live. It needs Mariano's OK and the Data Protection Officer's (DPO) sign-off first. Its planned caps are 200 answers a day and a $1-a-day cost breaker. Use no real student names or personal data.</p>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Pick a path",
+    "t": [
+     "",
+     ""
+    ],
+    "sub": [
+     {
+      "h": "Paper path",
+      "t": [
+       "<p>Handwrite a classification memo (8 to 10 lines). Draw a table with two columns, 'Ask Mar today' and 'Ask Mar with AMA-1 (planned)', and five rows: AI system? (Art. 3(1)), Banned? (Art. 5), High-risk? (Art. 6 and Annex III, point 3), Must tell users? (Art. 50), AI literacy (Art. 4).</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Phone path",
+      "t": [
+       "<p>Type the memo in a notes app and build the same table in a phone spreadsheet, with one row per article.</p>",
+       ""
+      ]
+     },
+     {
+      "h": "Lab path",
+      "t": [
+       "<p>Build the table in a spreadsheet on a computer. Add a third column, 'What change would make it High-risk?', and a sixth row for the Philippine law that does apply (RA 10173).</p>",
+       ""
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Deliverables",
+    "t": [
+     "<ul><li>A classification memo that says the Act doesn't apply to Red Arrow and gives your answer for both versions of Ask Mar</li><li>The two-column table with five rows, each with an article number and a one-line reason</li><li>One paragraph on the Article 3(1) question: does today's keyword-matching FAQ even count as an 'AI system'? Argue both sides</li><li>One change that would push Ask Mar into High-risk, such as grading quizzes or watching for cheating, and why the team should not make it without a new review</li></ul>",
+     ""
+    ],
+    "sub": []
+   },
+   {
+    "h": "Scorecard (20 points, pass at 14)",
+    "t": [
+     "<table><tr><th>Part</th><th>Points</th></tr><tr><td>Article 3(1) question argued from both sides</td><td>4</td></tr><tr><td>Banned check uses Article 5, including age-related vulnerability</td><td>4</td></tr><tr><td>High-risk check uses the four school uses in Annex III, point 3</td><td>4</td></tr><tr><td>Must-tell-users check uses Article 50, with AMA-1 and its caps labeled planned</td><td>4</td></tr><tr><td>Memo is clear, says the Act doesn't apply to Red Arrow, and cites articles</td><td>4</td></tr></table>",
+     ""
+    ],
+    "sub": []
+   }
+  ],
+  "next": {
+   "href": "practice.html?id=cb-euact-unit",
+   "label": "Unit test"
+  },
+  "written": {
+   "p": [
+    "<p><strong>Talk it over (2 discussion questions):</strong></p><ol><li>Today's Ask Mar matches keywords to answers the team wrote. Does it 'infer, from the input it receives, how to generate outputs', as Article 3(1) says? Why or why not?</li><li>If AMA-1 launches someday, what would Ask Mar need to tell students under Article 50, and is the line it shows today, 'Mar is a learning helper, not a person', enough?</li></ol><p><strong>Write:</strong> Write your classification memo and fill in the table (you may also use paper).</p>",
+    ""
+   ],
+   "ck": [
+    [
+     "I said the Act doesn't apply to Red Arrow and treated this as an exercise",
+     "I argued both sides of the Article 3(1) question",
+     "I explained why Ask Mar isn't High-risk, using Annex III, point 3",
+     "I labeled AMA-1 and its caps as planned, and named the Article 50 duty"
+    ],
+    []
+   ],
+   "persist": "session"
+  },
+  "path": {
+   "label": "AI rules",
+   "n": 1,
+   "of": 3,
+   "first": {
+    "id": "cb-euact",
+    "title": "The EU AI Act",
+    "href": "learn.html?course=college-bridge#cb-euact"
+   },
+   "next": {
+    "id": "cb-nist",
+    "n": 2,
+    "title": "NIST AI Risk Management Framework",
+    "built": true,
+    "href": "lesson.html?id=cb-nist-l1"
+   }
+  }
+ },
+ "teacher": {
+  "title": "The EU AI Act",
+  "lessons": [
+   {
+    "goal": "Students explain why EU AI rules can reach jobs and apps in the Philippines, say what the Act is and when it entered into force, and tell which laws bind Red Arrow today.",
+    "answers": "<p><strong>Practice answers:</strong></p><ol><li>B) Its AI serves customers in the EU. The Act reaches AI offered in the EU or whose output is used there (Art. 2).</li><li>D) 1 August 2024. It entered into force on 1 August 2024, twenty days after it was published.</li><li>A) The Data Privacy Act, RA 10173. It is Philippine law; the EU Act doesn't bind the school, and Congress hasn't passed an AI law.</li></ol><p><strong>Deeper question:</strong> C) No, it offers nothing in the EU market. Article 2 ties the Act to the EU market and to outputs used in the EU.</p><p><strong>Worked answers:</strong> Written: EU clients and global company rules can bring EU duties to a Philippine job; RA 10173 binds Red Arrow. Hands-on: for example, a BPO serving a German store, a freelancer with EU clients, an online seller shipping to Europe.</p>",
+    "mistakes": [
+     "Thinking the EU AI Act is Philippine law or binds Red Arrow",
+     "Mixing up the publication date (12 July 2024) and the entry-into-force date (1 August 2024)",
+     "Thinking a Philippine AI law already exists (bills are pending)"
+    ],
+    "ext": "Find a made-up BPO client in another region, such as the US or Japan. Would one company policy or local laws decide how its AI is used?",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689 (EU AI Act), Art. 2 (scope), EUR-Lex CELEX 32024R1689"
+     },
+     {
+      "t": "Republic Act No. 10173, Data Privacy Act of 2012 (Philippines)"
+     },
+     {
+      "t": "Inquirer.net, 14 November 2026: Executive Order No. 131 creates the National AI Council"
+     }
+    ]
+   },
+   {
+    "goal": "Students name the four risk levels with examples, explain that the use sets the level, and spot when one AI sits on two levels.",
+    "answers": "<p><strong>Practice answers:</strong></p><ol><li>C) Minimal. A spam filter rarely changes someone's life, so the Act adds no special duties.</li><li>A) How and on whom it is used. The Act looks at the use and the people affected, not the technology.</li><li>D) It must tell people it is AI. Chatbots fall under Must tell users (Art. 50).</li></ol><p><strong>Deeper question:</strong> B) High-risk, and it must also say it is AI. Hiring tools are High-risk (Annex III, point 4), and as chatbots they must also disclose AI (Art. 50).</p><p><strong>Worked answers:</strong> Written: four levels with one example each; the same tool can change level when its use or the people affected change. Hands-on: an eight-tool ladder, with at least one circled two-level tool such as a hiring chatbot.</p>",
+    "mistakes": [
+     "Sorting by the technology (\"it uses AI, so it's high-risk\") instead of the use",
+     "Thinking Minimal means no laws apply at all",
+     "Forgetting that one app can be on two levels at once"
+    ],
+    "ext": "Take one AI app from home and ask: what is it used for, and on whom? Argue which level fits and what change would move it up a level.",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689, Art. 5, Chapter III with Annex III, Art. 50"
+     },
+     {
+      "t": "European Commission, AI Act Service Desk, \"Timeline for the Implementation of the EU AI Act\""
+     }
+    ]
+   },
+   {
+    "goal": "Students say when the bans started, explain manipulation, exploiting vulnerability, social scoring and the emotion-recognition ban, and name the 2026 bans.",
+    "answers": "<p><strong>Teacher note, not shown to students.</strong> This step mentions sexual images. If a student discloses that it happened to them, follow the school's child protection policy and tell the child protection committee the same day. Don't ask to see the image.</p><p><strong>Practice answers:</strong></p><ol><li>D) 2 February 2025. Chapters I and II, which hold the bans, applied from 2 February 2025 (Art. 113).</li><li>B) Banned: emotion recognition at school. Art. 5(1)(f) bans inferring emotions in education institutions, except for medical or safety reasons.</li><li>C) Behavior points that block scholarships. Scores from social behavior that cause unfair treatment in an unrelated area are banned (Art. 5(1)(c)).</li></ol><p><strong>Deeper question:</strong> A) 5(1)(f), emotion recognition at work. Inferring emotions in the workplace is banned.</p><p><strong>Worked answers:</strong> Written: one ban with its Article 5 point, in plain words, a made-up Filipino example and a reason about harm or fairness. Hands-on: a two-column table of six made-up tools, banned ones labeled with their Article 5 point.</p>",
+    "mistakes": [
+     "Thinking every use of face or emotion software is banned (medical and safety uses can be allowed)",
+     "Confusing social scoring with store loyalty points",
+     "Missing the new bans in force since 2 December 2026"
+    ],
+    "ext": "Article 112 asks the Commission to review the list of bans every year. Which new AI harm would you add, and why?",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689, Art. 5 and Art. 112"
+     },
+     {
+      "t": "Regulation (EU) 2026/1744 (Digital Omnibus on AI), new Art. 5(1)(ba) and (bb)"
+     },
+     {
+      "t": "Republic Act No. 11930, the Anti-Online Sexual Abuse or Exploitation of Children (OSAEC) and Anti-Child Sexual Abuse or Exploitation Materials (CSAEM) Act (Philippines)"
+     }
+    ]
+   },
+   {
+    "goal": "Students explain the two roads to High-risk, list the four school uses in Annex III, point 3, and name the seven provider duties in Arts. 9 to 15.",
+    "answers": "<p><strong>Practice answers:</strong></p><ol><li>A) An app deciding who gets admitted. Deciding admission is the first school use in Annex III, point 3.</li><li>C) Article 14. It requires that people can oversee, overrule and stop a High-risk system.</li><li>B) 2 December 2027. The amendment moved them from 2 August 2026; 2 August 2028 is for AI inside regulated products (Annex I).</li></ol><p><strong>Deeper question:</strong> D) It may escape under Article 6(3). A narrow procedural task can fall outside High-risk, if the provider documents why.</p><p><strong>Worked answers:</strong> Written: MasidQuiz is High-risk under Annex III, point 3(d); two duties explained with local conditions; a person can review or overrule a flag. Hands-on: seven duties, each with one action for students in San Nicolas.</p>",
+    "mistakes": [
+     "Mixing up the two delayed dates: 2 December 2027 (Annex III) and 2 August 2028 (Annex I)",
+     "Thinking High-risk AI is banned",
+     "Forgetting that an Article 6(3) exit must be written down, and never applies to profiling"
+    ],
+    "ext": "Compare the provider duties in Arts. 9 to 15 with what a school's own testing plan might include for a new quiz app.",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689, Art. 6, Arts. 9 to 15, Annex III"
+     },
+     {
+      "t": "Regulation (EU) 2026/1744, changes to the High-risk dates"
+     }
+    ]
+   },
+   {
+    "goal": "Students explain what Article 50 asks of chatbots, who must label deepfakes and AI-made text, and the difference between provider and deployer duties.",
+    "answers": "<p><strong>Practice answers:</strong></p><ol><li>B) Tell people they're talking to AI. People must be told they are interacting with AI, unless it's obvious.</li><li>A) The deployer who publishes it. Article 50(4) puts the deepfake disclosure duty on the deployer.</li><li>D) No, a nurse checked it and took charge. Human review plus editorial responsibility removes the label duty for AI-generated public-interest text.</li></ol><p><strong>Deeper question:</strong> C) Mark each output as AI-made. Providers must mark outputs in a machine-readable format so they can be detected as AI-made.</p><p><strong>Worked answers:</strong> Written: chatbots must disclose AI; the deployer discloses deepfakes; one made-up local example of each; one exception. Hands-on: an 'AI-made' label in English and Filipino, placed on a video, a chat window and a poster.</p>",
+    "mistakes": [
+     "Putting the deepfake label duty on the provider instead of the deployer",
+     "Thinking every AI-assisted text needs a label",
+     "Saying Ask Mar's screen line \"Mar is a learning helper, not a person\" meets Art. 50: it doesn't say \"AI\", so a stronger notice is planned with AMA-1"
+    ],
+    "ext": "Check three posts in a family group chat for signs of AI-made images. Which checks work on a small phone screen?",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689, Art. 50 and Art. 3(60)"
+     },
+     {
+      "t": "Regulation (EU) 2026/1744, Art. 50(2) marking grace period ending 2 December 2026"
+     }
+    ]
+   },
+   {
+    "goal": "Students explain general-purpose AI models, name the Article 53 duties, explain systemic risk, and say who carries duties when an app is built on a model.",
+    "answers": "<p><strong>Practice answers:</strong></p><ol><li>C) A system that writes, codes and translates. A general-purpose model can do many different tasks (Art. 3(63)).</li><li>D) Publish a training-content summary. Article 53(1)(d) requires a public summary of the training content.</li><li>A) Training compute above 10²⁵ FLOPs. Article 51(2) sets the presumption there.</li></ol><p><strong>Deeper question:</strong> B) The startup, as app provider. It places the grading system on the market under its name, so it is the provider of a High-risk system.</p><p><strong>Worked answers:</strong> Written: a general-purpose model in plain words, two Article 53 duties, why copyright matters, and the extra systemic-risk duties. Hands-on: a three-layer stack (model, app, users) with who is responsible for each.</p>",
+    "mistakes": [
+     "Thinking every AI model is general-purpose",
+     "Thinking open-source models have no duties at all",
+     "Blaming only the model maker for an app built on it"
+    ],
+    "ext": "Read a public training-content summary for any AI model and list what it tells you and what it leaves out.",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689, Arts. 51, 53, 55, 56, 101; Art. 3(63)"
+     }
+    ]
+   },
+   {
+    "goal": "Students tell provider, deployer, importer and distributor apart, explain AI literacy under Article 4 as amended, and say who must do a FRIA.",
+    "answers": "<p><strong>Practice answers:</strong></p><ol><li>D) Deployer. A deployer uses an AI system under its authority in its professional work (Art. 3(4)).</li><li>C) Article 4. Article 4 covers AI literacy.</li><li>B) Some deployers, like public bodies. Article 27 places the FRIA on certain deployers.</li></ol><p><strong>Deeper question:</strong> A) The importer. An importer is based in the EU and places on the market AI bearing the name of a company outside the EU (Art. 3(6)).</p><p><strong>Worked answers:</strong> Written: four roles with MasidQuiz examples, and what a FRIA checks. Hands-on: four supply-chain boxes with role, duty and article, plus a students' box with one right.</p>",
+    "mistakes": [
+     "Mixing up importer (brings AI into the EU) and distributor (resells it)",
+     "Thinking every deployer must do a FRIA",
+     "Missing that a deployer can become a provider (Art. 25)"
+    ],
+    "ext": "Map the roles for Ask Mar: who builds it, who uses it, and who checks it before students use it?",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689, Art. 3(3) to (8), Arts. 23 to 27"
+     },
+     {
+      "t": "Regulation (EU) 2026/1744, new wording of Art. 4 (AI literacy)"
+     }
+    ]
+   },
+   {
+    "goal": "Students explain who enforces the Act, name the three fine tiers, read the timeline as it stands, and link the Act to ISO/IEC 42001 and the NIST AI RMF.",
+    "answers": "<p><strong>Practice answers:</strong></p><ol><li>A) EUR 35 million or 7% of turnover. Article 99(3) sets the top tier for banned practices.</li><li>B) Up to EUR 7.5 million or 1%. Article 99(5) covers incorrect, incomplete or misleading information.</li><li>D) EU AI Act: a binding law. ISO/IEC 42001 is a voluntary standard and the NIST AI RMF is voluntary guidance.</li></ol><p><strong>Deeper question:</strong> C) 2 December 2027. School placement is an Annex III use, and Annex III High-risk rules apply from 2 December 2027.</p><p><strong>Worked answers:</strong> Written: who enforces, one fine tier with amount and percentage, and how the Act works with NIST or ISO/IEC 42001. Hands-on: a vertical timeline with the student's age at each date, plus dates for tools from 'Sort the AI'.</p>",
+    "mistakes": [
+     "Using the old 2 August 2026 date for Annex III High-risk rules",
+     "Thinking the Digital Omnibus is still a proposal (it has been law since 27 July 2026)",
+     "Treating a certificate as proof that the Act is followed"
+    ],
+    "ext": "Debate: should fines be a share of turnover or a fixed amount? Use one giant company and one small startup.",
+    "read": [
+     {
+      "t": "Regulation (EU) 2024/1689, Arts. 85, 99, 101, 111, 113"
+     },
+     {
+      "t": "Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal, 24 July 2026"
+     },
+     {
+      "t": "European Commission, AI Act Service Desk, \"Timeline for the Implementation of the EU AI Act\""
+     }
+    ]
+   }
+  ],
+  "capstone": "The Act doesn't apply to Red Arrow (not offered in the EU); it is an exercise. Today's FAQ-only Ask Mar arguably isn't an \"AI system\" under Art. 3(1) because it matches keywords to written answers rather than inferring outputs; accept well-argued answers either way. With AMA-1 (planned), it would be a chatbot under Art. 50(1) (must tell users it is AI) and not High-risk: it doesn't admit, grade, steer learning, assess level or watch for cheating (Annex III, point 3). Today's screen line \"Mar is a learning helper, not a person\" doesn't say \"AI\", so for AMA-1 a stronger notice that says \"AI\" is planned. Relevant ban to discuss: Art. 5(1)(b), exploiting age-related vulnerability; Ask Mar's refusals and no-data design are the counter-example. Art. 4 AI literacy maps to this project's teacher training."
+ }
+}

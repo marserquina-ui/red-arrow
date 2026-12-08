@@ -43,7 +43,9 @@ module.exports = {
         { id: "cb-fair", title: "Fairness and bias", status: "planned" },
         { id: "cb-privacy", title: "Data privacy in the Philippines", status: "planned" },
         { id: "cb-secai", title: "Defending AI systems", status: "planned" },
-        { id: "cb-policy", title: "AI policy and governance", status: "planned" }
+        { id: "cb-euact", title: "The EU AI Act", status: "built", lessons: 8, path: 1 },
+        { id: "cb-nist", title: "NIST AI Risk Management Framework", status: "built", lessons: 10, path: 2 },
+        { id: "cb-iso", title: "AI management systems (ISO/IEC 42001)", status: "built", lessons: 9, path: 3 }
       ] },
     { id: "college", name: "Getting ready for college", fil: "Paghahanda para sa kolehiyo",
       blurb: ["Projects, study skills and applying to AI and IT programs.", "Mga proyekto, study skills at pag-apply sa mga AI at IT program."],
@@ -54,6 +56,8 @@ module.exports = {
         { id: "cb-apply", title: "Applying to AI and IT programs", status: "planned" }
       ] }
   ],
-  /* Every course has 6 lessons, a capstone, a 10-question unit test and one 8-step sim. */
+  /* Every course has 6 lessons (or the lessons count set on the course, e.g. cb-iso has 9), a capstone, a 10-question unit test and one 8-step sim. */
+  /* AI rules path: courses with a path number are shown as "AI rules · Course N of 3". Never locked. */
+  pathLabel: "AI rules",
   perCourse: { lessons: 6, sims: 1 }
 };

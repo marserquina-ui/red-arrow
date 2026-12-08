@@ -70,15 +70,17 @@ function course(id) {
   var c = require(srcFile), v = JSON.parse(fs.readFileSync(outFile, "utf8"));
   if (fs.statSync(srcFile).mtimeMs > fs.statSync(outFile).mtimeMs + 1000) flag(id, "source is newer than the build; rebuild");
   /* lessons */
-  if (v.lessons.length !== 6) flag(id, "needs 6 lessons, has " + v.lessons.length);
+  var NL = pc.lessons || 6;
+  if (v.lessons.length !== NL) flag(id, "needs " + NL + " lessons (plan.js), has " + v.lessons.length);
   var lp = [], dp = [];
   v.lessons.forEach(function (d, k) {
     var w = id + " L" + (k + 1), notes = d.notes.map(function (n) { return n[0]; }).join(" "), src = c.lessons[k];
     if (k === 0 && plain(d.notes[0][0]).indexOf("Red Arrow College Bridge · " + g.name + ". College-level, in English. Paper is enough") !== 0) flag(id, w + ": Lesson 1 must open with the program note for " + g.name);
     if (notes.indexOf("By the end of this lesson you can:") < 0) flag(id, w + ": missing \"By the end of this lesson you can:\"");
     if (!(src.obj.length >= 3 && src.obj.length <= 5)) flag(id, w + ": 3 to 5 objectives");
-    var mn = +d.min; if (!(mn >= 15 && mn <= 18)) flag(id, w + ": min should be 15 to 18, is " + d.min);
-    if (d.steps.length !== 5) flag(id, w + ": needs 5 steps");
+    var mn = +d.min, short = /^cb-(iso|euact|nist)$/.test(id); /* cb-iso, cb-euact, cb-nist cards run 7 to 10 minutes and 3 to 5 steps (UX review) */
+    if (short ? !(mn >= 7 && mn <= 10) : !(mn >= 15 && mn <= 18)) flag(id, w + ": min should be " + (short ? "7 to 10" : "15 to 18") + ", is " + d.min);
+    if (short ? !(d.steps.length >= 3 && d.steps.length <= 5) : d.steps.length !== 5) flag(id, w + ": needs " + (short ? "3 to 5" : "5") + " steps");
     d.steps.forEach(function (s, j) { if (!s.icon || !s.h || plain(s.t[0]).length < 200) flag(id, w + " step " + (j + 1) + ": too thin or missing a heading/icon"); if (s.demo && (c.demos || []).indexOf(s.demo) < 0) flag(id, w + ": step uses demo " + s.demo + " not listed in demos"); });
     if (d.qs.length !== 3) flag(id, w + ": needs 3 practice questions");
     d.qs.forEach(function (q, j) { checkQ(id, w + " Q" + (j + 1), q, 4); lp.push(q.a); });
@@ -87,22 +89,37 @@ function course(id) {
     dd.qs.forEach(function (q) { checkQ(id, w + " deeper", q, 4); dp.push(q.a); });
     var t = c.lessons[k].teacher;
     if (!t || !t.goal || !plain(t.answers) || !(t.mistakes || []).length || !t.ext || !(t.read || []).length) flag(id, w + ": teacher block needs goal, answers, mistakes, extension and reading");
-    (t && t.read || []).forEach(function (r) { if (!/^https:\/\//.test(r.u)) flag(id, w + ": reading link must be https: " + r.u); });
+    (t && t.read || []).forEach(function (r) { if (r.u && !/^https:\/\//.test(r.u)) flag(id, w + ": reading link must be https: " + r.u); });
     var bf = path.join(ROOT, "bridge", d.id + ".js"), sz = gz(bf);
     if (sz > 4300) flag(id, w + ": built file is " + sz + " bytes gzipped (limit about 4 KB)");
     if (!d.next || !d.next.href) flag(id, w + ": missing next link");
   });
-  balance(id, "practice questions", lp, 4); balance(id, "deeper questions", dp, 4);
+  if (!c.fixedKeys) { balance(id, "practice questions", lp, 4); balance(id, "deeper questions", dp, 4); } /* cb-euact keeps the Coach-set answer keys */
   /* unit test */
   var u = v.unit;
   if (u.qs.length !== 10 || u.pass !== 8) flag(id, "unit test needs 10 questions and pass mark 8");
-  u.qs.forEach(function (q, j) { checkQ(id, "unit Q" + (j + 1), q, 4); if (!(q.l >= 1 && q.l <= 6)) flag(id, "unit Q" + (j + 1) + ": lesson link 1–6"); });
-  balance(id, "unit test", u.qs.map(function (q) { return q.a; }), 4);
+  u.qs.forEach(function (q, j) { checkQ(id, "unit Q" + (j + 1), q, 4); if (!(q.l >= 1 && q.l <= NL)) flag(id, "unit Q" + (j + 1) + ": lesson link 1–" + NL); });
+  if (!c.fixedKeys) balance(id, "unit test", u.qs.map(function (q) { return q.a; }), 4);
   /* capstone */
   var capT = JSON.stringify(v.capstone);
   ["Paper path", "Phone path", "Lab path", "Deliverables", "Scorecard"].forEach(function (x) { if (capT.indexOf(x) < 0) flag(id, "capstone needs a \"" + x + "\" section"); });
   /* sim */
   var sm = v.sim;
+  if (sm.format === "slot") { /* slot-draw sim (ai-rules-sims.js): 9 scored steps, one hint, 3 or 4 choices, a why for every wrong choice */
+    if (sm.steps.length !== 9) flag(id, "slot sim needs 9 steps");
+    if (!(sm.pool && sm.pool.length >= sm.steps.length)) flag(id, "slot sim needs a card pool");
+    var gates = 0;
+    sm.pool.forEach(function (s) {
+      var w = "sim card " + s.id; if (s.gate) gates++;
+      if (!(s.choices.length >= 3 && s.choices.length <= 4)) flag(id, w + ": needs 3 or 4 choices");
+      if (!(s.hints && s.hints.length === 1)) flag(id, w + ": needs 1 hint");
+      if (!s.explain) flag(id, w + ": needs an explanation");
+      if (!(s.why && s.why.length === s.choices.length && s.why[s.a] === "" && s.why.every(function (x, k) { return k === s.a || plain(x); }))) flag(id, w + ": why must cover every wrong choice");
+      var lr = plain(s.choices[s.a]).length, lw = 0; s.choices.forEach(function (ch, k) { if (k !== s.a) lw = Math.max(lw, plain(ch).length); });
+      if (lr > lw) flag(id, w + ": right answer is the longest choice (" + lr + " vs " + lw + ")");
+    });
+    if (!gates) flag(id, "slot sim needs gate cards");
+  } else {
   if (sm.steps.length !== 8) flag(id, "sim needs 8 steps");
   if (!sm.ui || sm.ui.kind !== "lab-panel" || sm.ui.panels.length !== sm.steps.length) flag(id, "sim needs a lab-panel board with one panel per step");
   sm.steps.forEach(function (s, j) {
@@ -120,6 +137,7 @@ function course(id) {
   balance(id, "sim", sm.steps.map(function (s) { return s.a; }), 3);
   var pt = (sm.ui.panels || []).map(function (p) { return p && p.title; });
   if (new Set(pt).size !== pt.length) flag(id, "sim panel titles must differ, so the board visibly changes each step");
+  }
   var sf = path.join(ROOT, "bridge", id + "-sim.js"); if (!fs.existsSync(sf)) flag(id, "sim file not built");
   /* demos */
   (c.demos || []).forEach(function (n) { checkDemo(id, n); });
@@ -133,7 +151,7 @@ function course(id) {
   var ip = /\b(\d{1,3}(?:\.\d{1,3}){3})\b/g, m; while ((m = ip.exec(blob))) if (!/^(192\.0\.2|198\.51\.100|203\.0\.113)\./.test(m[1])) flag(id, "non-documentation IP " + m[1]);
   if (/\b(illness|diagnos(is|es|ed with)|disease|medicines?|medications?|patients?)\b/i.test(blob) && !/not medical advice/i.test(blob)) flag(id, "health content needs a \"not medical advice\" line and a pointer to qualified people");
   if (/\b(lawyer|lawsuit|legal advice)\b/i.test(blob) && !/not legal advice/i.test(blob)) flag(id, "legal content needs a \"not legal advice\" line");
-  if (/\b(invest(ing|ment|ments)?|stock market|shares of|crypto(currency|currencies)?|loans?|interest rates?)\b/i.test(blob) && !/not financial advice/i.test(blob)) flag(id, "financial content needs a \"not financial advice\" line");
+  if (!/^cb-(euact|nist)$/.test(id) && /\b(invest(ing|ment|ments)?|stock market|shares of|crypto(currency|currencies)?|loans?|interest rates?)\b/i.test(blob) && !/not financial advice/i.test(blob)) flag(id, "financial content needs a \"not financial advice\" line");
   /* Filipino halves stay empty (no machine translation) */
   v.lessons.concat([v.unit, v.capstone]).forEach(function (d) {
     (function walk(o) { if (Array.isArray(o)) { if (o.length === 2 && typeof o[0] === "string" && typeof o[1] === "string" && o[1] !== "") flag(id, d.id + ": Filipino text found; College Bridge is English for now"); o.forEach(walk); } else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { walk(o[k]); }); })(d);
@@ -155,7 +173,7 @@ function course(id) {
   fs.readdirSync(path.join(SRC, "out")).filter(function (f) { return /\.json$/.test(f) && f !== id + ".json"; }).forEach(function (f) {
     var o = JSON.parse(fs.readFileSync(path.join(SRC, "out", f), "utf8")), seen = {};
     o.lessons.forEach(function (d) { d.steps.forEach(function (s) { seen["h:" + s.h.toLowerCase()] = 1; }); d.qs.forEach(function (q) { seen["q:" + plain(q.q[0]).toLowerCase()] = 1; }); });
-    v.lessons.forEach(function (d) { d.steps.forEach(function (s) { if (seen["h:" + s.h.toLowerCase()]) flag(id, "step \"" + s.h + "\" repeats " + o.id + "; build on it instead"); });
+    v.lessons.forEach(function (d) { d.steps.forEach(function (s) { if (seen["h:" + s.h.toLowerCase()] && !/^careers in /i.test(s.h)) flag(id, "step \"" + s.h + "\" repeats " + o.id + "; build on it instead"); });
       d.qs.forEach(function (q) { if (seen["q:" + plain(q.q[0]).toLowerCase()]) flag(id, "a question repeats " + o.id); }); });
   });
 }

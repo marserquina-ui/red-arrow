@@ -503,9 +503,7 @@
       if (!p) return;
       wrap.appendChild(api.h("p", { class: "kicker", text: api.T("Data panel ", "Data panel ") + (i + 1) + "/" + ui.panels.length }));
       wrap.appendChild(api.h("h2", { class: "lab-title", text: p.title }));
-      var tb = api.h("table", { class: "lab-table" }), hr = api.h("tr");
-      (p.cols || []).forEach(function (c) { hr.appendChild(api.h("th", { scope: "col", text: c })); });
-      tb.appendChild(api.h("thead", {}, [hr]));
+      var tb = api.h("table", { class: "lab-table" });
       var body = api.h("tbody");
       (p.rows || []).forEach(function (r) {
         var tr = api.h("tr");
@@ -552,5 +550,114 @@
     return fn(root, sim.ui) || { setStep: function () {} };
   }
 
+
+  root.RA2SimExtra = function (x) {
+    function boardEl(){return document.querySelector(".sim-ui-host")}
+    function clearHoist(){var board=boardEl();if(!board)return;var prev=board.previousElementSibling;while(prev&&(prev.classList.contains("scen")||prev.classList.contains("dots"))){var rem=prev;prev=prev.previousElementSibling;rem.parentNode.removeChild(rem)}}
+    function hoist(){var board=boardEl();if(!board||!board.querySelector(".lab-panel"))return;clearHoist();var p=board.parentNode,box=board.nextElementSibling,scen=box&&box.querySelector&&box.querySelector(".scen"),dots=box&&box.querySelector&&box.querySelector(".dots");if(dots)p.insertBefore(dots,board);if(scen)p.insertBefore(scen,board)}
+
+    function gateShow(x){
+      if(!x.s.gate)return;
+      var sm=[].filter.call(x.act.querySelectorAll("button"),function(b){return /Show me|Ipakita/.test(b.textContent)})[0];
+      if(sm) sm.addEventListener("click",function(){ var sims=window.RA2BridgeSims||{},S,k; for(k in sims){if(sims[k]&&sims[k]._gates!==undefined)S=sims[k];} if(S) S._gates[x.s.gate]=false; }, true);
+    }
+    function bindEv(x){
+      var ev=x.s&&x.s.ev; if(!ev){gateShow(x);return;}
+      var armed=false;
+      var obs=new MutationObserver(function(){
+        if(armed||!x.fb.querySelector(".fb-good"))return;
+        armed=true; obs.disconnect();
+        if(x.s.gate){var pack=window.RA2BridgeSims&&window.RA2BridgeSims[(x.s&&window.RA2SimCourse)||""];}
+        var sims=window.RA2BridgeSims||{}, S=null, k;
+        for(k in sims){ if(sims[k]&&sims[k]._gates!==undefined) S=sims[k]; }
+        if(x.s.gate&&S) S._gates[x.s.gate]=true;
+        var nx=[].filter.call(x.act.querySelectorAll("button"),function(b){return /^(Next|Finish|Susunod|Tapusin)$/.test(b.textContent.trim())})[0];
+        if(nx){nx.setAttribute("hidden","");nx.disabled=true}
+        var box=x.h("div",{class:"ev-q"});
+        box.appendChild(x.h("p",{class:"kicker",text:x.T("Which evidence proves it?","Aling ebidensya ang nagpapatunay?")}));
+        box.appendChild(x.h("p",{class:"quiz-q",text:ev.q}));
+        var list=x.h("div",{class:"choices"}), sel=null, tries=0, hn=0;
+        ev.choices.forEach(function(c,j){
+          var b=x.h("button",{type:"button",class:"choice"});b.appendChild(x.h("span",{class:"deep-letter",text:(j+1)+"."}));b.appendChild(x.h("span",{class:"choice-text",text:c}));
+          b.onclick=function(){ if(box.getAttribute("data-done"))return; sel=j; [].forEach.call(list.children,function(el){el.classList.remove("selected")}); b.classList.add("selected"); };
+          list.appendChild(b);
+        });
+        box.appendChild(list);
+        var evFb=x.h("div",{role:"status","aria-live":"polite"}); box.appendChild(evFb);
+        var evChk=x.h("button",{type:"button",class:"btn btn-solid",text:x.T("Check evidence","Tingnan ang ebidensya")});
+        evChk.onclick=function(){
+          if(sel==null){evFb.innerHTML="<div class='fb-soft'>"+x.T("Pick an answer first","Pumili muna ng sagot")+"</div>";return}
+          tries++;
+          if(sel===ev.a){
+            box.setAttribute("data-done","1"); evChk.disabled=true;
+            if(x.addPts) x.addPts(tries===1?10:5); else if(x.mark) x.mark(tries===1?10:5,true);
+            evFb.innerHTML="<div class='fb-good'><strong>"+x.T("Correct: ","Tama: ")+String(x.s.choices[x.s.a]).split(":")[0]+".</strong> "+(x.s.explain||"")+" "+(ev.explain||"")+"</div>";
+            if(nx){nx.removeAttribute("hidden");nx.disabled=false;nx.focus({preventScroll:true})}
+          } else {
+            evFb.innerHTML="<div class='fb-soft'><strong>"+x.T("Not quite — that's okay.","Hindi pa — ayos lang.")+"</strong> "+((ev.why&&ev.why[sel])||"")+"</div>";
+            evChk.textContent=x.T("Try again","Subukan ulit");
+          }
+        };
+        var evShow=x.h("button",{type:"button",class:"btn btn-outline sim-show",text:x.T("Show me","Ipakita")});
+        evShow.onclick=function(){
+          box.setAttribute("data-done","1"); evChk.disabled=true; evShow.remove();
+          if(x.addPts) x.addPts(0);
+          evFb.innerHTML="<div class='fb-soft'><strong>"+x.T("Answer: ","Sagot: ")+String(x.s.choices[x.s.a]).split(":")[0]+".</strong> "+(x.s.explain||"")+" "+ev.choices[ev.a]+". "+(ev.explain||"")+"</div>";
+          if(nx){nx.removeAttribute("hidden");nx.disabled=false}
+        };
+        x.act.insertBefore(evChk, nx||null); x.act.insertBefore(evShow, nx||null);
+        x.fb.appendChild(box);
+      });
+      obs.observe(x.fb,{childList:true,subtree:true});
+      /* Show me on the verdict of a pass-gate item counts as a failed gate */
+      gateShow(x);
+    }
+    setTimeout(hoist,0);
+    if(!root._raHoistEnd){root._raHoistEnd=true;document.addEventListener("click",function(e){var t=e.target;if(t&&/^(Finish|Tapusin)$/.test((t.textContent||"").trim()))setTimeout(clearHoist,0)},true)}
+    var sm = x.h("button", { type: "button", class: "btn btn-outline sim-show", text: x.T("Show me", "Ipakita") });
+    sm.onclick = function () {
+      if (sm.disabled) return;
+      x.mark(0, false); x.finish();
+      var box = x.h("div", { class: "fb-soft" }); box.innerHTML = "<strong>" + x.T("Answer:", "Sagot:") + "</strong> " + x.s.explain;
+      x.fb.appendChild(box); sm.remove();
+      var nx = x.h("button", { type: "button", class: "btn btn-solid", text: x.i + 1 < x.n ? x.T("Next", "Susunod") : x.T("Finish", "Tapusin"), onclick: function () { x.next(); } });
+      x.act.appendChild(nx);
+    };
+    x.act.appendChild(sm); bindEv(x);
+    /* once the answer is right, Show me goes away (it would otherwise reset first-try and gates) */
+    new MutationObserver(function(){ if(x.fb.querySelector(".fb-good")&&sm.parentNode) sm.remove(); }).observe(x.fb,{childList:true,subtree:true});
+    setTimeout(function(){ /* after the runner has put the actions into the card */
+    var sims=window.RA2BridgeSims||{},raw=x.s,k; for(k in sims){var q=sims[k]&&sims[k].steps&&sims[k].steps[x.i]; if(q&&q.id&&q.id===x.s.id)raw=q;} /* stepLang drops bins and note */
+    var card=x.act.parentNode, BC={"Banned":"#b3261e","High-risk":"#c26a00","Must tell users":"#1d6fb8","Minimal":"var(--muted)"};
+    /* EU "Sort the AI": each bin answer starts with its icon and level chip (icon + words + colour, never colour alone) */
+    if(raw.bins&&card){var L=card.querySelector(".choices");if(L)[].forEach.call(L.children,function(b,j){var bn=raw.bins[j];if(!bn)return;var t=b.textContent.replace(/^\d+\.\s*/,""),i=t.indexOf(": "),body=i>=0?t.slice(i+2):t;
+      b.textContent="";b.appendChild(x.h("span",{class:"deep-letter",text:(j+1)+"."}));var ct=x.h("span",{class:"choice-text"});ct.appendChild(x.h("span",{class:"bin-chip",style:"display:inline-flex;align-items:center;gap:.3rem;font-weight:700;padding:.05rem .55rem;margin-right:.35rem;border:2px solid "+BC[bn[1]]+";border-radius:999px"},[x.h("span",{"aria-hidden":"true",text:bn[0]}),x.T(bn[1],bn[2])]));ct.appendChild(document.createTextNode(body));b.appendChild(ct);});}
+    /* card-level line, shown under the card whatever the student picks */
+    if(raw.note&&card)card.appendChild(x.h("p",{class:"sim-note",style:"margin:1rem 0 0;padding:.75rem 1rem;border-left:4px solid var(--line);font-weight:600;text-align:left",text:x.T(raw.note[0],raw.note[1])}));
+    },0);
+  };
+
+  /* College Bridge course path note on sim pages (kept here, not in v2.js, for the learn-page JS budget) */
+  root.RA2SimPath = function (m, s, h, T, st) {var sp=s.path,pw=h("div",{class:"cb-path",role:"note"},[h("p",{class:"cb-path-n",text:sp.label+" · "+T("Course","Kurso")+" "+sp.n+" "+T("of","sa")+" "+sp.of})]),pst=false,pk;for(pk in st.m){if(pk.indexOf(sp.first.id+"-")===0&&st.m[pk]>0)pst=true}if(sp.n>1&&!pst)pw.appendChild(h("a",{class:"cb-path-start",href:sp.first.href},[T("Start with Course 1","Magsimula sa Kurso 1")+": "+sp.first.title+" ",h("span",{"aria-hidden":"true",text:"→"})]));m.insertBefore(pw,m.querySelector(".kicker"));
+   /* ISO sim has no Filipino card text yet: in FIL, the plain no-Filipino line (DRAFT, NSR A35) replaces the site "Draft na salin" banner, so there is one notice */
+   if(document.documentElement.lang==="fil"&&s.bridge){var nz=function(v){return typeof v==="string"?!!v.trim():Array.isArray(v)?v.some(nz):false},hf=(function scan(o){if(Array.isArray(o))return o.some(scan);if(o&&typeof o==="object")return Object.keys(o).some(function(k){return (/_fil$|Fil$/.test(k)&&nz(o[k]))||scan(o[k])});return false})(s);
+    if(!hf){document.querySelectorAll(".draft-banner").forEach(function(e){e.remove()});if(!m.querySelector(".no-fil-note")){var nn=h("p",{class:"draft-note no-fil-note",role:"note",text:"Wala pang Filipino ang araling ito. English muna."}),tt=m.querySelector("h1.page-title");if(tt)tt.parentNode.insertBefore(nn,tt.nextSibling);else m.appendChild(nn)}}}};
+  /* Sim result screen (all sims): pass chip, score, level and what it means, and the way back. */
+  root.RA2SimEnd = function (box, x) {
+    var h = x.h, T = x.T, s = x.s, need = Math.ceil(x.max * 0.8), gate = x.pts >= need && !x.pass;
+    var res = h("h2", { tabindex: "-1", class: "res-h", text: x.pass ? T("You passed!", "Pasado ka!") : T("Your result", "Your result") });
+    var chip = h("p", { class: "res-chip " + (x.pass ? "res-pass" : "res-not") }, [h("span", { "aria-hidden": "true", text: x.pass ? "✓ " : "" }), x.pass ? T("Passed", "Pasado") : gate ? T("Not yet: get both gate questions right", "Hindi pa: sagutin nang tama ang dalawang gate na tanong") : T("Not yet: " + need + " to pass", "Hindi pa: " + need + " ang kailangan para pumasa")]);
+    var why = [0, T("you have started.", "nagsimula ka na."), T("you know the basics. Pass to reach Proficient.", "alam mo na ang basic. Pumasa para maging Mahusay."), T("you passed once. Pass again to reach Mastered.", "isang beses kang pumasa. Pumasa ulit para maging Dalubhasa."), T("you passed twice. Nice work!", "dalawang beses kang pumasa. Magaling!")][x.lvl || 1];
+    var u = {}; try { u = JSON.parse(sessionStorage.getItem("ra-ui") || "{}"); } catch (e) { u = {}; }
+    if (u.bsim === s.course + "-sim" && Date.now() - u.bt < 36e5) { x.from = u.bl; x.step = String(u.bs); } /* the sim box stored where the student came from (session only) */
+    var ok = /^cb-[a-z]+-l\d{1,2}$/.test(x.from || ""), back = ok ? "lesson.html?id=" + x.from + (/^\d{1,2}$/.test(x.step || "") ? "#step-" + x.step : "") : x.s.bridge ? "learn.html?course=college-bridge" : "learn.html";
+    box.appendChild(h("div", { class: "quiz" }, [res, chip,
+      h("p", { text: T("Score: ", "Puntos: ") + x.pts + "/" + x.max + " · " + T("first-try correct: ", "tama sa unang subok: ") + x.ok + "/" + x.n }),
+      h("p", {}, [T("Level: ", "Antas: "), x.lv]), h("p", { class: "res-why", text: T("Level ", "Antas ") + (T(["", "Attempted", "Familiar", "Proficient", "Mastered"], ["", "Sinubukan", "Pamilyar", "Mahusay", "Dalubhasa"])[x.lvl || 1]) + ": " + why }),
+      h("p", { class: "muted", text: x.sp >= 2 ? T("Badge unlocked: ", "Nakuha ang badge: ") + s.badge : T("Score at least 80% of points to pass. Hints or retries are worth 5 points.", "Kailangan 80% ng puntos para pumasa. 5 puntos ang hint o ulit.") }),
+      h("div", { class: "quiz-actions" }, [h("button", { type: "button", class: "btn btn-outline", text: T("Try again", "Subukan ulit"), onclick: x.restart }),
+        h("a", { class: "btn btn-solid", href: back, text: ok ? T("Back to lesson", "Bumalik sa aralin") : s.bridge ? T("Back to College Bridge", "Bumalik sa College Bridge") : T("Back to courses", "Bumalik sa mga kurso"), onclick: function () { box.innerHTML = ""; } })])]));
+    res.focus();
+  };
   root.RA2SimUI = { mount: mount };
 })(typeof window !== "undefined" ? window : this);

@@ -26,18 +26,22 @@ var DEMOS = {
   "cb-calc-gd": [[[], "η = 0.25, step 0: c = 0, loss = 33.67", "≈ 33.67"], [["Step"], "step 1: c = 2.5, loss = 14.92", "33.67, 14.92"], [["Step"], "step 2: c = 3.75, loss = 10.23", "14.92, 10.23"], [["η = 1.1", "Step", "Step"], "step 2: c = −2.2, loss = 60.51", "44.67, 60.51"], [["η = 0.5", "Step"], "step 1: c = 5, loss = 8.67", "≈ 8.67"]],
   "cb-py-trace": [[[], "total = 0 (before the loop)", null], [["Next line", "Next line"], "r = 12, total = 12", "0 → 12 → 12 → 19 → 39"], [["Next line", "Next line", "Next line", "Next line", "Next line", "Next line", "Next line"], "Loop done. print(total) shows 39", "0 → 12 → 12 → 19 → 39"], [["Reset"], "total = 0 (before the loop)", null]],
   "cb-algo-bsearch": [[[], "Find 52: lo = 0, hi = 14.", null], [["Next comparison"], "Check 1: lo = 0, hi = 14, mid = 7, prices[7] = 38 < 52, so lo = 8.", "mid = 7"], [["Next comparison", "Next comparison"], "Found 52 at index 9 after 3 comparisons.", "(9, 3)"], [["Find 20", "Next comparison", "Next comparison", "Next comparison", "Next comparison"], "Found 20 at index 4 after 4 comparisons.", null], [["Find 61", "Next comparison", "Next comparison", "Next comparison", "Next comparison", "Next comparison"], "61 is not in the list (4 comparisons).", "(-1, 4)"]],
+  "cb-iso-risk": [[[], "R1 Women scored lower: before 4 × 4 = 16 (high). After monthly fairness tests and human review: 2 × 4 = 8 (medium).", "2 × 4 = 8, medium"], [["R3"], "before 3 × 5 = 15 (high). After avoid: stop reading contacts: 1 × 5 = 5 (low).", "R3 Reads more phone data than needed"], [["R2"], "2 × 3 = 6 (low)", null], [["R5"], "before 4 × 3 = 12 (medium)", "R5 Staff rubber-stamp the AI"]],
   "cb-sql-join": [[[], "LEFT JOIN: Aling Nena 3, Mang Tonyo 2, Lola Ising 2, Kuya Ben 0 (4 stores).", "Kuya Ben | 0"], [["INNER JOIN"], "INNER JOIN: Aling Nena 3, Mang Tonyo 2, Lola Ising 2 (3 stores). Kuya Ben has no sales, so he disappears.", "Lola Ising | 2"], [["No ON"], "4 stores × 7 sales = 28 rows", "4 stores × 7 sales = 28 rows"]]
 };
 var fails = [], passes = 0;
 function ok(c, m) { if (c) passes++; else fails.push(m); }
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 var BENIGN = /Not implemented: (window\.scrollTo|HTMLMediaElement|navigation)|Could not load link|Could not load img/;
-function open(url, seed) {
+function open(url, seed, sess) {
   var errs = [], vc = new VirtualConsole();
   vc.on("error", function (e) { errs.push(String(e && e.stack || e)); });
   vc.on("jsdomError", function (e) { if (!BENIGN.test(String(e && e.message))) errs.push("jsdom: " + (e && e.message)); });
   var opts = { runScripts: "dangerously", resources: "usable", pretendToBeVisual: true, virtualConsole: vc };
+  opts.beforeParse = function (window) { window.Element.prototype.scrollIntoView = function () {}; };
+  if (sess) opts.beforeParse = function (window) { window.Element.prototype.scrollIntoView = function () {}; window.sessionStorage.setItem("ra-ui", JSON.stringify(sess)); };
   if (seed) opts.beforeParse = function (window) {
+    window.Element.prototype.scrollIntoView = function () {};
     var st = { m: seed.m || seed, pass: {}, pts: 0, badges: [], last: seed.last || "" };
     window.localStorage.setItem("ra2", JSON.stringify(st));
   };
@@ -54,8 +58,10 @@ function plain(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " "
 async function lessons(base) {
   for (var k = 0; k < view.lessons.length; k++) {
     var d = view.lessons[k], dom = await open(base + "/lesson.html?id=" + d.id), doc = dom.window.document;
-    try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length === 5; }); } catch (e) { ok(false, d.id + ": lesson did not render"); dom.window.close(); continue; }
-    ok(txt(doc.querySelector("h1")) === plain(d.title[0]), d.id + ": title");
+    try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length === d.steps.length; }); } catch (e) { ok(false, d.id + ": lesson did not render"); dom.window.close(); continue; }
+    var want=plain(d.title[0]), got=txt(doc.querySelector("h1")), short=want.replace(/ \((Clause[s]? [^)]+|overview)\)$/, "");
+    ok(got===want||got===short, d.id + ": title (got \"" + got + "\")");
+    if(/\(Clause/.test(want)) ok(!!doc.querySelector(".clause-chip"), d.id + ": clause chip");
     var qs = doc.querySelectorAll(".deep-q");
     ok(qs.length === 4, d.id + ": 3 practice + 1 deeper question, found " + qs.length);
     /* answer practice Q1 wrong, then right */
@@ -67,7 +73,8 @@ async function lessons(base) {
     /* teacher notes load on tap */
     var det = doc.querySelector("details.deep-teacher"); ok(!!det, d.id + ": teacher block");
     if (det) { det.open = true; det.dispatchEvent(new dom.window.Event("toggle"));
-      try { await until(dom, function (D) { return D.querySelector(".deep-teacher h3"); }); ok(txt(det).indexOf(view.teacher.lessons[k].goal.slice(0, 30)) >= 0, d.id + ": teacher goal shows"); }
+      try { await until(dom, function (D) { return D.querySelector(".deep-teacher h3"); }); ok(txt(det).indexOf(view.teacher.lessons[k].goal.slice(0, 30)) >= 0, d.id + ": teacher goal shows");
+        ok(det.querySelectorAll("a[href^=\"http\"]").length===0, d.id + ": teacher reading is plain text, no outside links"); }
       catch (e) { ok(false, d.id + ": teacher notes didn't load"); } }
     /* demo: tap through and compare with the lesson's worked example (DEMOS table) */
     var db = doc.querySelector(".deep-demo button"), dstep = d.steps.filter(function (s) { return s.demo; })[0];
@@ -95,14 +102,89 @@ async function capstone(base) {
     var t = txt(dom.window.document.querySelector("main"));
     ["Paper path", "Phone path", "Lab path", "Deliverables", "Scorecard"].forEach(function (x) { ok(t.indexOf(x) >= 0, "capstone: " + x); });
     ok(txt(dom.window.document.querySelector(".kicker")) === "Capstone", "capstone kicker");
+    if (view.capstone.sittings) { /* cb-nist: four standalone sittings, none locked */
+      var doc2 = dom.window.document, cards = doc2.querySelectorAll("button.cb-sit");
+      ok(cards.length === 4, "capstone: 4 sitting cards (" + cards.length + ")");
+      ok([].every.call(cards, function (c) { return !c.disabled && !c.hasAttribute("aria-disabled") && /^Sitting \d of 4 · about 8 min/.test(c.textContent); }), "capstone: cards are open and labeled 'Sitting N of 4 · about 8 min'");
+      for (var si = 0; si < 4; si++) {
+        cards[si].click(); await sleep(60);
+        var sv = doc2.querySelectorAll(".cb-sit-view")[si], rec = view.capstone.sittings[si].recap[0].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+        ok(!sv.hidden && txt(sv.querySelector(".deep-note")).indexOf(rec.replace("Recap: ", "")) >= 0, "sitting " + (si + 1) + ": recap line at the top");
+        ok(sv.querySelector("h2") && sv.firstElementChild === sv.querySelector("h2") && sv.children[1].className.indexOf("deep-note") >= 0, "sitting " + (si + 1) + ": heading, then recap, then the task");
+        var ta = sv.querySelector("textarea"), show2 = [].filter.call(sv.querySelectorAll("button"), function (b) { return /Show my teacher/.test(b.textContent); })[0], clr2 = [].filter.call(sv.querySelectorAll("button"), function (b) { return /Clear my answers/.test(b.textContent); })[0];
+        ok(txt(sv).indexOf("Saved on this phone until you close this tab. Never sent.") >= 0, "sitting " + (si + 1) + ": session-only line");
+        ok(!!show2 && show2.className.indexOf("btn-solid") >= 0 && !!clr2 && clr2.className.indexOf("btn-outline") >= 0, "sitting " + (si + 1) + ": Show my teacher primary, Clear secondary");
+        ta.value = "my row " + si; ta.dispatchEvent(new dom.window.Event("input"));
+        ok(dom.window.sessionStorage.getItem("ra-w-" + id + "-cap-" + (si + 1)) === "my row " + si, "sitting " + (si + 1) + ": saved in sessionStorage only");
+        ok(dom.window.localStorage.getItem("ra-w-" + id + "-cap-" + (si + 1)) === null, "sitting " + (si + 1) + ": not in localStorage");
+        clr2.click(); await sleep(40);
+        ok(ta.value === "" && !!doc2.querySelector(".ra-toast"), "sitting " + (si + 1) + ": cleared with an undo message");
+        doc2.querySelector(".ra-toast button").click(); await sleep(40);
+        ok(ta.value === "my row " + si, "sitting " + (si + 1) + ": undo restores");
+        clr2.click(); await sleep(40); var tt = doc2.querySelector(".ra-toast"); if (tt) tt.remove();
+        doc2.querySelector(".cb-sit-back").click(); await sleep(40);
+        ok(sv.hidden && doc2.querySelector(".cb-sit-views").hidden, "sitting " + (si + 1) + ": back to the cards");
+      }
+    }
+    if (id === "cb-iso") {
+      var doc=dom.window.document;
+      ok(!!doc.querySelector("textarea"), "capstone: written box");
+      ok(t.indexOf("Saved on this phone until you close this tab. Never sent.") >= 0, "capstone: session-only save line");
+      var clr=[].filter.call(doc.querySelectorAll("button"), function (b) { return /Clear my answers/.test(b.textContent); })[0];
+      var show=[].filter.call(doc.querySelectorAll("button"), function (b) { return /Show my teacher/.test(b.textContent); })[0];
+      ok(!!clr && clr.className.indexOf("btn-outline")>=0, "capstone: clear is a secondary button");
+      ok(!!show && show.className.indexOf("btn-solid")>=0, "capstone: show teacher is a primary button");
+      ok(!/[\s>]Rubric:/.test(t) && ![].some.call(doc.querySelectorAll(".deep-checks label"), function(l){return /^Rubric:/.test(l.textContent.trim())}), "capstone: no Rubric prefix on checks");
+    }
   } catch (e) { ok(false, "capstone did not render"); }
   ok(dom._errs.length === 0, "capstone console errors: " + dom._errs.join(" | ")); dom.window.close();
 }
+async function simBoxes(base) { /* "Try it in the sim" boxes: link, session-only return point, back to the same step */
+  for (var k = 0; k < view.lessons.length; k++) {
+    var d = view.lessons[k], si = -1; d.steps.forEach(function (s, j) { if (s.box) si = j; });
+    if (si < 0) continue;
+    var dom = await open(base + "/lesson.html?id=" + d.id), doc = dom.window.document;
+    try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length === d.steps.length; }); } catch (e) { ok(false, d.id + ": lesson did not render"); dom.window.close(); continue; }
+    var a = doc.querySelector("#step-" + (si + 1) + " .deep-note a");
+    ok(!!a && a.getAttribute("href") === "sim.html?id=" + id + "-sim", d.id + ": sim box links to the sim");
+    if (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); a.click(); }
+    var ru = JSON.parse(dom.window.sessionStorage.getItem("ra-ui") || "{}");
+    ok(ru.bl === d.id && ru.bs === si + 1 && ru.bsim === id + "-sim", d.id + ": return point stored in session ra-ui " + JSON.stringify(ru));
+    ok(dom.window.localStorage.getItem("ra-ui") === null, d.id + ": return point not in localStorage");
+    dom.window.close();
+    /* back from the sim: link goes to that lesson step; the lesson then focuses the step heading and drops the return point */
+    var sd = await open(base + "/lesson.html?id=" + d.id + "#step-" + (si + 1), null, null), sdoc = sd.window.document;
+    try { await until(sd, function (D) { return D.activeElement && D.activeElement.tagName === "H2" && D.activeElement.closest("#step-" + (si + 1)); }); ok(true, ""); } catch (e) { ok(false, d.id + ": focus did not move to the step heading"); }
+    sd.window.close();
+  }
+  /* sim side: seeded return point gives Back to lesson */
+  var anyBox = view.lessons.filter(function (d) { return d.steps.some(function (s) { return s.box; }); })[0];
+  if (anyBox) {
+    var sj = view.lessons.indexOf(anyBox), stp = anyBox.steps.map(function (s, j) { return s.box ? j + 1 : 0; }).filter(Boolean)[0];
+    var dm = await open(base + "/sim.html?id=" + id + "-sim", null, { bl: anyBox.id, bs: stp, bt: Date.now(), bsim: id + "-sim" }), dd = dm.window.document;
+    await until(dm, function (D) { return D.querySelector(".choices"); });
+    var live = dm.window.RA2BridgeSims[id + "-sim"], N = live.steps.length;
+    for (var i = 0; i < N; i++) { var s = live.steps[i];
+      dd.querySelectorAll(".choices button.choice")[s.a].click();
+      [].filter.call(dd.querySelectorAll(".quiz-actions button"), function (b) { return /^(Check|Tingnan)/.test(b.textContent.trim()); })[0].click(); await sleep(30);
+      var go = [].filter.call(dd.querySelectorAll(".quiz-actions button"), function (b) { return /Next|Finish/.test(b.textContent) && !b.disabled && !b.hidden; })[0]; go.click(); await sleep(30); }
+    var back = [].filter.call(dd.querySelectorAll("a.btn"), function (x) { return /Back to lesson/.test(x.textContent); })[0];
+    ok(!!back && back.getAttribute("href") === "lesson.html?id=" + anyBox.id + "#step-" + stp, "sim: Back to lesson goes to " + anyBox.id + " step " + stp + " (got " + (back && back.getAttribute("href")) + ")");
+    ok(/✓ Passed/.test(txt(dd.querySelector("main"))), "sim: result shows the Passed chip");
+    ok(dm._errs.length === 0, "sim-from-box console errors: " + dm._errs.join(" | ")); dm.window.close();
+  }
+}
 async function unit(base) {
   var dom = await open(base + "/practice.html?id=" + id + "-unit"), doc = dom.window.document;
-  try { await until(dom, function (D) { return D.querySelectorAll(".deep-q").length === view.unit.qs.length; }); } catch (e) { ok(false, "unit test did not render"); return; }
-  [].forEach.call(doc.querySelectorAll(".deep-q"), function (box, k) { box.querySelectorAll("button.choice")[view.unit.qs[k].a].click(); });
-  [].filter.call(doc.querySelectorAll("button"), function (b) { return /Check my answers/.test(b.textContent); })[0].click();
+  try { await until(dom, function (D) { return D.querySelectorAll(".deep-q").length >= 1; }); } catch (e) { ok(false, "unit test did not render"); return; }
+  ok(txt(doc.querySelector("h1"))==="Unit test · "+view.unit.qs.length+" questions", "unit title is short: "+txt(doc.querySelector("h1")));
+  ok((txt(doc.body).match(new RegExp("Question 1 of "+view.unit.qs.length,"g"))||[]).length<=1, "unit shows Question 1 of N only once");
+  for (var ui = 0; ui < view.unit.qs.length; ui++) {
+    ok(/of 10/.test(txt(doc.querySelector(".deep-q .kicker"))||""), "unit shows progress on Q" + (ui + 1));
+    doc.querySelectorAll(".deep-q button.choice")[view.unit.qs[ui].a].click();
+    var go = [].filter.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Check my answers|Next/.test(b.textContent); })[0];
+    ok(!!go, "unit Q" + (ui + 1) + " next/check"); if (go) go.click();
+  }
   var h2 = await until(dom, function (D) { return [].filter.call(D.querySelectorAll("h2"), function (x) { return /\/10/.test(x.textContent); })[0]; });
   ok(/^10\/10 · You passed!/.test(txt(h2)), "unit test 10/10: " + txt(h2));
   ok(dom._errs.length === 0, "unit console errors: " + dom._errs.join(" | ")); dom.window.close();
@@ -111,19 +193,33 @@ async function sim(base, wrongFirst) {
   var dom = await open(base + "/sim.html?id=" + id + "-sim"), doc = dom.window.document, panels = [];
   try { await until(dom, function (D) { return D.querySelector(".lab-panel h2") && D.querySelector(".choices"); }); } catch (e) { ok(false, "sim did not render: " + dom._errs.join(" | ")); return; }
   for (var i = 0; i < view.sim.steps.length; i++) {
-    var s = view.sim.steps[i], title = txt(doc.querySelector(".lab-panel h2"));
+    /* choices are shuffled when the sim is drawn (prep), so read the live step the page is showing */
+    var live = dom.window.RA2BridgeSims && dom.window.RA2BridgeSims[id + "-sim"], s = (live && live.prep && live.steps || view.sim.steps)[i], title = txt(doc.querySelector(".lab-panel h2"));
+    if (view.sim.format === "slot") { /* slot-draw sim: panels repeat and depend on the drawn card, so just check a board shows */
+      ok(!!title && doc.querySelectorAll(".lab-table tbody tr").length > 0, "sim step " + (i + 1) + ": board shows (" + title + ")");
+    } else {
     ok(title === view.sim.ui.panels[i].title, "sim step " + (i + 1) + ": panel shows \"" + view.sim.ui.panels[i].title + "\" (got \"" + title + "\")");
     ok(panels.indexOf(title) < 0, "sim step " + (i + 1) + ": board changed"); panels.push(title);
     ok(doc.querySelectorAll(".lab-table tbody tr").length === view.sim.ui.panels[i].rows.length, "sim step " + (i + 1) + ": table rows");
+    }
     var ch = doc.querySelectorAll(".choices button.choice"), check = [].filter.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Check|Try again/.test(b.textContent); })[0];
-    if (wrongFirst && i === 0) { var w = (s.a + 1) % 3; ch[w].click(); check.click();
+    if (wrongFirst && i === 0) { var w = (s.a + 1) % s.choices.length; ch[w].click(); check.click();
       ok(txt(doc.querySelector(".fb-soft")).indexOf(s.why[w]) >= 0, "sim: wrong answer shows its why"); dom.window.close(); return; }
     ch[s.a].click(); check.click();
     ok(!!doc.querySelector(".fb-good"), "sim step " + (i + 1) + ": right answer accepted");
-    [].filter.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Next|Finish/.test(b.textContent); })[0].click();
+    if (s.ev) {
+      await until(dom, function (D) { return D.querySelector(".ev-q .choices button.choice"); });
+      var evCh = doc.querySelectorAll(".ev-q .choices button.choice");
+      evCh[s.ev.a].click();
+      var evCheck = [].filter.call(doc.querySelectorAll(".quiz-actions button, .ev-q button, main button"), function (b) { return /Check evidence|Tingnan ang ebidensya/.test(b.textContent); })[0];
+      ok(!!evCheck, "sim step " + (i + 1) + ": evidence check"); if (evCheck) evCheck.click();
+      await sleep(20);
+    }
+    var go = [].filter.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Next|Finish/.test(b.textContent) && !b.disabled && !b.hidden; })[0];
+    ok(!!go, "sim step " + (i + 1) + ": next/finish enabled"); if (go) go.click();
     await sleep(20);
   }
-  var res = txt(doc.querySelector(".quiz")); ok(/Score: 80\/80/.test(res) && /first-try correct: 8\/8/.test(res), "sim result 8/8: " + res.slice(0, 90));
+  var res = txt(doc.querySelector("main")); var NS = view.sim.steps.length, max = view.sim.format === "slot" ? NS * 10 : view.sim.steps.some(function (s) { return s.ev; }) ? 160 : 80; ok(new RegExp("Score: " + max + "/" + max).test(res) && new RegExp("first-try correct: " + NS + "/" + NS).test(res), "sim result 8/8: " + res.replace(/\s+/g, " ").slice(res.search(/Score:/), res.search(/Score:/)+80));
   var back = [].filter.call(doc.querySelectorAll("a"), function (a) { return /College Bridge/.test(a.textContent); })[0];
   ok(back && back.getAttribute("href") === "learn.html?course=college-bridge", "sim ends with a link back to College Bridge");
   ok(dom._errs.length === 0, "sim console errors: " + dom._errs.join(" | ")); dom.window.close();
@@ -142,24 +238,25 @@ async function page(base) {
     var list = courseList(doc);
     var links = [].map.call(doc.querySelectorAll(".lbr a"), function (a) { return a.getAttribute("href"); });
     ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && links.indexOf("sim.html?id=" + id + "-sim") >= 0 && links.indexOf("practice.html?id=" + id + "-unit") >= 0, "College Bridge page links the course: " + links.length + " links");
-    var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
-    ok(steps.length === 9, "built course lists 9 numbered items, found " + steps.length);
-    ok(/0\s*\/\s*9/.test(bar), "fresh course shows 0 / 9 done: " + bar);
+    var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar")), NI = view.lessons.length + 3;
+    ok(steps.length === NI, "built course lists " + NI + " numbered items, found " + steps.length);
+    ok(new RegExp("0\\s*/\\s*" + NI).test(bar), "fresh course shows 0 / " + NI + " done: " + bar);
     ok(steps[0].className.indexOf("is-cur") >= 0 && steps[0].className.indexOf("is-done") < 0, "item 1 is up next when nothing is done");
-    ok(txt(steps[0].querySelector(".pn")) === "1" && txt(steps[8].querySelector(".pn")) === "9", "items are numbered 1 through 9");
+    ok(txt(steps[0].querySelector(".pn")) === "1" && txt(steps[NI - 1].querySelector(".pn")) === String(NI), "items are numbered 1 through " + NI);
     var all = txt(list);
     ok(all.indexOf("Capstone: Capstone:") < 0, "no duplicate Capstone prefix");
     ok(all.indexOf("Unit test: Unit test") < 0, "no duplicate Unit test prefix");
     var titles=[].map.call(steps,function(li){return txt(li.querySelector("strong"))});
-    ok(titles[7]===capTitle, "capstone title: "+titles[7]);
-    ok(titles[8]==="Unit test", "unit test title: "+titles[8]);
+    ok(titles[NI-2]===capTitle, "capstone title: "+titles[NI-2]);
+    ok(titles[NI-1]==="Unit test", "unit test title: "+titles[NI-1]);
     ok((steps[0].querySelector("a").getAttribute("aria-label") || "").indexOf("1.") === 0, "item aria-label starts with the number");
     var groups = doc.querySelectorAll("details.lbr-g");
     ok(groups.length === 6, "six group dropdowns, found " + groups.length);
     var openG = [].filter.call(groups, function (g) { return g.hasAttribute("open"); });
     var closedG = [].filter.call(groups, function (g) { return !g.hasAttribute("open"); });
-    ok(openG.length === 2, "groups with an open course start expanded: " + openG.length);
-    ok(closedG.length === 4, "coming-soon groups start collapsed: " + closedG.length);
+    var cat = (dom.window.RA2Bridge || { groups: [] }).groups, nOpenG = cat.filter(function (g) { return g.courses.some(function (c) { return c.built; }); }).length;
+    ok(openG.length === nOpenG, "groups with an open course start expanded: " + openG.length + " of " + nOpenG);
+    ok(closedG.length === groups.length - nOpenG, "coming-soon groups start collapsed: " + closedG.length);
     ok([].every.call(openG, function (g) { return /\d+\s+of\s+\d+\s+open/.test(txt(g.querySelector(".lbr-st"))); }), "open groups show N of N open");
     ok([].every.call(closedG, function (g) { return /Coming soon/.test(txt(g.querySelector(".lbr-st"))); }), "collapsed groups show Coming soon");
     var nb = +((fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(/"built":(\d+)/) || [])[1] || 0);
@@ -170,9 +267,10 @@ async function page(base) {
     var soonLis = [].filter.call(doc.querySelectorAll(".lbr-c > li"), function (li) { return !li.querySelector("details"); });
     ok(soonLis.length > 0 && [].every.call(soonLis, function (li) { return /Coming soon/.test(txt(li)) && !li.querySelector("details"); }), "coming-soon courses have no dropdown, found " + soonLis.length);
     var closedC = [].filter.call(courseD, function (d) { return !d.hasAttribute("open"); })[0];
-    ok(closedC && closedC.querySelectorAll(".lstep").length === 9, "collapsed course still has 9 items in the DOM");
+    var nC = closedC ? closedC.querySelectorAll(".lstep").length : 0;
+    ok(closedC && nC >= 9, "collapsed course still has its " + nC + " items in the DOM");
     if (closedC) closedC.setAttribute("open", "");
-    ok(closedC && closedC.hasAttribute("open") && closedC.querySelectorAll(".lstep").length === 9, "opening a collapsed course still shows 9 items");
+    ok(closedC && closedC.hasAttribute("open") && closedC.querySelectorAll(".lstep").length === nC, "opening a collapsed course still shows " + nC + " items");
   } catch (e) { ok(false, "College Bridge page did not render: " + e.message); }
   ok(dom._errs.length === 0, "bridge page console errors: " + dom._errs.join(" | ")); dom.window.close();
   var seed = {}; seed[id + "-l1"] = 2; seed[id + "-l2"] = 2; seed[id + "-l3"] = 3;
@@ -181,7 +279,7 @@ async function page(base) {
     var list = courseList(doc);
     var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
     var doneN = list.querySelectorAll(".lstep.is-done").length;
-    ok(/3\s*\/\s*9/.test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
+    ok(new RegExp("3\\s*/\\s*" + (view.lessons.length + 3)).test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
     ok(steps[0].className.indexOf("is-done") >= 0 && steps[2].className.indexOf("is-done") >= 0 && steps[3].className.indexOf("is-cur") >= 0, "lessons 1-3 done, item 4 is up next");
     ok(/Done/.test(steps[0].querySelector("a").getAttribute("aria-label") || ""), "done item aria-label says Done");
     ok(/Up next/.test(steps[3].querySelector("a").getAttribute("aria-label") || ""), "next item aria-label says Up next");
@@ -213,9 +311,57 @@ async function page(base) {
   dom = await open(base + "/sim.html?id=soc"); try { await until(dom, function (D) { return D.querySelector(".choices"); }); ok(true, ""); } catch (e) { ok(false, "existing sim soc no longer renders"); }
   ok(dom._errs.length === 0, "soc sim console errors: " + dom._errs.join(" | ")); dom.window.close();
 }
+
+async function filNotice(base) { /* FIL on: lessons with no Filipino content show exactly one plain no-FIL line and no other draft notice; EN shows none; sims keep one DRAFT banner */
+  var NOTE = "Wala pang Filipino ang araling ito. English muna.";
+  function openL(url, lang) { var errs = [], vc = new VirtualConsole(); vc.on("jsdomError", function (e) { if (!BENIGN.test(String(e && e.message))) errs.push("jsdom: " + (e && e.message)); });
+    return JSDOM.fromURL(url, { runScripts: "dangerously", resources: "usable", pretendToBeVisual: true, virtualConsole: vc, beforeParse: function (w) { w.Element.prototype.scrollIntoView = function () {}; w.localStorage.setItem("ra-lang", lang); } }).then(function (d) { d._errs = errs; return d; }); }
+  var writtenPages = 0;
+  var pages = view.lessons.map(function (d) { return "/lesson.html?id=" + d.id; }).concat(["/practice.html?id=" + id + "-cap", "/practice.html?id=" + id + "-unit"]);
+  for (var i = 0; i < pages.length; i++) for (var L = 0; L < 2; L++) {
+    var lang = L ? "en" : "fil", dom = await openL(base + pages[i], lang), doc = dom.window.document;
+    try { await until(dom, function (D) { return D.querySelector("main h1.page-title"); }); } catch (e) { ok(false, pages[i] + " (" + lang + "): did not render"); dom.window.close(); continue; }
+    await sleep(60);
+    var notes = doc.querySelectorAll(".no-fil-note"), drafts = doc.querySelectorAll(".draft-banner, .draft-note:not(.no-fil-note)");
+    if (lang === "fil") { ok(notes.length === 1 && txt(notes[0]) === NOTE, pages[i] + " (fil): exactly one no-Filipino notice, found " + notes.length);
+      ok(drafts.length === 0, pages[i] + " (fil): no second draft notice, found " + drafts.length);
+      var m = doc.querySelector("main"), h1 = m.querySelector("h1"), body = m.querySelector(".deep-step, .deep-q, .deep-sec");
+      ok(notes[0] && h1 && (h1.compareDocumentPosition(notes[0]) & 4) && (!body || (notes[0].compareDocumentPosition(body) & 4)), pages[i] + " (fil): notice sits at the top, after the title and above the body"); }
+    else ok(notes.length === 0, pages[i] + " (en): no-Filipino notice hidden in English, found " + notes.length);
+    if (lang === "fil" && notes.length === 1) { var wn = doc.querySelectorAll(".note-line"), tagged = [].filter.call(wn, function (e) { return /\(FIL: DRAFT\)/.test(e.textContent); }).length, anyTag = (doc.body.textContent.match(/\(FIL: DRAFT\)/g) || []).length;
+      if (wn.length) writtenPages++;
+      var clone = doc.body.cloneNode(true); [].forEach.call(clone.querySelectorAll(".staff-banner, script, style, noscript"), function (e) { e.remove(); }); var anyTag2 = (clone.textContent.match(/\(FIL: DRAFT\)/g) || []).length;
+      ok(tagged === 0 && anyTag2 === 0, pages[i] + " (fil): no \"(FIL: DRAFT)\" tag on a page that shows the no-Filipino line (written-answer notes: " + wn.length + ", tagged: " + tagged + ", elsewhere outside the staff banner: " + anyTag2 + ")"); }
+    ok(dom._errs.length === 0, pages[i] + " (" + lang + ") console errors: " + dom._errs.join(" | ")); dom.window.close(); }
+  var sd = await openL(base + "/sim.html?id=" + id + "-sim", "fil");
+  try { await until(sd, function (D) { return D.querySelector(".choices"); }); await sleep(60);
+    var sdoc = sd.window.document, b = sdoc.querySelectorAll(".draft-banner, .draft-note, .no-fil-note"); ok(b.length === 1, id + "-sim (fil): exactly one DRAFT notice, found " + b.length);
+    if (id === "cb-iso") { var nf = sdoc.querySelectorAll(".no-fil-note"); ok(nf.length === 1 && txt(nf[0]) === NOTE && sdoc.querySelectorAll(".draft-banner").length === 0, id + "-sim (fil): the one notice is the no-Filipino line in place of the \"Draft na salin\" banner"); }
+    else ok(sdoc.querySelectorAll(".no-fil-note").length === 0 && sdoc.querySelectorAll(".draft-banner").length === 1, id + "-sim (fil): keeps its one DRAFT banner");
+    ok(!/pending native-speaker review/i.test(sdoc.body.textContent), id + "-sim (fil): placeholder \"pending native-speaker review\" not shown");
+  } catch (e) { ok(false, id + "-sim (fil): did not render " + e); }
+  sd.window.close();
+  ok(writtenPages > 0, id + " (fil): checked the written-answer note on " + writtenPages + " page(s) with the no-Filipino line");
+  if (id === "cb-euact") for (var SL = 0; SL < 2; SL++) {
+    var slang = SL ? "en" : "fil";
+    var ed = await JSDOM.fromURL(base + "/sim.html?id=cb-euact-sim", { runScripts: "dangerously", resources: "usable", pretendToBeVisual: true, beforeParse: function (w) { w.Element.prototype.scrollIntoView = function () {}; w.localStorage.setItem("ra-lang", slang); w.sessionStorage.setItem("ra-sim-draw-cb-euact", JSON.stringify(["S7b", "S1a", "S2a", "S3a", "S4a", "S5a", "S6a", "S8a", "X1"])); } });
+    var edoc = ed.window.document;
+    try { await until(ed, function (D) { return D.querySelector(".choices button.choice"); }); await sleep(60);
+      var first = edoc.querySelector("main").textContent; ok(/AMA-1/.test(first), "cb-euact-sim (" + slang + "): S7b is the first card");
+      for (var pk = 0; pk < 4; pk++) {
+        if (pk) { ed.window.sessionStorage.setItem("ra-sim-draw-cb-euact", JSON.stringify(["S7b", "S1a", "S2a", "S3a", "S4a", "S5a", "S6a", "S8a", "X1"])); }
+        var chs = edoc.querySelectorAll(".choices button.choice"); chs[pk].click(); await sleep(40);
+        var chk = [].filter.call(edoc.querySelectorAll("main button"), function (x) { return /^(Check|Suriin|Tingnan)/.test(x.textContent.trim()); })[0]; if (chk) chk.click(); await sleep(80);
+        var fbs = [].map.call(edoc.querySelectorAll(".fb-good, .fb-soft"), function (x) { return x.textContent; }).join(" ");
+        ok(!/pending native-speaker review/i.test(edoc.body.textContent), "cb-euact-sim S7b (" + slang + ") pick " + pk + ": placeholder \"pending native-speaker review\" never renders");
+        if (slang === "fil") ok(/Ask Mar already says it's a learning helper, not a person\./.test(fbs), "cb-euact-sim S7b (fil) pick " + pk + ": shows the English S7b feedback, got: " + fbs.slice(0, 160));
+        break; } }
+    catch (e) { ok(false, "cb-euact-sim S7b (" + slang + "): did not render " + e); }
+    ed.window.close(); }
+}
 server.listen(0, "127.0.0.1", async function () {
   var base = "http://127.0.0.1:" + server.address().port;
-  try { await lessons(base); await capstone(base); await unit(base); await sim(base, false); await sim(base, true); await page(base); }
+  try { await lessons(base); await capstone(base); await simBoxes(base); await unit(base); await sim(base, false); await sim(base, true); await filNotice(base); await page(base); }
   catch (e) { fails.push("crash: " + (e && e.stack || e)); }
   server.close();
   if (fails.length) { console.log("browser test: " + fails.length + " failure(s), " + passes + " passed"); fails.forEach(function (f) { console.log(" - " + f); }); process.exit(1); }

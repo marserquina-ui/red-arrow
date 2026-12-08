@@ -455,3 +455,7 @@ html[data-theme="dark"] .news-chip[aria-pressed="true"]{background:var(--text);b
 .deep-table tr{border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;margin:0 0 .5rem}.deep-table td{border:0!important;padding:.1rem 0!important}
 .deep-table td:first-child{font-weight:700}.deep-table td+td{display:inline-block;margin-right:1rem}.deep-table td+td[data-label]::before{content:attr(data-label) ": ";font-weight:700;color:var(--muted)}
 }
+
+/* Ask Mar: who Mar is, as visible screen text (not part of the safety file) */
+.ask-who{margin:.25rem 0 .35rem;font-weight:700;font-size:1rem;color:var(--text)}
+html[lang="fil"] .staff-en{display:none}html:not([lang="fil"]) .staff-fil{display:none}
