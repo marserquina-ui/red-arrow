@@ -2,7 +2,7 @@
 "use strict";
 module.exports = {
  "id": "cb-euact",
- "group": "AI, ethics and the law",
+ "group": "Certification",
  "title": "The EU AI Act",
  "blurb": "How the European Union regulates AI and why it can reach a job in Pangasinan: the four risk levels, banned practices, High-risk duties, labels for chatbots and deepfakes, general-purpose models, roles, fines and the timeline, with Red Arrow Hub's own Ask Mar as the running example. Ends with careers in AI compliance.",
  "noteTail": "every lesson works with a notebook. Read slowly, and check each article number as you go.",

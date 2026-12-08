@@ -1,4 +1,4 @@
-/* Red Arrow College Bridge · AI, ethics and the law · AI management systems (ISO/IEC 42001) (cb-iso)
+/* Red Arrow Certification · AI management systems (ISO/IEC 42001) (cb-iso)
    9 lessons, one per part of the standard, each with a small clause tag in its title.
    Written for Grade 11–12 in plain words: every standard term gets a one-line "Plain meaning".
    Copyright: ISO/IEC 42001 text is copyrighted. Everything here is our own words; we cite clause and
@@ -13,7 +13,7 @@ function talk(a, b, task) { return "<p><strong>Talk it over (2 discussion questi
 
 module.exports = {
   id: "cb-iso",
-  group: "AI, ethics and the law",
+  group: "Certification",
   title: "AI management systems (ISO/IEC 42001)",
   blurb: "How organizations run AI safely: the plan-do-check-act cycle, scope, AI policy, risk and impact assessment, data and suppliers, monitoring and internal audit, and fixing problems, told through Red Arrow Hub's own Ask Mar. Ends with careers in AI governance and GRC.",
   demos: ["cb-iso-risk"],

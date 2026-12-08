@@ -7,6 +7,7 @@
      bridge/demos/<demo>.js                                  copied from scripts/new-courses/demos/
      scripts/new-courses/bridge/out/<id>.json                the built course as displayed (for checks)
      bridge/catalog.js                                      the College Bridge catalog (lazy-loaded on the College Bridge page)
+     bridge/certification.js                                the Certification catalog (plan.js "certification"; lazy-loaded on the Certification page)
      learn.js BRIDGE … END markers                          totals only, for the Learn home card
    Right answers are written first in the source. The build moves them to balanced positions with a
    seeded shuffle (same output every run) and writes the "A) … · C) …" wrong-answer feedback. */
@@ -39,14 +40,17 @@ function place(q, a, k) {
 }
 /* AI rules path (plan.js "path"): label, order, first course and next course. Later courses are never locked. */
 var PATHS = [];
-plan.groups.forEach(function (g) { g.courses.forEach(function (pc) { if (pc.path) PATHS.push(pc); }); });
+var CERT = plan.certification;
+/* The module a course belongs to: Certification (its own top-level module) or College Bridge. Used for every link back to the module. */
+function modFor(group) { return group === CERT.name ? { id: CERT.id, name: CERT.name, href: "learn.html?course=" + CERT.id } : { id: "college-bridge", name: "College Bridge", href: "learn.html?course=college-bridge" }; }
+plan.groups.concat([CERT]).forEach(function (g) { g.courses.forEach(function (pc) { pc._mod = modFor(g === CERT ? CERT.name : g.name); if (pc.path) PATHS.push(pc); }); });
 PATHS.sort(function (a, b) { return a.path - b.path; });
-function courseHref(pc) { return pc.status === "built" ? "lesson.html?id=" + pc.id + "-l1" : "learn.html?course=college-bridge#" + pc.id; }
+function courseHref(pc) { return pc.status === "built" ? "lesson.html?id=" + pc.id + "-l1" : pc._mod.href + "#" + pc.id; }
 function pathOf(id) {
   var i = PATHS.map(function (p) { return p.id; }).indexOf(id); if (i < 0) return null;
   var f = PATHS[0], nx = PATHS[i + 1];
-  return { label: plan.pathLabel || "Path", n: PATHS[i].path, of: PATHS.length,
-    first: { id: f.id, title: f.title, href: "learn.html?course=college-bridge#" + f.id },
+  return { label: plan.pathLabel || "Path", n: PATHS[i].path, of: PATHS.length, mod: PATHS[i]._mod,
+    first: { id: f.id, title: f.title, href: f._mod.href + "#" + f.id },
     next: nx ? { id: nx.id, n: nx.path, title: nx.title, built: nx.status === "built", href: courseHref(nx) } : null };
 }
 function plain(s) { return String(s).replace(/<[^>]+>/g, ""); }
@@ -73,8 +77,8 @@ function buildCourse(c) {
   function mcq(q, a) { var p = place(q, a, 4); return { q: E(q.q), ch: [p.ch, []], a: p.a, why: E(q.why), pk: E(p.pk) }; }
   /* N lessons (6 by default; plan.js may set lessons: 8), then the sim, capstone and unit test */
   var N = c.lessons.length;
-  function href(n) { return n <= N ? "lesson.html?id=" + id + "-l" + n : n === N + 1 ? "sim.html?id=" + id + "-sim" : n === N + 2 ? "practice.html?id=" + id + "-cap" : n === N + 3 ? "practice.html?id=" + id + "-unit" : "learn.html?course=college-bridge"; }
-  var nextLabel = {}; nextLabel[N + 1] = "Try the sim"; nextLabel[N + 2] = "Capstone"; nextLabel[N + 3] = "Unit test"; nextLabel[N + 4] = "Back to College Bridge";
+  function href(n) { return n <= N ? "lesson.html?id=" + id + "-l" + n : n === N + 1 ? "sim.html?id=" + id + "-sim" : n === N + 2 ? "practice.html?id=" + id + "-cap" : n === N + 3 ? "practice.html?id=" + id + "-unit" : modFor(c.group).href; }
+  var nextLabel = {}; nextLabel[N + 1] = "Try the sim"; nextLabel[N + 2] = "Capstone"; nextLabel[N + 3] = "Unit test"; nextLabel[N + 4] = "Back to " + modFor(c.group).name;
   c.lessons.forEach(function (L, k) {
     var n = k + 1, lid = id + "-l" + n;
     var notes = []; if (n === 1) notes.push(E(require("./bridge/helpers").programNote(c.group, c.noteTail)));
@@ -134,9 +138,10 @@ function write(f, s) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wr
 
 var only = process.argv.slice(2);
 var catalog = { groups: [] }, built = 0, builtLessons = 0, plannedLessons = 0;
+var cert = { name: CERT.name, fil: CERT.fil, blurb: CERT.blurb, courses: [] }, cBuilt = 0, cLessons = 0, cPlanned = 0;
 fs.mkdirSync(path.join(OUT, "demos"), { recursive: true });
-plan.groups.forEach(function (g) {
-  var G = { name: g.name, fil: g.fil, blurb: g.blurb, courses: [] };
+plan.groups.concat([CERT]).forEach(function (g) {
+  var isCert = g === CERT, G = isCert ? cert : { name: g.name, fil: g.fil, blurb: g.blurb, courses: [] };
   g.courses.forEach(function (pc) {
     var entry = { id: pc.id, title: pc.title, built: false };
     if (pc.path) { var po = pathOf(pc.id); entry.path = po.label + " · Course " + po.n + " of " + po.of; }
@@ -154,22 +159,29 @@ plan.groups.forEach(function (g) {
         write(path.join(SRC, "out", c.id + ".json"), JSON.stringify(b.view, null, 1) + "\n");
         console.log("built " + c.id + ": " + Object.keys(b.files).length + " pages, sim, teacher" + ((c.demos || []).length ? ", " + c.demos.length + " demo" : ""));
       }
-      entry.built = true; entry.blurb = c.blurb; built++; builtLessons += c.lessons.length;
+      entry.built = true; entry.blurb = c.blurb; if (isCert) { cBuilt++; cLessons += c.lessons.length; } else { built++; builtLessons += c.lessons.length; }
       entry.items = c.lessons.map(function (L, k) { return ["lesson", c.id + "-l" + (k + 1), L.title, +L.min]; })
         .concat([["sim", c.id + "-sim", c.sim.title, 2 * c.sim.steps.length], ["project", c.id + "-cap", c.capstone.title, c.capstone.min || 60], ["unit", c.id + "-unit", "Unit test", 20]]);
     }
-    if (!entry.built) plannedLessons += pc.lessons || plan.perCourse.lessons;
+    if (!entry.built) { if (isCert) cPlanned += pc.lessons || plan.perCourse.lessons; else plannedLessons += pc.lessons || plan.perCourse.lessons; }
     G.courses.push(entry);
   });
-  catalog.groups.push(G);
+  if (!isCert) catalog.groups.push(G);
 });
 var nc = catalog.groups.reduce(function (a, g) { return a + g.courses.length; }, 0);
 catalog.totals = { groups: catalog.groups.length, courses: nc, built: built, lessons: builtLessons + plannedLessons, sims: nc * plan.perCourse.sims };
 write(path.join(OUT, "catalog.js"), "window.RA2Bridge=" + js(catalog) + ";\n");
+/* Certification catalog: its own file, lazy-loaded on the Certification page (and by Learn search) */
+cert.totals = { courses: cert.courses.length, built: cBuilt, lessons: cLessons + cPlanned, sims: cert.courses.length * plan.perCourse.sims };
+write(path.join(OUT, "certification.js"), "window.RA2Cert=" + js({ groups: [cert], totals: cert.totals }) + ";\n");
 var lf = path.join(ROOT, "learn.js"), src = fs.readFileSync(lf, "utf8"), re = /\/\*BRIDGE\*\/[\s\S]*?\/\*END\*\//;
 if (!re.test(src)) { console.error("learn.js is missing the /*BRIDGE*/…/*END*/ markers"); process.exit(1); }
-fs.writeFileSync(lf, src.replace(re, function () { return "/*BRIDGE*/" + js(catalog.totals) + "/*END*/"; }));
+var reC = /\/\*CERT\*\/[\s\S]*?\/\*END\*\//;
+if (!reC.test(src)) { console.error("learn.js is missing the /*CERT*/…/*END*/ markers"); process.exit(1); }
+fs.writeFileSync(lf, src.replace(re, function () { return "/*BRIDGE*/" + js(catalog.totals) + "/*END*/"; }).replace(reC, function () { return "/*CERT*/" + js({ built: cert.totals.built, s: cert.totals.courses + " courses · " + cert.totals.lessons + " lessons · " + cert.totals.sims + " sims" }) + "/*END*/"; }));
 var hf = path.join(ROOT, "home.js"), hs = fs.readFileSync(hf, "utf8");
 if (!re.test(hs)) { console.error("home.js is missing the /*BRIDGE*/…/*END*/ markers"); process.exit(1); }
-fs.writeFileSync(hf, hs.replace(re, function () { return "/*BRIDGE*/" + js({ built: built, lessons: builtLessons, sims: built * plan.perCourse.sims }) + "/*END*/"; }));
+if (!reC.test(hs)) { console.error("home.js is missing the /*CERT*/…/*END*/ markers"); process.exit(1); }
+fs.writeFileSync(hf, hs.replace(re, function () { return "/*BRIDGE*/" + js({ built: built, lessons: builtLessons, sims: built * plan.perCourse.sims }) + "/*END*/"; }).replace(reC, function () { return "/*CERT*/" + js({ built: cBuilt, lessons: cLessons, sims: cBuilt * plan.perCourse.sims }) + "/*END*/"; }));
 console.log("College Bridge catalog: " + built + " of " + nc + " courses built (bridge/catalog.js; totals in learn.js)");
+console.log("Certification catalog: " + cBuilt + " of " + cert.courses.length + " courses built (bridge/certification.js; totals in learn.js and home.js)");

@@ -26,7 +26,7 @@ function S(q, right, wrong, hints, explain, no, panel, extra) {
 }
 /* Lesson 1 note. group = the plan.js group name. */
 function programNote(group, tail) {
-  return "<p><strong>Red Arrow College Bridge · " + group + ".</strong> College-level, in English. Paper is enough: " +
+  return "<p><strong>Red Arrow " + (group === "Certification" ? "Certification" : "College Bridge · " + group) + ".</strong> College-level, in English. Paper is enough: " +
     (tail || "every lesson works with a notebook and a basic calculator. Read slowly, work every example yourself, and " +
     "check your numbers before you look at the answer.") + "</p>";
 }

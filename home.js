@@ -15,7 +15,8 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
  function pill(kind,text){return h("span",{class:"hm-pill"},[h("i",{class:"hm-pi "+kind,"aria-hidden":"true"}),text])}
  var lesson1="lesson.html?id="+encodeURIComponent(first("ai","ai1"));
  /* College Bridge totals (built courses only; written by scripts/new-courses/build.js) */
-var CB=/*BRIDGE*/{"built":10,"lessons":69,"sims":10}/*END*/;
+var CE=/*CERT*/{"built":3,"lessons":27,"sims":3}/*END*/;
+var CB=/*BRIDGE*/{"built":7,"lessons":42,"sims":7}/*END*/;
 /* returning student: progress is read from this phone only (same ra2 key v2.js uses) */
 var S={};try{S=JSON.parse(localStorage.getItem("ra2"))||{}}catch(e){S={}}
 var M=S.m||{},fl=[],last=S.last||"";D.modules.forEach(function(mo){mo.items.forEach(function(it){if(it.type==="lesson"||it.type==="sim")fl.push(it.id)})});
@@ -36,9 +37,9 @@ function startBtn(){return go?h("a",{class:"btn hm-go",href:hrefOf(go),text:T("C
    h("div",{class:"hm-actions"},[startBtn(),h("a",{class:"btn btn-outline",href:"learn.html",text:T("See all courses","Tingnan ang lahat ng kurso")})]),
    go&&(gt||nd)?h("p",{class:"hm-note",text:(gt?T("Next: ","Susunod: ")+T(gt.title,gt.titleFil||gt.title_fil||gt.title)+(nd?" · ":""):"")+(nd?nd+" "+T("of","sa")+" "+fl.length+" "+T("done on this phone","tapos sa phone na ito"):"")}):"",
    h("ul",{class:"hm-stats","aria-label":T("What's inside","Ano ang laman")},[
-    h("li",{text:(nL+CB.lessons)+" "+T("lessons","na aralin")}),
-    h("li",{text:(D.modules.length+CB.built)+" "+T("courses","kurso")}),
-    h("li",{text:(nS+CB.sims)+" "+T("simulations","simulation")})])])]));
+    h("li",{text:(nL+CB.lessons+CE.lessons)+" "+T("lessons","na aralin")}),
+    h("li",{text:(D.modules.length+CB.built+CE.built)+" "+T("courses","kurso")}),
+    h("li",{text:(nS+CB.sims+CE.sims)+" "+T("simulations","simulation")})])])]));
  m.appendChild(sec("hm-mission",T("Our mission","Ang aming misyon"),[
   h("ol",{class:"hm-steps hm-mlist"},[
    h("li",{},[h("span",{class:"hm-n","aria-hidden":"true",text:"1"}),h("span",{text:T("Give every Red Arrow High School student a free, private, hands-on way to learn AI, cybersecurity, and IT.","Bigyan ang bawat estudyante ng Red Arrow High School ng libre, pribado at hands-on na paraan para matuto ng AI, cybersecurity at IT.")})]),
@@ -71,6 +72,9 @@ function startBtn(){return go?h("a",{class:"btn hm-go",href:hrefOf(go),text:T("C
  cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-bridge"),h("h3",{text:"College Bridge"}),h("p",{text:T("College-level AI courses: probability, statistics, vectors, Python and more, to prepare you for AI programs at Philippine colleges.","Mga kursong pang-kolehiyo sa AI: probability, statistics, vectors, Python at iba pa, para maghanda sa mga AI program sa kolehiyo sa Pilipinas.")}),
   h("a",{class:"btn btn-outline",href:"learn.html?course=college-bridge",text:T("Explore College Bridge","Tuklasin ang College Bridge")}),
   h("a",{class:"hm-try",href:"sim.html?id=cb-prob-sim",text:T("Try it: fix a scam-text filter","Subukan: ayusin ang scam-text filter")})]));
+ cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-certification"),h("h3",{text:"Certification"}),h("p",{text:"Courses on the rules and standards that govern AI: the EU AI Act, the NIST AI Risk Management Framework and ISO/IEC 42001."}),
+  h("a",{class:"btn btn-outline",href:"learn.html?course=certification",text:"Explore Certification"}),
+  h("a",{class:"hm-try",href:"sim.html?id=cb-euact-sim",text:"Try it: sort an AI by risk level"})]));
  /* ---- how it works + badges ---- */
  var steps=h("ol",{class:"hm-steps"});
  [T("Read a short lesson. Most take about 5 minutes.","Magbasa ng maikling aralin. Karamihan ay mga 5 minuto lang."),T("Try a simulation or quiz. Hints are there if you get stuck.","Subukan ang simulation o quiz. May pahiwatig kung mahirapan ka."),T("Pass a simulation twice to reach Mastered and earn its badge.","Ipasa ang simulation nang dalawang beses para maging Dalubhasa at makuha ang badge.")].forEach(function(t,i){steps.appendChild(h("li",{},[h("span",{class:"hm-n","aria-hidden":"true",text:String(i+1)}),h("span",{text:t})]))});

@@ -2,7 +2,7 @@
 "use strict";
 module.exports = {
  "id": "cb-nist",
- "group": "AI, ethics and the law",
+ "group": "Certification",
  "title": "NIST AI Risk Management Framework",
  "blurb": "How to look after an AI system with the free NIST framework: the seven marks of trustworthy AI, then the four functions GOVERN, MAP, MEASURE and MANAGE, the Generative AI Profile, and a current and target profile for Red Arrow Hub's own Ask Mar. Ends with careers in AI governance and GRC.",
  "noteTail": "every lesson works with a notebook. If you took Course 1, you learned what one AI law requires; this course adds a risk method you can use anywhere. If you are starting here, everything you need is explained. Read slowly, think through each example yourself, and check your reasoning before you look at the answer.",

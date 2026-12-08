@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Red Arrow College Bridge: EU AI Act course source generator.
+/* Red Arrow Certification: EU AI Act course source generator.
    Reads the Coach's files in /workspace/red-arrow-content/eu-ai-act/ (L01-L08.md, capstone.md, unit-test.md,
    teacher-guide.md) and writes scripts/new-courses/bridge/cb-euact.js (course source in the build.js format).
    Every text comes from those files; only step icons, the course blurb and the sim hook are added here.
@@ -148,7 +148,7 @@ var ag = tg.split("\n"), agi = ag.findIndex(function (x) { return /^## Capstone 
 cap.guide = ag.slice(agi + 1).filter(function (x) { return x.trim(); }).join(" ");
 
 var course = {
-  id: "cb-euact", group: "AI, ethics and the law", title: "The EU AI Act",
+  id: "cb-euact", group: "Certification", title: "The EU AI Act",
   blurb: "How the European Union regulates AI and why it can reach a job in Pangasinan: the four risk levels, banned practices, High-risk duties, labels for chatbots and deepfakes, general-purpose models, roles, fines and the timeline, with Red Arrow Hub's own Ask Mar as the running example. Ends with careers in AI compliance.",
   noteTail: lessons[0].noteTail, needsPanelLine: true, fixedKeys: true, sim: { external: true }, lessons: lessons, capstone: cap, unit: { intro: "<p>Pass with 8 of 10. " + uintro + "</p>", qs: uq, lessons: ul }
 };

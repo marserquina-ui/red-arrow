@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Red Arrow College Bridge: NIST AI RMF course source generator.
+/* Red Arrow Certification: NIST AI RMF course source generator.
    Reads the Coach's files in /workspace/red-arrow-content/nist-ai-rmf/ (L01 ... L08.md with the a/b files, capstone.md,
    unit-test.md, teacher-guide.md) and writes scripts/new-courses/bridge/cb-nist.js (course source in the build.js format).
    No wording is changed: every text comes from those files. Added here: step icons, the course blurb and the sim hook.
@@ -127,7 +127,7 @@ csec.forEach(function (s) {
 if (cap.sittings.length !== 4) throw new Error("capstone needs 4 sittings");
 var cg = TG.cap, gl = field(cg, "Goal"), wa2 = field(cg, "Worked answers"); cap.guide = "Goal. " + gl.join(" ") + " Worked answers. " + wa2.join(" ");
 
-var course = { id: "cb-nist", group: "AI, ethics and the law", title: "NIST AI Risk Management Framework",
+var course = { id: "cb-nist", group: "Certification", title: "NIST AI Risk Management Framework",
   blurb: "How to look after an AI system with the free NIST framework: the seven marks of trustworthy AI, then the four functions GOVERN, MAP, MEASURE and MANAGE, the Generative AI Profile, and a current and target profile for Red Arrow Hub's own Ask Mar. Ends with careers in AI governance and GRC.",
   noteTail: lessons[0].noteTail, fixedKeys: true, sim: { external: true }, lessons: lessons, capstone: cap, unit: { intro: "<p>Pass with 8 of 10. " + uintro + "</p>", qs: uq, lessons: ul } };
 delete lessons[0].noteTail;

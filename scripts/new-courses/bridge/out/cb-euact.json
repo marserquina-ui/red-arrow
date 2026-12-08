@@ -1,7 +1,7 @@
 {
  "id": "cb-euact",
  "title": "The EU AI Act",
- "group": "AI, ethics and the law",
+ "group": "Certification",
  "lessons": [
   {
    "id": "cb-euact-l1",
@@ -23,7 +23,7 @@
    "ai4k12": "Big Idea 5 (Societal Impact)",
    "notes": [
     [
-     "<p><strong>Red Arrow College Bridge · AI, ethics and the law.</strong> College-level, in English. Paper is enough: every lesson works with a notebook. Read slowly, and check each article number as you go.</p>",
+     "<p><strong>Red Arrow Certification.</strong> College-level, in English. Paper is enough: every lesson works with a notebook. Read slowly, and check each article number as you go.</p>",
      ""
     ],
     [
@@ -224,10 +224,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -455,10 +460,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -689,10 +699,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -920,10 +935,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -1151,10 +1171,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -1382,10 +1407,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -1613,10 +1643,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -1844,10 +1879,15 @@
     "label": "AI rules",
     "n": 1,
     "of": 3,
+    "mod": {
+     "id": "certification",
+     "name": "Certification",
+     "href": "learn.html?course=certification"
+    },
     "first": {
      "id": "cb-euact",
      "title": "The EU AI Act",
-     "href": "learn.html?course=college-bridge#cb-euact"
+     "href": "learn.html?course=certification#cb-euact"
     },
     "next": {
      "id": "cb-nist",
@@ -2128,10 +2168,15 @@
    "label": "AI rules",
    "n": 1,
    "of": 3,
+   "mod": {
+    "id": "certification",
+    "name": "Certification",
+    "href": "learn.html?course=certification"
+   },
    "first": {
     "id": "cb-euact",
     "title": "The EU AI Act",
-    "href": "learn.html?course=college-bridge#cb-euact"
+    "href": "learn.html?course=certification#cb-euact"
    },
    "next": {
     "id": "cb-nist",
@@ -2158,7 +2203,12 @@
    "first": {
     "id": "cb-euact",
     "title": "The EU AI Act",
-    "href": "learn.html?course=college-bridge#cb-euact"
+    "href": "learn.html?course=certification#cb-euact"
+   },
+   "mod": {
+    "id": "certification",
+    "name": "Certification",
+    "href": "learn.html?course=certification"
    }
   },
   "ui": {
@@ -4655,10 +4705,15 @@
    "label": "AI rules",
    "n": 1,
    "of": 3,
+   "mod": {
+    "id": "certification",
+    "name": "Certification",
+    "href": "learn.html?course=certification"
+   },
    "first": {
     "id": "cb-euact",
     "title": "The EU AI Act",
-    "href": "learn.html?course=college-bridge#cb-euact"
+    "href": "learn.html?course=certification#cb-euact"
    },
    "next": {
     "id": "cb-nist",

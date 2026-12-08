@@ -11,6 +11,8 @@ var http = require("http"), fs = require("fs"), path = require("path");
 var JSDOM = require("jsdom").JSDOM, VirtualConsole = require("jsdom").VirtualConsole;
 var ROOT = path.join(__dirname, "..", ".."), id = process.argv[2] || "cb-prob";
 var view = JSON.parse(fs.readFileSync(path.join(__dirname, "bridge", "out", id + ".json"), "utf8"));
+/* The three AI rules courses live in the Certification module (learn.html?course=certification); every other course is College Bridge. */
+var IS_CERT = view.group === "Certification", MOD = IS_CERT ? { slug: "certification", name: "Certification" } : { slug: "college-bridge", name: "College Bridge" };
 var TYPES = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".webmanifest": "application/json" };
 var server = http.createServer(function (req, res) {
   var p = decodeURIComponent(req.url.split("?")[0]); if (p === "/") p = "/index.html";
@@ -220,8 +222,8 @@ async function sim(base, wrongFirst) {
     await sleep(20);
   }
   var res = txt(doc.querySelector("main")); var NS = view.sim.steps.length, max = view.sim.format === "slot" ? NS * 10 : view.sim.steps.some(function (s) { return s.ev; }) ? 160 : 80; ok(new RegExp("Score: " + max + "/" + max).test(res) && new RegExp("first-try correct: " + NS + "/" + NS).test(res), "sim result 8/8: " + res.replace(/\s+/g, " ").slice(res.search(/Score:/), res.search(/Score:/)+80));
-  var back = [].filter.call(doc.querySelectorAll("a"), function (a) { return /College Bridge/.test(a.textContent); })[0];
-  ok(back && back.getAttribute("href") === "learn.html?course=college-bridge", "sim ends with a link back to College Bridge");
+  var back = [].filter.call(doc.querySelectorAll("a"), function (a) { return a.textContent.indexOf("Back to " + MOD.name) >= 0; })[0];
+  ok(back && back.getAttribute("href") === "learn.html?course=" + MOD.slug, "sim ends with a link back to " + MOD.name);
   ok(dom._errs.length === 0, "sim console errors: " + dom._errs.join(" | ")); dom.window.close();
 }
 function courseList(doc) {
@@ -233,11 +235,11 @@ function courseList(doc) {
 }
 async function page(base) {
   var capTitle = plain((view.capstone && view.capstone.title && view.capstone.title[0]) || "");
-  var dom = await open(base + "/learn.html?course=college-bridge"), doc = dom.window.document;
+  var dom = await open(base + "/learn.html?course=" + MOD.slug), doc = dom.window.document;
   try { await until(dom, function (D) { return courseList(D); });
     var list = courseList(doc);
     var links = [].map.call(doc.querySelectorAll(".lbr a"), function (a) { return a.getAttribute("href"); });
-    ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && links.indexOf("sim.html?id=" + id + "-sim") >= 0 && links.indexOf("practice.html?id=" + id + "-unit") >= 0, "College Bridge page links the course: " + links.length + " links");
+    ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && links.indexOf("sim.html?id=" + id + "-sim") >= 0 && links.indexOf("practice.html?id=" + id + "-unit") >= 0, MOD.name + " page links the course: " + links.length + " links");
     var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar")), NI = view.lessons.length + 3;
     ok(steps.length === NI, "built course lists " + NI + " numbered items, found " + steps.length);
     ok(new RegExp("0\\s*/\\s*" + NI).test(bar), "fresh course shows 0 / " + NI + " done: " + bar);
@@ -251,6 +253,14 @@ async function page(base) {
     ok(titles[NI-1]==="Unit test", "unit test title: "+titles[NI-1]);
     ok((steps[0].querySelector("a").getAttribute("aria-label") || "").indexOf("1.") === 0, "item aria-label starts with the number");
     var groups = doc.querySelectorAll("details.lbr-g");
+    if (IS_CERT) {
+      ok(groups.length === 0, "Certification page has no group dropdowns");
+      ok(/Certification/.test(txt(doc.querySelector("h1"))) && !/College Bridge/.test(txt(doc.querySelector("main"))), "Certification page never says College Bridge");
+      var cat = ((dom.window.RA2Cert || { groups: [{ courses: [] }] }).groups[0]).courses;
+      ok(cat.length === 3 && cat.every(function (c) { return c.built; }) && cat.map(function (c) { return c.id; }).join() === "cb-euact,cb-nist,cb-iso", "Certification catalog lists EU, NIST, ISO in order");
+      ok(doc.querySelectorAll(".lbr-c > li").length === 3, "Certification page lists 3 courses");
+      ok(txt(doc.querySelector(".lpv-stats")).replace(/\s+/g, " ").indexOf("3 courses") >= 0, "Certification stats: " + txt(doc.querySelector(".lpv-stats")));
+    } else {
     ok(groups.length === 6, "six group dropdowns, found " + groups.length);
     var openG = [].filter.call(groups, function (g) { return g.hasAttribute("open"); });
     var closedG = [].filter.call(groups, function (g) { return !g.hasAttribute("open"); });
@@ -259,22 +269,23 @@ async function page(base) {
     ok(closedG.length === groups.length - nOpenG, "coming-soon groups start collapsed: " + closedG.length);
     ok([].every.call(openG, function (g) { return /\d+\s+of\s+\d+\s+open/.test(txt(g.querySelector(".lbr-st"))); }), "open groups show N of N open");
     ok([].every.call(closedG, function (g) { return /Coming soon/.test(txt(g.querySelector(".lbr-st"))); }), "collapsed groups show Coming soon");
-    var nb = +((fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(/"built":(\d+)/) || [])[1] || 0);
+    }
+    var nb = +((fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(IS_CERT ? /CERT\*\/\{[^}]*"built":(\d+)/ : /"built":(\d+)/) || [])[1] || 0);
     var courseD = doc.querySelectorAll("details.lbr-open");
     ok(courseD.length === nb, nb + " built courses have dropdowns: " + courseD.length);
     var openC = [].filter.call(courseD, function (d) { return d.hasAttribute("open"); });
     ok(openC.length === 1, "only the first unfinished course starts open: " + openC.length);
     var soonLis = [].filter.call(doc.querySelectorAll(".lbr-c > li"), function (li) { return !li.querySelector("details"); });
-    ok(soonLis.length > 0 && [].every.call(soonLis, function (li) { return /Coming soon/.test(txt(li)) && !li.querySelector("details"); }), "coming-soon courses have no dropdown, found " + soonLis.length);
+    ok(IS_CERT ? soonLis.length === 0 : soonLis.length > 0 && [].every.call(soonLis, function (li) { return /Coming soon/.test(txt(li)) && !li.querySelector("details"); }), "coming-soon courses have no dropdown, found " + soonLis.length);
     var closedC = [].filter.call(courseD, function (d) { return !d.hasAttribute("open"); })[0];
     var nC = closedC ? closedC.querySelectorAll(".lstep").length : 0;
     ok(closedC && nC >= 9, "collapsed course still has its " + nC + " items in the DOM");
     if (closedC) closedC.setAttribute("open", "");
     ok(closedC && closedC.hasAttribute("open") && closedC.querySelectorAll(".lstep").length === nC, "opening a collapsed course still shows " + nC + " items");
-  } catch (e) { ok(false, "College Bridge page did not render: " + e.message); }
+  } catch (e) { ok(false, MOD.name + " page did not render: " + e.message); }
   ok(dom._errs.length === 0, "bridge page console errors: " + dom._errs.join(" | ")); dom.window.close();
   var seed = {}; seed[id + "-l1"] = 2; seed[id + "-l2"] = 2; seed[id + "-l3"] = 3;
-  dom = await open(base + "/learn.html?course=college-bridge", { m: seed, last: id + "-l3" }); doc = dom.window.document;
+  dom = await open(base + "/learn.html?course=" + MOD.slug, { m: seed, last: id + "-l3" }); doc = dom.window.document;
   try { await until(dom, function (D) { var L = courseList(D); return L && L.querySelector(".is-done"); });
     var list = courseList(doc);
     var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
@@ -284,10 +295,16 @@ async function page(base) {
     ok(/Done/.test(steps[0].querySelector("a").getAttribute("aria-label") || ""), "done item aria-label says Done");
     ok(/Up next/.test(steps[3].querySelector("a").getAttribute("aria-label") || ""), "next item aria-label says Up next");
     ok(txt(steps[0].querySelector(".pn")).indexOf("1") < 0, "done item shows a check instead of the number");
-  } catch (e) { ok(false, "College Bridge progress did not render: " + e.message); }
+  } catch (e) { ok(false, MOD.name + " progress did not render: " + e.message); }
   ok(dom._errs.length === 0, "bridge progress console errors: " + dom._errs.join(" | ")); dom.window.close();
   dom = await open(base + "/learn.html"); doc = dom.window.document;
-  try { await until(dom, function (D) { return D.querySelector('[data-c="bridge"]'); }); var nb = (fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(/"built":(\d+)/) || [])[1]; ok(new RegExp(nb + " open").test(txt(doc.querySelector('[data-c="bridge"]'))), "home card shows " + nb + " open"); } catch (e) { ok(false, "home did not render"); }
+  try { await until(dom, function (D) { return D.querySelector('[data-c="bridge"]'); }); var nb = (fs.readFileSync(path.join(ROOT, "learn.js"), "utf8").match(/"built":(\d+)/) || [])[1]; ok(new RegExp(nb + " open").test(txt(doc.querySelector('[data-c="bridge"]'))), "home card shows " + nb + " open");
+    var cb2 = fs.readFileSync(path.join(ROOT, "learn.js"), "utf8"), cn = (cb2.match(/CERT\*\/\{[^}]*"built":(\d+)/) || [])[1];
+    var cards = [].map.call(doc.querySelectorAll(".course-card"), function (c) { return c.getAttribute("data-c"); });
+    ok(cards.join() === "ai,cyber,it,bridge,certification", "Learn cards in order: " + cards.join());
+    ok(new RegExp("^Certification").test(txt(doc.querySelector('[data-c="certification"] h3'))) && new RegExp(cn + " courses").test(txt(doc.querySelector('[data-c="certification"]'))) && /Certification/.test(txt(doc.querySelector('[data-c="certification"] h3'))), "Certification card shows its title and " + cn + " courses");
+    var cbl = [].map.call(doc.querySelectorAll('[data-c="bridge"] a'), function (a) { return a.getAttribute("href"); }).join(), cel = [].map.call(doc.querySelectorAll('[data-c="certification"] a'), function (a) { return a.getAttribute("href"); }).join();
+    ok(cbl === "learn.html?course=college-bridge" && cel === "learn.html?course=certification", "card links: " + cbl + " | " + cel); } catch (e) { ok(false, "home did not render: " + e.message); }
   ok(dom._errs.length === 0, "home console errors: " + dom._errs.join(" | ")); dom.window.close();
   ok(/location\.replace\("learn\.html"/.test(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")), "index.html redirects ?course= bookmarks to learn.html");
   dom = await open(base + "/index.html"); doc = dom.window.document;

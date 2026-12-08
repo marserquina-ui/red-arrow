@@ -637,7 +637,7 @@
     },0);
   };
 
-  /* College Bridge course path note on sim pages (kept here, not in v2.js, for the learn-page JS budget) */
+  /* College Bridge / Certification course path note on sim pages (kept here, not in v2.js, for the learn-page JS budget) */
   root.RA2SimPath = function (m, s, h, T, st) {var sp=s.path,pw=h("div",{class:"cb-path",role:"note"},[h("p",{class:"cb-path-n",text:sp.label+" · "+T("Course","Kurso")+" "+sp.n+" "+T("of","sa")+" "+sp.of})]),pst=false,pk;for(pk in st.m){if(pk.indexOf(sp.first.id+"-")===0&&st.m[pk]>0)pst=true}if(sp.n>1&&!pst)pw.appendChild(h("a",{class:"cb-path-start",href:sp.first.href},[T("Start with Course 1","Magsimula sa Kurso 1")+": "+sp.first.title+" ",h("span",{"aria-hidden":"true",text:"→"})]));m.insertBefore(pw,m.querySelector(".kicker"));
    /* ISO sim has no Filipino card text yet: in FIL, the plain no-Filipino line (DRAFT, NSR A35) replaces the site "Draft na salin" banner, so there is one notice */
    if(document.documentElement.lang==="fil"&&s.bridge){var nz=function(v){return typeof v==="string"?!!v.trim():Array.isArray(v)?v.some(nz):false},hf=(function scan(o){if(Array.isArray(o))return o.some(scan);if(o&&typeof o==="object")return Object.keys(o).some(function(k){return (/_fil$|Fil$/.test(k)&&nz(o[k]))||scan(o[k])});return false})(s);
@@ -650,13 +650,13 @@
     var why = [0, T("you have started.", "nagsimula ka na."), T("you know the basics. Pass to reach Proficient.", "alam mo na ang basic. Pumasa para maging Mahusay."), T("you passed once. Pass again to reach Mastered.", "isang beses kang pumasa. Pumasa ulit para maging Dalubhasa."), T("you passed twice. Nice work!", "dalawang beses kang pumasa. Magaling!")][x.lvl || 1];
     var u = {}; try { u = JSON.parse(sessionStorage.getItem("ra-ui") || "{}"); } catch (e) { u = {}; }
     if (u.bsim === s.course + "-sim" && Date.now() - u.bt < 36e5) { x.from = u.bl; x.step = String(u.bs); } /* the sim box stored where the student came from (session only) */
-    var ok = /^cb-[a-z]+-l\d{1,2}$/.test(x.from || ""), back = ok ? "lesson.html?id=" + x.from + (/^\d{1,2}$/.test(x.step || "") ? "#step-" + x.step : "") : x.s.bridge ? "learn.html?course=college-bridge" : "learn.html";
+    var ok = /^cb-[a-z]+-l\d{1,2}$/.test(x.from || ""), back = ok ? "lesson.html?id=" + x.from + (/^\d{1,2}$/.test(x.step || "") ? "#step-" + x.step : "") : x.s.bridge ? ((x.s.path && x.s.path.mod) || { href: "learn.html?course=college-bridge" }).href : "learn.html";
     box.appendChild(h("div", { class: "quiz" }, [res, chip,
       h("p", { text: T("Score: ", "Puntos: ") + x.pts + "/" + x.max + " · " + T("first-try correct: ", "tama sa unang subok: ") + x.ok + "/" + x.n }),
       h("p", {}, [T("Level: ", "Antas: "), x.lv]), h("p", { class: "res-why", text: T("Level ", "Antas ") + (T(["", "Attempted", "Familiar", "Proficient", "Mastered"], ["", "Sinubukan", "Pamilyar", "Mahusay", "Dalubhasa"])[x.lvl || 1]) + ": " + why }),
       h("p", { class: "muted", text: x.sp >= 2 ? T("Badge unlocked: ", "Nakuha ang badge: ") + s.badge : T("Score at least 80% of points to pass. Hints or retries are worth 5 points.", "Kailangan 80% ng puntos para pumasa. 5 puntos ang hint o ulit.") }),
       h("div", { class: "quiz-actions" }, [h("button", { type: "button", class: "btn btn-outline", text: T("Try again", "Subukan ulit"), onclick: x.restart }),
-        h("a", { class: "btn btn-solid", href: back, text: ok ? T("Back to lesson", "Bumalik sa aralin") : s.bridge ? T("Back to College Bridge", "Bumalik sa College Bridge") : T("Back to courses", "Bumalik sa mga kurso"), onclick: function () { box.innerHTML = ""; } })])]));
+        h("a", { class: "btn btn-solid", href: back, text: ok ? T("Back to lesson", "Bumalik sa aralin") : s.bridge ? (function (mn) { return T("Back to " + mn, "Bumalik sa " + mn); })(((s.path && s.path.mod) || { name: "College Bridge" }).name) : T("Back to courses", "Bumalik sa mga kurso"), onclick: function () { box.innerHTML = ""; } })])]));
     res.focus();
   };
   root.RA2SimUI = { mount: mount };

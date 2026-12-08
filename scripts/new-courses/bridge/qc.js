@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* College Bridge quality checks. Usage: node scripts/new-courses/bridge/qc.js <courseId> [...]
+/* College Bridge and Certification quality checks. Usage: node scripts/new-courses/bridge/qc.js <courseId> [...]
    Run after build.js and the course's check script. Prints every flag, or "all good".
    If the acorn parser is installed (npm i acorn, or NODE_PATH pointing at it), demos are also
    parsed as strict ES5; otherwise a regex check for ES2015+ syntax is used. */
@@ -62,7 +62,7 @@ function checkDemo(id, name) {
 
 function course(id) {
   var g = null, pc = null;
-  plan.groups.forEach(function (G) { G.courses.forEach(function (c) { if (c.id === id) { g = G; pc = c; } }); });
+  plan.groups.concat([plan.certification]).forEach(function (G) { G.courses.forEach(function (c) { if (c.id === id) { g = G; pc = c; } }); });
   if (!pc) return flag(id, "not in plan.js");
   if (pc.status !== "built") flag(id, "plan.js status is " + pc.status);
   var srcFile = path.join(SRC, id + ".js"), outFile = path.join(SRC, "out", id + ".json");
@@ -75,7 +75,7 @@ function course(id) {
   var lp = [], dp = [];
   v.lessons.forEach(function (d, k) {
     var w = id + " L" + (k + 1), notes = d.notes.map(function (n) { return n[0]; }).join(" "), src = c.lessons[k];
-    if (k === 0 && plain(d.notes[0][0]).indexOf("Red Arrow College Bridge · " + g.name + ". College-level, in English. Paper is enough") !== 0) flag(id, w + ": Lesson 1 must open with the program note for " + g.name);
+    if (k === 0 && plain(d.notes[0][0]).indexOf((g === plan.certification ? "Red Arrow Certification" : "Red Arrow College Bridge · " + g.name) + ". College-level, in English. Paper is enough") !== 0) flag(id, w + ": Lesson 1 must open with the program note for " + g.name);
     if (notes.indexOf("By the end of this lesson you can:") < 0) flag(id, w + ": missing \"By the end of this lesson you can:\"");
     if (!(src.obj.length >= 3 && src.obj.length <= 5)) flag(id, w + ": 3 to 5 objectives");
     var mn = +d.min, short = /^cb-(iso|euact|nist)$/.test(id); /* cb-iso, cb-euact, cb-nist cards run 7 to 10 minutes and 3 to 5 steps (UX review) */

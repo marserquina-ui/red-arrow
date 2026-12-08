@@ -1,5 +1,7 @@
-# Red Arrow College Bridge: course pipeline
+# Red Arrow College Bridge and Certification: course pipeline
 
+
+**Certification.** The EU AI Act (cb-euact), NIST AI RMF (cb-nist) and ISO/IEC 42001 (cb-iso) are not part of College Bridge. They live in their own top-level module, `learn.html?course=certification`: `plan.js` has them under `certification` (not under `groups`), `build.js` writes `bridge/certification.js` (window.RA2Cert) and the CERT totals in learn.js/home.js, and their course ids and file names keep the `cb-` prefix so saved progress keeps working.
 College-level courses for strong Grade 12 and first-year college students. English only for now (Filipino fields stay empty and fall back to English; no machine translation).
 
 ## Files

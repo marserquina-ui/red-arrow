@@ -74,15 +74,15 @@ W.RA2DeepRender=function(m,id,A){
   o.addEventListener("keydown",function(e){if(e.key==="Escape")o.remove()});document.body.appendChild(o);close.focus()}
  function safetyBox(s){var b=h("aside",{class:"deep-safety",role:"note"},[h("p",{class:"kicker",text:T("Safety","Kaligtasan")})]);b.appendChild(blk(s));return b}
 
- /* ---- College Bridge: next link, tap-to-load demo, tap-to-load teacher notes (kept out of the lesson file to save data) ---- */
+ /* ---- College Bridge and Certification: next link, tap-to-load demo, tap-to-load teacher notes (kept out of the lesson file to save data) ---- */
  /* session-only ra-ui: where a sim box came from, so the sim can send the student back to that lesson step */
  function ru(f){try{var o=JSON.parse(sessionStorage.getItem("ra-ui")||"{}");f(o);sessionStorage.setItem("ra-ui",JSON.stringify(o))}catch(e){}}
  function pathStarted(cid){var s=(A.st&&A.st.m)||{},k;for(k in s){if(k.indexOf(cid+"-")===0&&s[k]>0)return true}return false}
  function pathNote(){var p=d.path,w=h("div",{class:"cb-path",role:"note"},[h("p",{class:"cb-path-n",text:p.label+" · "+T("Course","Kurso")+" "+p.n+" "+T("of","sa")+" "+p.of})]);
   if(p.n>1&&p.first&&!pathStarted(p.first.id))w.appendChild(h("a",{class:"cb-path-start",href:p.first.href},[T("Start with Course 1","Magsimula sa Kurso 1")+": "+p.first.title+" ",h("span",{"aria-hidden":"true",text:"→"})]));return w}
- function nextCourse(){var p=d.path,nx=p.next,c=h("section",{class:"card cb-next"});
-  if(nx){c.appendChild(h("p",{class:"kicker",text:T("Next course","Susunod na kurso")+" · "+T("Course","Kurso")+" "+nx.n+" "+T("of","sa")+" "+p.of}));c.appendChild(h("h2",{text:nx.title}));c.appendChild(h("a",{class:"btn btn-solid",href:nx.href,text:nx.built?T("Start the next course","Simulan ang susunod na kurso"):T("See it in College Bridge","Tingnan sa College Bridge")}))}
-  else{c.appendChild(h("p",{class:"kicker",text:p.label+" · "+T("Course","Kurso")+" "+p.n+" "+T("of","sa")+" "+p.of}));c.appendChild(h("h2",{text:T("That's the last course in this path","Ito ang huling kurso sa path na ito")}));if(p.first&&!pathStarted(p.first.id))c.appendChild(h("a",{class:"btn btn-outline",href:p.first.href,text:T("Start with Course 1","Magsimula sa Kurso 1")+": "+p.first.title}));c.appendChild(h("a",{class:"btn btn-solid",href:"learn.html?course=college-bridge",text:T("Back to College Bridge","Bumalik sa College Bridge")}))}
+ function nextCourse(){var p=d.path,nx=p.next,c=h("section",{class:"card cb-next"}),pm=p.mod||{name:"College Bridge",href:"learn.html?course=college-bridge"};
+  if(nx){c.appendChild(h("p",{class:"kicker",text:T("Next course","Susunod na kurso")+" · "+T("Course","Kurso")+" "+nx.n+" "+T("of","sa")+" "+p.of}));c.appendChild(h("h2",{text:nx.title}));c.appendChild(h("a",{class:"btn btn-solid",href:nx.href,text:nx.built?T("Start the next course","Simulan ang susunod na kurso"):T("See it in "+pm.name,"Tingnan sa "+pm.name)}))}
+  else{c.appendChild(h("p",{class:"kicker",text:p.label+" · "+T("Course","Kurso")+" "+p.n+" "+T("of","sa")+" "+p.of}));c.appendChild(h("h2",{text:T("That's the last course in this path","Ito ang huling kurso sa path na ito")}));if(p.first&&!pathStarted(p.first.id))c.appendChild(h("a",{class:"btn btn-outline",href:p.first.href,text:T("Start with Course 1","Magsimula sa Kurso 1")+": "+p.first.title}));c.appendChild(h("a",{class:"btn btn-solid",href:pm.href,text:T("Back to "+pm.name,"Bumalik sa "+pm.name)}))}
   return c}
  function nextBtn(){return h("div",{class:"quiz-actions"},[h("a",{class:"btn btn-solid",href:d.next.href,text:d.next.label})])}
  function loadJs(src,ok,bad){var e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=bad;document.head.appendChild(e)}

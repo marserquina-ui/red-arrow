@@ -10,7 +10,7 @@ var fs = require("fs"), path = require("path");
 var SRC = process.argv[2] || "/workspace/red-arrow-content/sims/_src";
 var OUT = path.join(__dirname, "..", "..", "bridge");
 var snippet = fs.readFileSync(path.join(__dirname, "sim-slot-snippet.js"), "utf8");
-var PATH = { label: "AI rules", of: 3, first: { id: "cb-euact", title: "The EU AI Act", href: "learn.html?course=college-bridge#cb-euact" } };
+var PATH = { label: "AI rules", of: 3, first: { id: "cb-euact", title: "The EU AI Act", href: "learn.html?course=certification#cb-euact" }, mod: { id: "certification", name: "Certification", href: "learn.html?course=certification" } };
 function js(o) { return JSON.stringify(o).replace(/</g, "\\u003c").replace(/[\u2028\u2029]/g, " "); }
 
 function card(c, extra) {

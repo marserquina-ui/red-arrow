@@ -98,8 +98,10 @@ window.RA2Learn=function(m,A){
     h("div",{class:"bar","aria-hidden":"true"},[h("span",{style:"width:"+(ls.length?Math.round(100*dn/ls.length):0)+"%"})]),ol]))});return w}
  function meta4(mod,s){return units(mod).length+" "+T("units","unit")+" · "+countLine(s)}
  
- var BX=/*BRIDGE*/{"groups":6,"courses":26,"built":10,"lessons":165,"sims":26}/*END*/;
+ var BX=/*BRIDGE*/{"groups":6,"courses":23,"built":7,"lessons":138,"sims":23}/*END*/;
  var BRT=["Red Arrow College Bridge","College-level AI courses that prepare you for AI programs at Philippine colleges. Best after Level 2 of the AI track.","Mga kursong pang-kolehiyo sa AI na maghahanda sa iyo para sa mga AI program sa mga kolehiyo sa Pilipinas. Pinakamainam pagkatapos ng Level 2 ng AI track.",BX.groups+" "+T("groups","grupo")+" · "+BX.courses+" "+T("courses","kurso")+" · "+BX.lessons+" "+T("lessons","aralin")+" · "+BX.sims+" "+T("sims","sim")];
+ var CT=/*CERT*/{"built":3,"s":"3 courses · 27 lessons · 3 sims"}/*END*/;
+ var CRT=["Certification","The EU AI Act, NIST AI RMF and ISO/IEC 42001.",0,CT.s];CRT[2]=CRT[1];
  function brHref(it){return it[0]==="lesson"?"lesson.html?id="+it[1]:it[0]==="sim"?"sim.html?id="+it[1]:"practice.html?id="+it[1]}
  function brKind(k){return {lesson:T("Lesson","Aralin"),sim:T("Simulation","Simulasyon"),project:T("Capstone","Capstone"),unit:T("Unit test","Unit test")}[k[0]]}
  function brDone(it){return (st.m[it[1]]||0)>=2}
@@ -112,25 +114,26 @@ window.RA2Learn=function(m,A){
  function soon(){return h("span",{class:"lbadge lsoon",text:T("Coming soon","Malapit na")})}
  var pid=new URLSearchParams(location.search).get("course"),pmod=D.modules.filter(function(x){return x.id===pid})[0];
  function back(){return h("a",{class:"btn btn-outline lback",href:"learn.html"},[ico("back",""),T("All courses","Lahat ng kurso")])}
- if(pid==="college-bridge"){m.appendChild(back());var bv=h("section",{class:"lpv lbridge"});m.appendChild(bv);
-  bv.appendChild(h("p",{class:"lbadges"},[h("span",{class:"lbadge",text:T("College prep · Advanced","Paghahanda sa kolehiyo · Advanced")}),BX.built?h("span",{class:"lbadge",text:T("Preview","Preview")}):soon()]));
-  bv.appendChild(h("h1",{class:"page-title",text:BRT[0]}));
-  bv.appendChild(h("img",{class:"course-cover",src:"art/courses/bridge.svg",alt:"",width:"640",height:"240"}));
-  bv.appendChild(h("p",{class:"lpv-intro",text:T(BRT[1],BRT[2])}));
-  bv.appendChild(h("div",{class:"lnote",role:"note"},[h("strong",{text:BX.built?T("Opening one course at a time.","Isa-isang binubuksan ang mga kurso."):T("Not open yet.","Hindi pa bukas.")})," "+(BX.built?T(BX.built+" of "+BX.courses+" courses are open. College Bridge courses are in English. Course names and the plan may still change.",BX.built+" sa "+BX.courses+" kurso ang bukas na. Nasa English ang mga kurso ng College Bridge. Puwede pang magbago ang mga pangalan at ang plano."):T("This page shows the plan. Course names and numbers may still change, and nothing here can be started yet.","Ipinapakita ng page na ito ang plano. Puwede pang magbago ang mga pangalan at bilang ng kurso, at wala pang puwedeng simulan dito."))]));
-  bv.appendChild(h("ul",{class:"lpv-stats","aria-label":T("Planned size","Planong laki")},BRT[3].split(" · ").map(function(c){return h("li",{text:c})})));
-  bv.appendChild(h("h2",{text:T("Groups and courses","Mga grupo at kurso")}));
+ var CP=pid==="certification",K=CP?CRT:BRT;
+ if(pid==="college-bridge"||CP){m.appendChild(back());var bv=h("section",{class:"lpv lbridge"});m.appendChild(bv);
+  bv.appendChild(h("p",{class:"lbadges"},[h("span",{class:"lbadge",text:CP?"Advanced":T("College prep · Advanced","Paghahanda sa kolehiyo · Advanced")}),CP||BX.built?h("span",{class:"lbadge",text:T("Preview","Preview")}):soon()]));
+  bv.appendChild(h("h1",{class:"page-title",text:K[0]}));
+  bv.appendChild(h("img",{class:"course-cover",src:"art/courses/"+(CP?"certification":"bridge")+".svg",alt:"",width:"640",height:"240"}));
+  bv.appendChild(h("p",{class:"lpv-intro",text:T(K[1],K[2])}));
+  bv.appendChild(h("div",{class:"lnote",role:"note"},CP?["In English. Not an official certificate."]:[h("strong",{text:BX.built?T("Opening one course at a time.","Isa-isang binubuksan ang mga kurso."):T("Not open yet.","Hindi pa bukas.")})," "+(BX.built?T(BX.built+" of "+BX.courses+" courses are open. College Bridge courses are in English. Course names and the plan may still change.",BX.built+" sa "+BX.courses+" kurso ang bukas na. Nasa English ang mga kurso ng College Bridge. Puwede pang magbago ang mga pangalan at ang plano."):T("This page shows the plan. Course names and numbers may still change, and nothing here can be started yet.","Ipinapakita ng page na ito ang plano. Puwede pang magbago ang mga pangalan at bilang ng kurso, at wala pang puwedeng simulan dito."))]));
+  bv.appendChild(h("ul",{class:"lpv-stats","aria-label":T("Planned size","Planong laki")},K[3].split(" · ").map(function(c){return h("li",{text:c})})));
+  bv.appendChild(h("h2",{text:CP?"Courses":T("Groups and courses","Mga grupo at kurso")}));
   var host=h("div");bv.appendChild(host);
   function paintGroups(BR){if(!BR||!BR.groups){host.appendChild(h("p",{class:"fb-soft",role:"alert",text:T("This page couldn't load. Check your connection, then try again.","Hindi ma-load ang page. Tingnan ang koneksyon, saka subukan ulit.")}));return}
    var groups=h("ol",{class:"lbr"}),focus=null;
    BR.groups.forEach(function(g){g.courses.forEach(function(c){if(!focus&&c.built&&(c.items||[]).some(function(it){return !brDone(it)}))focus=c.id})});
-   BR.groups.forEach(function(g,i){var n=g.courses.length,o=g.courses.filter(function(c){return c.built}).length,a={class:"lbr-g"};if(o)a.open="";
+   BR.groups.forEach(function(g,i){if(CP){groups.appendChild(h("li",{class:"card"},[h("ul",{class:"lbr-c"},g.courses.map(function(c){return brCourse(c,c.id===focus)}))]));return}var n=g.courses.length,o=g.courses.filter(function(c){return c.built}).length,a={class:"lbr-g"};if(o)a.open="";
     groups.appendChild(h("li",{class:"card"},[h("details",a,[h("summary",{},[h("h3",{},[h("span",{class:"lunit-n",text:(i+1)+". "}),T(g.name,g.fil)]),h("span",{class:"lbr-st",text:o?o+" "+T("of","sa")+" "+n+" "+T("open","bukas"):T("Coming soon","Malapit na")})]),h("p",{text:T(g.blurb[0],g.blurb[1])}),h("ul",{class:"lbr-c"},g.courses.map(function(c){return brCourse(c,c.id===focus)}))])]));});
    host.appendChild(groups);var hx=location.hash&&document.getElementById(location.hash.slice(1));if(hx&&hx.closest(".lbr")){var gd=hx.closest("details.lbr-g");if(gd)gd.open=true;setTimeout(function(){hx.focus()},0)}}
-  if(window.RA2Bridge)paintGroups(window.RA2Bridge);else{var se=document.createElement("script");se.src="bridge/catalog.js";se.onload=function(){paintGroups(window.RA2Bridge)};se.onerror=function(){paintGroups(null)};document.head.appendChild(se)}
-  bv.appendChild(h("h2",{text:T("Get ready now","Maghanda na ngayon")}));
+  var BK=CP?"RA2Cert":"RA2Bridge";if(window[BK])paintGroups(window[BK]);else{var se=document.createElement("script");se.src=CP?"bridge/certification.js":"bridge/catalog.js";se.onload=function(){paintGroups(window[BK])};se.onerror=function(){paintGroups(null)};document.head.appendChild(se)}
+  if(!CP){bv.appendChild(h("h2",{text:T("Get ready now","Maghanda na ngayon")}));
   bv.appendChild(h("p",{text:T("Start with AI Basics. It's free and open today.","Magsimula sa Batayan ng AI. Libre ito at bukas na ngayon.")}));
-  bv.appendChild(h("a",{class:"btn btn-solid lgo lpv-go",href:"learn.html?course=ai"},[h("span",{text:T("See AI Basics","Tingnan ang Batayan ng AI")}),ico("next","")]));return}
+  bv.appendChild(h("a",{class:"btn btn-solid lgo lpv-go",href:"learn.html?course=ai"},[h("span",{text:T("See AI Basics","Tingnan ang Batayan ng AI")}),ico("next","")]))}return}
  
  if(pmod){var s=stat(pmod),cur=curOf(pmod),o=OUT[pmod.id];
   m.appendChild(back());
@@ -191,6 +194,8 @@ window.RA2Learn=function(m,A){
    h("a",{class:"lsee",href:"learn.html?course="+mod.id},[T("See the course","Tingnan ang kurso")+" ",h("span",{"aria-hidden":"true",text:"→"})])))});
  grid.appendChild(ccard("bridge",[h("span",{class:"lbadge",text:T("College prep · Advanced","Paghahanda sa kolehiyo · Advanced")}),BX.built?h("span",{class:"lbadge",text:BX.built+" "+T("open","bukas")}):soon()],h("h3",{class:"course-title",text:BRT[0]}),T(BRT[1],BRT[2]),BRT[3],[],
   h("a",{class:"lsee",href:"learn.html?course=college-bridge"},[T("See the program","Tingnan ang programa")+" ",h("span",{"aria-hidden":"true",text:"→"})])));
+ grid.appendChild(ccard("certification",[h("span",{class:"lbadge",text:"Advanced"})],h("h3",{class:"course-title",text:CRT[0]}),CRT[1],CRT[3],[],
+  h("a",{class:"lsee",href:"learn.html?course=certification"},[T("See the program","Tingnan ang programa")+" ",h("span",{"aria-hidden":"true",text:"→"})])));
  
  function bagOf(it){var L=it.type==="lesson"?D.lessons[it.id]:null;return (itemTitle(it,{title:"",fil:""})+" "+(L?(L.titleFil||"")+" "+(L.cards||[]).map(function(c){return (c.h||"")+" "+(c.t||"")+" "+(c.hf||"")+" "+(c.tf||"")}).join(" "):"")).toLowerCase()}
  function topic(){var v=tin.value.trim();tres.innerHTML="";crisisBox.innerHTML="";crisisBox.hidden=true;dest.innerHTML="";
@@ -206,7 +211,8 @@ window.RA2Learn=function(m,A){
   D.modules.forEach(function(mod){var hit=mod.items.filter(function(it){var b=bagOf(it);return ws.every(function(a){return a.some(function(w){return b.indexOf(w)>=0})})});if(!hit.length)return;n+=hit.length;
    tres.appendChild(h("section",{class:"card ltres-c"},[h("h3",{class:"course-title",text:T(mod.title,mod.fil)}),path(mod,curOf(mod),hit)]))});
   function addBr(B){if(!B||!B.groups)return;(B.groups||[]).forEach(function(g){(g.courses||[]).forEach(function(c){if(c.status&&c.status!=="built")return;var items=c.items||[];var hit=items.filter(function(it){var b=((it[2]||"")+" "+(it[1]||"")).toLowerCase();return ws.every(function(a){return a.some(function(w){return b.indexOf(w)>=0})})});if(!hit.length)return;n+=hit.length;tres.appendChild(h("section",{class:"card ltres-c"},[h("h3",{class:"course-title",text:c.title}),h("ul",{class:"lpath"},hit.map(function(it){return h("li",{},[h("a",{class:"mrow",href:brHref(it),text:it[2]||it[1]})])}))]))})})}
-  if(window.RA2Bridge)addBr(window.RA2Bridge);else{var sc=document.createElement("script");sc.src="bridge/catalog.js";sc.onload=function(){if(tin.value.trim().length>1)topic()};document.head.appendChild(sc)}
+  function ld(k,s){if(window[k])addBr(window[k]);else if(!ld[k]){ld[k]=1;var e=document.createElement("script");e.src=s;e.onload=function(){if(tin.value.trim().length>1)topic()};document.head.appendChild(e)}}
+  ld("RA2Bridge","bridge/catalog.js");ld("RA2Cert","bridge/certification.js");
   var msg=n?n+" "+T(n===1?"lesson matches":"lessons match","na aralin ang tugma"):T("No lessons match this topic.","Walang araling tugma sa paksang ito.");tstat.textContent=msg;
   if(!n){tres.appendChild(h("p",{class:"muted lempty",text:msg+" "+T("Tap Ask to ask Mar instead.","Pindutin ang Itanong para magtanong kay Mar.")}));show(true)}
   else tres.appendChild(h("button",{type:"button",class:"btn btn-outline",text:T("Show all courses","Ipakita ang lahat ng kurso"),onclick:function(){tin.value="";topic();tin.focus()}}));paintMeta()}
