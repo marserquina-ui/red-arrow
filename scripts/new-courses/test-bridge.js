@@ -165,12 +165,13 @@ async function simBoxes(base) { /* "Try it in the sim" boxes: link, session-only
   var anyBox = view.lessons.filter(function (d) { return d.steps.some(function (s) { return s.box; }); })[0];
   if (COMING) { /* "Sim coming" cards: one per source slot line, no link, no sim page */
     var cb = []; view.lessons.forEach(function (d) { d.steps.forEach(function (s, j) { if (s.box) cb.push([d, j, s.box]); }); });
-    ok(cb.length === 1 && cb[0][2].h === "Prompt Shield · Sim coming" && cb[0][0].n === 6, "exactly one Sim coming card: Prompt Shield in lesson 6 (found " + cb.length + ")");
+    ok(cb.length === 1 && cb[0][2].h === "" && cb[0][0].n === 7, "exactly one Sim coming card: Guard the Chatbot in lesson 7 (found " + cb.length + ")");
     for (var ci = 0; ci < cb.length; ci++) {
       var cdom = await open(base + "/lesson.html?id=" + cb[ci][0].id), cdoc = cdom.window.document;
       try { await until(cdom, function (D) { return D.querySelectorAll(".deep-step").length === cb[ci][0].steps.length; });
         var note = cdoc.querySelector("#step-" + (cb[ci][1] + 1) + " .deep-note");
-        ok(!!note && txt(note).indexOf("Prompt Shield · Sim coming") >= 0 && !note.querySelector("a, button"), cb[ci][0].id + ": Sim coming card shows with no link or button");
+        var nt = note ? txt(note).replace(/\s+/g, " ") : "";
+        ok(nt === "Guard the Chatbot · Sim coming. You'll spot the risks to a pretend chatbot and pick the defense for each." && !note.querySelector("a, button") && !/\u2026|\.\.\./.test(nt), cb[ci][0].id + ": Sim coming card reads exactly the Coach's line, no link, button or ellipsis (got \"" + nt + "\")");
         ok(!/sim\.html/.test(cdoc.querySelector("main").innerHTML), cb[ci][0].id + ": no sim link on the page");
         ["Sanayin si Model", "SOC with an AI Copilot", "Shadow AI sa Opisina"].forEach(function (v2) { ok(txt(cdoc.querySelector("main")).indexOf(v2 + " · Sim coming") < 0, "no Sim coming card for v2 sim " + v2); });
       } catch (e) { ok(false, cb[ci][0].id + ": lesson did not render"); }
@@ -324,7 +325,7 @@ async function page(base) {
       ok(txt(doc.querySelector(".lpv-stats")).replace(/\s+/g, " ").indexOf("4 courses") >= 0, "Certification stats: " + txt(doc.querySelector(".lpv-stats")));
       ok([0, 1, 2].every(function (k) { return new RegExp("AI rules · Course " + (k + 1) + " of 3").test(txt(certLis[k])); }), "EU, NIST, ISO cards keep 'AI rules · Course N of 3'");
       var sc = txt(certLis[3]);
-      ["SecAI+ Foundations", "Exam prep · 12 lessons", "Best after Courses 1–3 (EU, NIST, ISO).", "For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you.",
+      ["SecAI+ Foundations", "Exam prep · 12 lessons", "Best after Courses 1–3 (EU, NIST, ISO).", "For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. CompTIA recommends IT and security work experience before the real exam. Sitting",
         "Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does.",
         "Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark."].forEach(function (x) { ok(sc.indexOf(x) >= 0, "SecAI+ card shows: " + x); });
       ok(!/Course \d of/.test(sc), "SecAI+ card has no Course N of 3 label");

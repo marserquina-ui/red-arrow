@@ -92,7 +92,7 @@ FILES.forEach(function (f, idx) {
   if (meta[4]) L.ai4k12 = meta[4];
   if (n === 1) { var pn = md.match(/Paper is enough: ([^\n]*)/); L.noteTail = pn[1].trim(); }
   sections(md, /^## (.*)$/).forEach(function (s) {
-    var keep = s.lines.filter(function (x) { var sm2 = x.match(/^Sim slot \(Domain (\d)\): "([^"]+)"/); if (sm2) { slot = { domain: +sm2[1], name: sm2[2] }; return false; } return true; });
+    var keep = s.lines.filter(function (x) { var sm2 = x.match(/^Sim slot \(Domain (\d)(?:,[^)]*)?\): "([^"]+)"/); if (sm2) { slot = { domain: +sm2[1], name: sm2[2] }; return false; } return true; });
     var sm = s.h.match(/^Step (\d+): (.*)$/);
     if (sm) { var body = keep.filter(function (x) { return !/^\*\d+ words\*\s*$/.test(x); }); steps.push({ icon: icon(sm[2], steps.length), h: sm[2].trim(), t: paras(body) }); }
     else if (s.h === "Practice questions") {
@@ -110,7 +110,7 @@ FILES.forEach(function (f, idx) {
   });
   if (steps.length !== 5 || qs.length !== 3 || !gd1 || !L.deeper || !L.hands || !L.written) throw new Error(f + ": needs 5 steps, 3 questions, GD1, Go deeper, Hands-on and Write");
   if (slot) { simSlots.push({ lesson: n, domain: slot.domain, name: slot.name });
-    steps[steps.length - 1].box = { h: slot.name + " · Sim coming", t: "<p>The " + esc(slot.name) + " sim (Domain " + slot.domain + ") is still being designed and checked. Until it is ready, this card holds its place. Nothing to tap yet.</p>" }; }
+    steps[steps.length - 1].box = { h: "", t: "<p><strong>Guard the Chatbot · Sim coming.</strong> You'll spot the risks to a pretend chatbot and pick the defense for each.</p>" }; /* card text from the Sim Designer (Dec 8): "Guard the Chatbot · Sim coming. You'll spot the risks to a pretend chatbot and pick the defense for each." */ }
   L.deeper.q = gd1; L.deeper.hands = L.hands; delete L.hands;
   L.teacher = teacherFor(f);
   lessons.push(L);
@@ -144,7 +144,9 @@ cap.min = cap.sittings.length * 8;
 cap.guide = (TG.cap || []).filter(function (x) { return /^- /.test(x); }).map(function (x) { return x.replace(/^- /, "").replace(/\*\*/g, ""); }).join(" ");
 if (!cap.guide) throw new Error("teacher guide: no Capstone answer guide");
 
-var card = [CARD["Line under the label"], CARD["Audience line"], CARD["Consent line"], CARD.Disclaimer].join(" ");
+/* Work-experience line: put back on the card by the Coach (Dec 8); not in the source README's card section */
+var WORK = "CompTIA recommends IT and security work experience before the real exam.";
+var card = [CARD["Line under the label"], CARD["Audience line"], CARD["Work-experience line"] || WORK, CARD["Consent line"], CARD.Disclaimer].join(" ");
 var course = { id: "cb-secaiplus", group: "Certification", title: "SecAI+ Foundations",
   blurb: card, card: card, cardLabel: CARD.Label,
   noteTail: lessons[0].noteTail, fixedKeys: true, sim: { coming: true, slots: simSlots }, lessons: lessons, capstone: cap,

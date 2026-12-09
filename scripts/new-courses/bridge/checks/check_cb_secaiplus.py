@@ -2,7 +2,7 @@
 """Check the SecAI+ Foundations course (cb-secaiplus). Run from the repo root:
     python3 scripts/new-courses/bridge/checks/check_cb_secaiplus.py
 The course text comes from the Coach's files (secai-from-md.js). This script asserts the Coach's answer keys (README
-"Answer keys"), the one "Prompt Shield · Sim coming" card (lesson 6, no link), the three capstone sittings, the L09
+"Answer keys"), the one "Guard the Chatbot · Sim coming" card (lesson 7, no link), the three capstone sittings, the L09
 Child Safety line, the CompTIA disclaimer, and lists every number the course shows with what it is. Writes
 cb-secaiplus.numbers.json for qc.js. Standard library only."""
 import os, re, sys
@@ -23,7 +23,7 @@ for i, k in enumerate(KEYS):
 ukey = "".join(LET[q["pos"]] for q in src["unit"]["qs"])
 chk(ukey == "BDACADBCDA", "unit test key %s should be BDACADBCDA" % ukey)
 boxes = [(i + 1, s["box"]) for i, l in enumerate(L) for s in l["steps"] if s.get("box")]
-chk(len(boxes) == 1 and boxes[0][0] == 6 and boxes[0][1]["h"] == "Prompt Shield · Sim coming" and not boxes[0][1].get("sim"), "one Prompt Shield · Sim coming card in lesson 6, no sim link: %s" % [(n, b["h"]) for n, b in boxes])
+chk(len(boxes) == 1 and boxes[0][0] == 7 and boxes[0][1]["h"] == "" and "Guard the Chatbot · Sim coming.</strong> You'll spot the risks" in boxes[0][1]["t"] and not boxes[0][1].get("sim"), "one Guard the Chatbot · Sim coming card in lesson 6, no sim link: %s" % [(n, b["h"]) for n, b in boxes])
 chk(src["sim"].get("coming") and not src["sim"].get("steps"), "sim is Sim coming (nothing built)")
 SAFE = "Making or sharing a fake sexual image of a minor is a serious crime in the Philippines, even if it's AI-made. If it happens to you or a friend, don't pay or reply. Save proof and tell a trusted adult or your guidance counselor."
 s2 = re.sub(r"<[^>]+>", "", L[8]["steps"][1]["t"]).replace("&amp;", "&").strip()

@@ -1121,14 +1121,7 @@
      "t": [
       "<p>Some actions should never be fully automatic: sending money, deleting data, emailing many people or changing grades. Human-in-the-loop means a person approves before the action runs. Human oversight means a person watches and can stop it. Human validation means a person checks the output. The rule of thumb: the bigger the impact and the harder to undo, the more a person must approve it. Too many approvals tire people, so save them for what matters.</p>",
       ""
-     ],
-     "box": {
-      "h": "Prompt Shield · Sim coming",
-      "t": [
-       "<p>The Prompt Shield sim (Domain 2) is still being designed and checked. Until it is ready, this card holds its place. Nothing to tap yet.</p>",
-       ""
-      ]
-     }
+     ]
     }
    ],
    "qs": [
@@ -1339,7 +1332,14 @@
      "t": [
       "<p>AI can run in the cloud (a provider's data center), on-premises (your own servers), or both (hybrid). In the cloud, security is shared: the provider protects the building and hardware, and you still protect your accounts, data and settings. On-premises gives full control and full duty. Data sovereignty asks where data sits and which laws apply. A Philippine school sending student data abroad stays accountable under RA 10173.</p>",
       ""
-     ]
+     ],
+     "box": {
+      "h": "",
+      "t": [
+       "<p><strong>Guard the Chatbot · Sim coming.</strong> You'll spot the risks to a pretend chatbot and pick the defense for each.</p>",
+       ""
+      ]
+     }
     }
    ],
    "qs": [

@@ -4,8 +4,8 @@ module.exports = {
  "id": "cb-secaiplus",
  "group": "Certification",
  "title": "SecAI+ Foundations",
- "blurb": "Best after Courses 1–3 (EU, NIST, ISO). For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.",
- "card": "Best after Courses 1–3 (EU, NIST, ISO). For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.",
+ "blurb": "Best after Courses 1–3 (EU, NIST, ISO). For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. CompTIA recommends IT and security work experience before the real exam. Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.",
+ "card": "Best after Courses 1–3 (EU, NIST, ISO). For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. CompTIA recommends IT and security work experience before the real exam. Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.",
  "cardLabel": "Exam prep · 12 lessons",
  "noteTail": "every lesson works with a notebook. This course prepares you for the ideas on CompTIA's SecAI+ exam (CY0-001). It assumes no machine learning background. Read slowly, and say each new term in your own words before you go on. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark. This course is exam prep, not a guarantee of passing.",
  "fixedKeys": true,
@@ -13,9 +13,9 @@ module.exports = {
   "coming": true,
   "slots": [
    {
-    "lesson": 6,
+    "lesson": 7,
     "domain": 2,
-    "name": "Prompt Shield"
+    "name": "Guard the Chatbot"
    }
   ]
  },
@@ -833,11 +833,7 @@ module.exports = {
     {
      "icon": "🏛",
      "h": "A person approves risky actions",
-     "t": "<p>Some actions should never be fully automatic: sending money, deleting data, emailing many people or changing grades. Human-in-the-loop means a person approves before the action runs. Human oversight means a person watches and can stop it. Human validation means a person checks the output. The rule of thumb: the bigger the impact and the harder to undo, the more a person must approve it. Too many approvals tire people, so save them for what matters.</p>",
-     "box": {
-      "h": "Prompt Shield · Sim coming",
-      "t": "<p>The Prompt Shield sim (Domain 2) is still being designed and checked. Until it is ready, this card holds its place. Nothing to tap yet.</p>"
-     }
+     "t": "<p>Some actions should never be fully automatic: sending money, deleting data, emailing many people or changing grades. Human-in-the-loop means a person approves before the action runs. Human oversight means a person watches and can stop it. Human validation means a person checks the output. The rule of thumb: the bigger the impact and the harder to undo, the more a person must approve it. Too many approvals tire people, so save them for what matters.</p>"
     }
    ],
    "qs": [
@@ -992,7 +988,11 @@ module.exports = {
     {
      "icon": "🔐",
      "h": "Cloud, on-premises or hybrid",
-     "t": "<p>AI can run in the cloud (a provider's data center), on-premises (your own servers), or both (hybrid). In the cloud, security is shared: the provider protects the building and hardware, and you still protect your accounts, data and settings. On-premises gives full control and full duty. Data sovereignty asks where data sits and which laws apply. A Philippine school sending student data abroad stays accountable under RA 10173.</p>"
+     "t": "<p>AI can run in the cloud (a provider's data center), on-premises (your own servers), or both (hybrid). In the cloud, security is shared: the provider protects the building and hardware, and you still protect your accounts, data and settings. On-premises gives full control and full duty. Data sovereignty asks where data sits and which laws apply. A Philippine school sending student data abroad stays accountable under RA 10173.</p>",
+     "box": {
+      "h": "",
+      "t": "<p><strong>Guard the Chatbot · Sim coming.</strong> You'll spot the risks to a pretend chatbot and pick the defense for each.</p>"
+     }
     }
    ],
    "qs": [

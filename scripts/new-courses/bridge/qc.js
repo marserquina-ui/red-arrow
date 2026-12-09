@@ -107,7 +107,7 @@ function course(id) {
   var sm = v.sim;
   if (c.sim.coming) { /* no sim yet (cb-secaiplus): one "Sim coming" box per source slot line, no sim page, no sim item */
     var boxes = []; v.lessons.forEach(function (d) { d.steps.forEach(function (s) { if (s.box) boxes.push(s.box); }); });
-    if (boxes.length !== (c.sim.slots || []).length || boxes.some(function (b) { return b.sim || !/ · Sim coming$/.test(b.h); })) flag(id, "Sim coming boxes must match the source slot lines and have no sim link");
+    if (boxes.length !== (c.sim.slots || []).length || boxes.some(function (b) { return b.sim || !/ · Sim coming\./.test(plain(b.h + " " + (Array.isArray(b.t) ? b.t[0] : b.t))); })) flag(id, "Sim coming boxes must match the source slot lines and have no sim link");
     if (fs.existsSync(path.join(ROOT, "bridge", id + "-sim.js"))) flag(id, "a sim file exists but the sim is still Sim coming");
   } else if (sm.format === "slot") { /* slot-draw sim (ai-rules-sims.js): 9 scored steps, one hint, 3 or 4 choices, a why for every wrong choice */
     if (sm.steps.length !== 9) flag(id, "slot sim needs 9 steps");
