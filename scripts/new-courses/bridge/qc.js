@@ -78,7 +78,7 @@ function course(id) {
     if (k === 0 && plain(d.notes[0][0]).indexOf((g === plan.certification ? "Red Arrow Certification" : "Red Arrow College Bridge · " + g.name) + ". College-level, in English. Paper is enough") !== 0) flag(id, w + ": Lesson 1 must open with the program note for " + g.name);
     if (notes.indexOf("By the end of this lesson you can:") < 0) flag(id, w + ": missing \"By the end of this lesson you can:\"");
     if (!(src.obj.length >= 3 && src.obj.length <= 5)) flag(id, w + ": 3 to 5 objectives");
-    var mn = +d.min, short = /^cb-(iso|euact|nist)$/.test(id); /* cb-iso, cb-euact, cb-nist cards run 7 to 10 minutes and 3 to 5 steps (UX review) */
+    var mn = +d.min, short = /^cb-(iso|euact|nist|secaiplus)$/.test(id); /* cb-iso, cb-euact, cb-nist, cb-secaiplus cards run 7 to 10 minutes and 3 to 5 steps (UX review) */
     if (short ? !(mn >= 7 && mn <= 10) : !(mn >= 15 && mn <= 18)) flag(id, w + ": min should be " + (short ? "7 to 10" : "15 to 18") + ", is " + d.min);
     if (short ? !(d.steps.length >= 3 && d.steps.length <= 5) : d.steps.length !== 5) flag(id, w + ": needs " + (short ? "3 to 5" : "5") + " steps");
     d.steps.forEach(function (s, j) { if (!s.icon || !s.h || plain(s.t[0]).length < 200) flag(id, w + " step " + (j + 1) + ": too thin or missing a heading/icon"); if (s.demo && (c.demos || []).indexOf(s.demo) < 0) flag(id, w + ": step uses demo " + s.demo + " not listed in demos"); });
@@ -105,7 +105,11 @@ function course(id) {
   ["Paper path", "Phone path", "Lab path", "Deliverables", "Scorecard"].forEach(function (x) { if (capT.indexOf(x) < 0) flag(id, "capstone needs a \"" + x + "\" section"); });
   /* sim */
   var sm = v.sim;
-  if (sm.format === "slot") { /* slot-draw sim (ai-rules-sims.js): 9 scored steps, one hint, 3 or 4 choices, a why for every wrong choice */
+  if (c.sim.coming) { /* no sim yet (cb-secaiplus): one "Sim coming" box per source slot line, no sim page, no sim item */
+    var boxes = []; v.lessons.forEach(function (d) { d.steps.forEach(function (s) { if (s.box) boxes.push(s.box); }); });
+    if (boxes.length !== (c.sim.slots || []).length || boxes.some(function (b) { return b.sim || !/ · Sim coming$/.test(b.h); })) flag(id, "Sim coming boxes must match the source slot lines and have no sim link");
+    if (fs.existsSync(path.join(ROOT, "bridge", id + "-sim.js"))) flag(id, "a sim file exists but the sim is still Sim coming");
+  } else if (sm.format === "slot") { /* slot-draw sim (ai-rules-sims.js): 9 scored steps, one hint, 3 or 4 choices, a why for every wrong choice */
     if (sm.steps.length !== 9) flag(id, "slot sim needs 9 steps");
     if (!(sm.pool && sm.pool.length >= sm.steps.length)) flag(id, "slot sim needs a card pool");
     var gates = 0;
@@ -138,7 +142,7 @@ function course(id) {
   var pt = (sm.ui.panels || []).map(function (p) { return p && p.title; });
   if (new Set(pt).size !== pt.length) flag(id, "sim panel titles must differ, so the board visibly changes each step");
   }
-  var sf = path.join(ROOT, "bridge", id + "-sim.js"); if (!fs.existsSync(sf)) flag(id, "sim file not built");
+  var sf = path.join(ROOT, "bridge", id + "-sim.js"); if (!c.sim.coming && !fs.existsSync(sf)) flag(id, "sim file not built");
   /* demos */
   (c.demos || []).forEach(function (n) { checkDemo(id, n); });
   /* every displayed string */
@@ -149,12 +153,13 @@ function course(id) {
   ].forEach(function (p) { if (p[0].test(blob)) flag(id, "contains " + p[1]); });
   if (/\b0\d{9,10}\b|\+63\d{8,}/.test(blob)) flag(id, "possible phone number");
   var ip = /\b(\d{1,3}(?:\.\d{1,3}){3})\b/g, m; while ((m = ip.exec(blob))) if (!/^(192\.0\.2|198\.51\.100|203\.0\.113)\./.test(m[1])) flag(id, "non-documentation IP " + m[1]);
-  if (/\b(illness|diagnos(is|es|ed with)|disease|medicines?|medications?|patients?)\b/i.test(blob) && !/not medical advice/i.test(blob)) flag(id, "health content needs a \"not medical advice\" line and a pointer to qualified people");
+  /* cb-secaiplus: one made-up clinic is a membership-inference (privacy) example; no health topic or advice */
+  if (id !== "cb-secaiplus" && /\b(illness|diagnos(is|es|ed with)|disease|medicines?|medications?|patients?)\b/i.test(blob) && !/not medical advice/i.test(blob)) flag(id, "health content needs a \"not medical advice\" line and a pointer to qualified people");
   if (/\b(lawyer|lawsuit|legal advice)\b/i.test(blob) && !/not legal advice/i.test(blob)) flag(id, "legal content needs a \"not legal advice\" line");
-  if (!/^cb-(euact|nist)$/.test(id) && /\b(invest(ing|ment|ments)?|stock market|shares of|crypto(currency|currencies)?|loans?|interest rates?)\b/i.test(blob) && !/not financial advice/i.test(blob)) flag(id, "financial content needs a \"not financial advice\" line");
+  if (!/^cb-(euact|nist|secaiplus)$/.test(id) && /\b(invest(ing|ment|ments)?|stock market|shares of|crypto(currency|currencies)?|loans?|interest rates?)\b/i.test(blob) && !/not financial advice/i.test(blob)) flag(id, "financial content needs a \"not financial advice\" line");
   /* Filipino halves stay empty (no machine translation) */
   v.lessons.concat([v.unit, v.capstone]).forEach(function (d) {
-    (function walk(o) { if (Array.isArray(o)) { if (o.length === 2 && typeof o[0] === "string" && typeof o[1] === "string" && o[1] !== "") flag(id, d.id + ": Filipino text found; College Bridge is English for now"); o.forEach(walk); } else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { walk(o[k]); }); })(d);
+    (function walk(o) { if (Array.isArray(o)) { if (o.length === 2 && typeof o[0] === "string" && typeof o[1] === "string" && o[1] !== "") flag(id, d.id + ": Filipino text found; College Bridge is English for now"); o.forEach(walk); } else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { if (k !== "csta") walk(o[k]); }); })(d); /* csta: a list of codes, not an English/Filipino pair */
   });
   /* numbers: every number shown must come from the check script */
   var nf = path.join(SRC, "checks", id + ".numbers.json");

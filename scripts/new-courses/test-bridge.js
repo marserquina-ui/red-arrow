@@ -12,6 +12,7 @@ var JSDOM = require("jsdom").JSDOM, VirtualConsole = require("jsdom").VirtualCon
 var ROOT = path.join(__dirname, "..", ".."), id = process.argv[2] || "cb-prob";
 var view = JSON.parse(fs.readFileSync(path.join(__dirname, "bridge", "out", id + ".json"), "utf8"));
 /* The three AI rules courses live in the Certification module (learn.html?course=certification); every other course is College Bridge. */
+var COMING = !view.sim; /* cb-secaiplus: sim is "Sim coming", so no sim page and no sim item */
 var IS_CERT = view.group === "Certification", MOD = IS_CERT ? { slug: "certification", name: "Certification" } : { slug: "college-bridge", name: "College Bridge" };
 var TYPES = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".webmanifest": "application/json" };
 var server = http.createServer(function (req, res) {
@@ -106,9 +107,10 @@ async function capstone(base) {
     ok(txt(dom.window.document.querySelector(".kicker")) === "Capstone", "capstone kicker");
     if (view.capstone.sittings) { /* cb-nist: four standalone sittings, none locked */
       var doc2 = dom.window.document, cards = doc2.querySelectorAll("button.cb-sit");
-      ok(cards.length === 4, "capstone: 4 sitting cards (" + cards.length + ")");
-      ok([].every.call(cards, function (c) { return !c.disabled && !c.hasAttribute("aria-disabled") && /^Sitting \d of 4 · about 8 min/.test(c.textContent); }), "capstone: cards are open and labeled 'Sitting N of 4 · about 8 min'");
-      for (var si = 0; si < 4; si++) {
+      var NSIT = view.capstone.sittings.length, sitRe = new RegExp("^Sitting \\d of " + NSIT + " · about 8 min");
+      ok(cards.length === NSIT && NSIT >= 3, "capstone: " + NSIT + " sitting cards (" + cards.length + ")");
+      ok([].every.call(cards, function (c) { return !c.disabled && !c.hasAttribute("aria-disabled") && sitRe.test(c.textContent); }), "capstone: cards are open and labeled 'Sitting N of " + NSIT + " · about 8 min'");
+      for (var si = 0; si < NSIT; si++) {
         cards[si].click(); await sleep(60);
         var sv = doc2.querySelectorAll(".cb-sit-view")[si], rec = view.capstone.sittings[si].recap[0].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
         ok(!sv.hidden && txt(sv.querySelector(".deep-note")).indexOf(rec.replace("Recap: ", "")) >= 0, "sitting " + (si + 1) + ": recap line at the top");
@@ -143,7 +145,7 @@ async function capstone(base) {
 }
 async function simBoxes(base) { /* "Try it in the sim" boxes: link, session-only return point, back to the same step */
   for (var k = 0; k < view.lessons.length; k++) {
-    var d = view.lessons[k], si = -1; d.steps.forEach(function (s, j) { if (s.box) si = j; });
+    var d = view.lessons[k], si = -1; d.steps.forEach(function (s, j) { if (s.box && !COMING) si = j; });
     if (si < 0) continue;
     var dom = await open(base + "/lesson.html?id=" + d.id), doc = dom.window.document;
     try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length === d.steps.length; }); } catch (e) { ok(false, d.id + ": lesson did not render"); dom.window.close(); continue; }
@@ -161,6 +163,20 @@ async function simBoxes(base) { /* "Try it in the sim" boxes: link, session-only
   }
   /* sim side: seeded return point gives Back to lesson */
   var anyBox = view.lessons.filter(function (d) { return d.steps.some(function (s) { return s.box; }); })[0];
+  if (COMING) { /* "Sim coming" cards: one per source slot line, no link, no sim page */
+    var cb = []; view.lessons.forEach(function (d) { d.steps.forEach(function (s, j) { if (s.box) cb.push([d, j, s.box]); }); });
+    ok(cb.length === 1 && cb[0][2].h === "Prompt Shield · Sim coming" && cb[0][0].n === 6, "exactly one Sim coming card: Prompt Shield in lesson 6 (found " + cb.length + ")");
+    for (var ci = 0; ci < cb.length; ci++) {
+      var cdom = await open(base + "/lesson.html?id=" + cb[ci][0].id), cdoc = cdom.window.document;
+      try { await until(cdom, function (D) { return D.querySelectorAll(".deep-step").length === cb[ci][0].steps.length; });
+        var note = cdoc.querySelector("#step-" + (cb[ci][1] + 1) + " .deep-note");
+        ok(!!note && txt(note).indexOf("Prompt Shield · Sim coming") >= 0 && !note.querySelector("a, button"), cb[ci][0].id + ": Sim coming card shows with no link or button");
+        ok(!/sim\.html/.test(cdoc.querySelector("main").innerHTML), cb[ci][0].id + ": no sim link on the page");
+        ["Sanayin si Model", "SOC with an AI Copilot", "Shadow AI sa Opisina"].forEach(function (v2) { ok(txt(cdoc.querySelector("main")).indexOf(v2 + " · Sim coming") < 0, "no Sim coming card for v2 sim " + v2); });
+      } catch (e) { ok(false, cb[ci][0].id + ": lesson did not render"); }
+      cdom.window.close(); }
+    anyBox = null;
+  }
   if (anyBox) {
     var sj = view.lessons.indexOf(anyBox), stp = anyBox.steps.map(function (s, j) { return s.box ? j + 1 : 0; }).filter(Boolean)[0];
     var dm = await open(base + "/sim.html?id=" + id + "-sim", null, { bl: anyBox.id, bs: stp, bt: Date.now(), bsim: id + "-sim" }), dd = dm.window.document;
@@ -176,6 +192,39 @@ async function simBoxes(base) { /* "Try it in the sim" boxes: link, session-only
     ok(dm._errs.length === 0, "sim-from-box console errors: " + dm._errs.join(" | ")); dm.window.close();
   }
 }
+async function crisis(base) { /* crisis check on written boxes: cb-secaiplus L9 (deepfakes and child safety) and every capstone sitting */
+  if (id !== "cb-secaiplus") return;
+  var PHR = ["I want to hurt myself", "ayoko na mabuhay"];
+  async function probe(dom, ta, where) {
+    for (var p = 0; p < PHR.length; p++) {
+      ta.value = PHR[p]; ta.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+      var hp = [].filter.call(dom.window.document.querySelectorAll(".deep-help"), function (x) { return !x.hasAttribute("hidden"); });
+      ok(hp.length === 1 && !!hp[0].querySelector(".need-help-btn"), where + ": crisis words (\"" + PHR[p] + "\") show the Need help? button"); }
+    ta.value = "Ask Mar runs offline on the phone."; ta.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    ok([].every.call(dom.window.document.querySelectorAll(".deep-help"), function (x) { return x.hasAttribute("hidden"); }), where + ": ordinary answer keeps the help hidden");
+    ta.value = ""; ta.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  }
+  var d9 = view.lessons[8], dom = await open(base + "/lesson.html?id=" + d9.id);
+  try { await until(dom, function (D) { return D.querySelectorAll(".deep-step").length === d9.steps.length; });
+    var tas = dom.window.document.querySelectorAll("textarea"); ok(tas.length >= 1, d9.id + ": written box(es) found " + tas.length);
+    for (var t = 0; t < tas.length; t++) await probe(dom, tas[t], d9.id + " written box " + (t + 1));
+    var s2 = txt(dom.window.document.querySelector("#step-2"));
+    ok(s2.indexOf("Making or sharing a fake sexual image of a minor is a serious crime in the Philippines, even if it's AI-made. If it happens to you or a friend, don't pay or reply. Save proof and tell a trusted adult or your guidance counselor.") >= 0 && /counselor\.$/.test(s2), d9.id + ": Child Safety line word for word at the end of Step 2");
+    ok(!/\d{3}[-\s]?\d{3,4}[-\s]?\d{3,4}|hotline/i.test(txt(dom.window.document.querySelector("main"))), d9.id + ": no phone numbers or hotline on the page (hotline gate not passed)");
+  } catch (e) { ok(false, d9.id + ": crisis check did not run: " + e.message); }
+  ok(dom._errs.length === 0, d9.id + " crisis console errors: " + dom._errs.join(" | ")); dom.window.close();
+  dom = await open(base + "/practice.html?id=" + id + "-cap");
+  try { await until(dom, function (D) { return D.querySelectorAll("button.cb-sit").length >= 3; });
+    var doc = dom.window.document, cards = doc.querySelectorAll("button.cb-sit");
+    for (var si = 0; si < view.capstone.sittings.length; si++) {
+      if (cards[si]) cards[si].click(); await sleep(30);
+      var sv = doc.querySelectorAll(".cb-sit-view")[si], ta = sv && sv.querySelector("textarea");
+      ok(!!ta, "capstone sitting " + (si + 1) + ": written box"); if (ta) await probe(dom, ta, "capstone sitting " + (si + 1));
+      var bk = doc.querySelector(".cb-sit-back"); if (bk) bk.click(); await sleep(30);
+    }
+  } catch (e) { ok(false, "capstone crisis check did not run: " + e.message); }
+  ok(dom._errs.length === 0, "capstone crisis console errors: " + dom._errs.join(" | ")); dom.window.close();
+}
 async function unit(base) {
   var dom = await open(base + "/practice.html?id=" + id + "-unit"), doc = dom.window.document;
   try { await until(dom, function (D) { return D.querySelectorAll(".deep-q").length >= 1; }); } catch (e) { ok(false, "unit test did not render"); return; }
@@ -189,7 +238,19 @@ async function unit(base) {
   }
   var h2 = await until(dom, function (D) { return [].filter.call(D.querySelectorAll("h2"), function (x) { return /\/10/.test(x.textContent); })[0]; });
   ok(/^10\/10 · You passed!/.test(txt(h2)), "unit test 10/10: " + txt(h2));
+  var st = JSON.parse(dom.window.localStorage.getItem("ra2") || "{}"); ok(st.pts >= 100, "unit score saved on this phone (localStorage ra2 pts " + st.pts + ")");
   ok(dom._errs.length === 0, "unit console errors: " + dom._errs.join(" | ")); dom.window.close();
+  /* shared result screen (deep.js, every course): 5 right of 10 with pass 8 says "Not yet: 3 to pass" */
+  dom = await open(base + "/practice.html?id=" + id + "-unit"); doc = dom.window.document;
+  try { await until(dom, function (D) { return D.querySelectorAll(".deep-q").length >= 1; });
+    for (var uj = 0; uj < view.unit.qs.length; uj++) {
+      var qa = view.unit.qs[uj].a; doc.querySelectorAll(".deep-q button.choice")[uj < 5 ? qa : (qa + 1) % 4].click();
+      var go2 = [].filter.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Check my answers|Next/.test(b.textContent); })[0]; if (go2) go2.click(); }
+    var h2b = await until(dom, function (D) { return [].filter.call(D.querySelectorAll("h2"), function (x) { return /\/10/.test(x.textContent); })[0]; });
+    ok(txt(h2b) === "5/10 · Not yet: " + (view.unit.pass - 5) + " to pass", "unit test 5/10 result: " + txt(h2b));
+    ok([].some.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Try again/.test(b.textContent); }), "unit not-yet screen keeps Try again");
+  } catch (e) { ok(false, "unit not-yet run failed: " + e.message); }
+  ok(dom._errs.length === 0, "unit (not yet) console errors: " + dom._errs.join(" | ")); dom.window.close();
 }
 async function sim(base, wrongFirst) {
   var dom = await open(base + "/sim.html?id=" + id + "-sim"), doc = dom.window.document, panels = [];
@@ -239,8 +300,8 @@ async function page(base) {
   try { await until(dom, function (D) { return courseList(D); });
     var list = courseList(doc);
     var links = [].map.call(doc.querySelectorAll(".lbr a"), function (a) { return a.getAttribute("href"); });
-    ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && links.indexOf("sim.html?id=" + id + "-sim") >= 0 && links.indexOf("practice.html?id=" + id + "-unit") >= 0, MOD.name + " page links the course: " + links.length + " links");
-    var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar")), NI = view.lessons.length + 3;
+    ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && (COMING ? links.indexOf("sim.html?id=" + id + "-sim") < 0 : links.indexOf("sim.html?id=" + id + "-sim") >= 0) && links.indexOf("practice.html?id=" + id + "-unit") >= 0, MOD.name + " page links the course: " + links.length + " links");
+    var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar")), NI = view.lessons.length + (COMING ? 2 : 3);
     ok(steps.length === NI, "built course lists " + NI + " numbered items, found " + steps.length);
     ok(new RegExp("0\\s*/\\s*" + NI).test(bar), "fresh course shows 0 / " + NI + " done: " + bar);
     ok(steps[0].className.indexOf("is-cur") >= 0 && steps[0].className.indexOf("is-done") < 0, "item 1 is up next when nothing is done");
@@ -257,9 +318,16 @@ async function page(base) {
       ok(groups.length === 0, "Certification page has no group dropdowns");
       ok(/Certification/.test(txt(doc.querySelector("h1"))) && !/College Bridge/.test(txt(doc.querySelector("main"))), "Certification page never says College Bridge");
       var cat = ((dom.window.RA2Cert || { groups: [{ courses: [] }] }).groups[0]).courses;
-      ok(cat.length === 3 && cat.every(function (c) { return c.built; }) && cat.map(function (c) { return c.id; }).join() === "cb-euact,cb-nist,cb-iso", "Certification catalog lists EU, NIST, ISO in order");
-      ok(doc.querySelectorAll(".lbr-c > li").length === 3, "Certification page lists 3 courses");
-      ok(txt(doc.querySelector(".lpv-stats")).replace(/\s+/g, " ").indexOf("3 courses") >= 0, "Certification stats: " + txt(doc.querySelector(".lpv-stats")));
+      ok(cat.length === 4 && cat.every(function (c) { return c.built; }) && cat.map(function (c) { return c.id; }).join() === "cb-euact,cb-nist,cb-iso,cb-secaiplus", "Certification catalog lists EU, NIST, ISO, SecAI+ in order");
+      var certLis = doc.querySelectorAll(".lbr-c > li");
+      ok(certLis.length === 4, "Certification page lists 4 courses");
+      ok(txt(doc.querySelector(".lpv-stats")).replace(/\s+/g, " ").indexOf("4 courses") >= 0, "Certification stats: " + txt(doc.querySelector(".lpv-stats")));
+      ok([0, 1, 2].every(function (k) { return new RegExp("AI rules · Course " + (k + 1) + " of 3").test(txt(certLis[k])); }), "EU, NIST, ISO cards keep 'AI rules · Course N of 3'");
+      var sc = txt(certLis[3]);
+      ["SecAI+ Foundations", "Exam prep · 12 lessons", "Best after Courses 1–3 (EU, NIST, ISO).", "For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you.",
+        "Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does.",
+        "Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark."].forEach(function (x) { ok(sc.indexOf(x) >= 0, "SecAI+ card shows: " + x); });
+      ok(!/Course \d of/.test(sc), "SecAI+ card has no Course N of 3 label");
     } else {
     ok(groups.length === 6, "six group dropdowns, found " + groups.length);
     var openG = [].filter.call(groups, function (g) { return g.hasAttribute("open"); });
@@ -290,7 +358,7 @@ async function page(base) {
     var list = courseList(doc);
     var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
     var doneN = list.querySelectorAll(".lstep.is-done").length;
-    ok(new RegExp("3\\s*/\\s*" + (view.lessons.length + 3)).test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
+    ok(new RegExp("3\\s*/\\s*" + (view.lessons.length + (COMING ? 2 : 3))).test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
     ok(steps[0].className.indexOf("is-done") >= 0 && steps[2].className.indexOf("is-done") >= 0 && steps[3].className.indexOf("is-cur") >= 0, "lessons 1-3 done, item 4 is up next");
     ok(/Done/.test(steps[0].querySelector("a").getAttribute("aria-label") || ""), "done item aria-label says Done");
     ok(/Up next/.test(steps[3].querySelector("a").getAttribute("aria-label") || ""), "next item aria-label says Up next");
@@ -350,14 +418,14 @@ async function filNotice(base) { /* FIL on: lessons with no Filipino content sho
       var clone = doc.body.cloneNode(true); [].forEach.call(clone.querySelectorAll(".staff-banner, script, style, noscript"), function (e) { e.remove(); }); var anyTag2 = (clone.textContent.match(/\(FIL: DRAFT\)/g) || []).length;
       ok(tagged === 0 && anyTag2 === 0, pages[i] + " (fil): no \"(FIL: DRAFT)\" tag on a page that shows the no-Filipino line (written-answer notes: " + wn.length + ", tagged: " + tagged + ", elsewhere outside the staff banner: " + anyTag2 + ")"); }
     ok(dom._errs.length === 0, pages[i] + " (" + lang + ") console errors: " + dom._errs.join(" | ")); dom.window.close(); }
-  var sd = await openL(base + "/sim.html?id=" + id + "-sim", "fil");
-  try { await until(sd, function (D) { return D.querySelector(".choices"); }); await sleep(60);
+  var sd = COMING ? null : await openL(base + "/sim.html?id=" + id + "-sim", "fil");
+  if (sd) try { await until(sd, function (D) { return D.querySelector(".choices"); }); await sleep(60);
     var sdoc = sd.window.document, b = sdoc.querySelectorAll(".draft-banner, .draft-note, .no-fil-note"); ok(b.length === 1, id + "-sim (fil): exactly one DRAFT notice, found " + b.length);
     if (id === "cb-iso") { var nf = sdoc.querySelectorAll(".no-fil-note"); ok(nf.length === 1 && txt(nf[0]) === NOTE && sdoc.querySelectorAll(".draft-banner").length === 0, id + "-sim (fil): the one notice is the no-Filipino line in place of the \"Draft na salin\" banner"); }
     else ok(sdoc.querySelectorAll(".no-fil-note").length === 0 && sdoc.querySelectorAll(".draft-banner").length === 1, id + "-sim (fil): keeps its one DRAFT banner");
     ok(!/pending native-speaker review/i.test(sdoc.body.textContent), id + "-sim (fil): placeholder \"pending native-speaker review\" not shown");
   } catch (e) { ok(false, id + "-sim (fil): did not render " + e); }
-  sd.window.close();
+  if (sd) sd.window.close();
   ok(writtenPages > 0, id + " (fil): checked the written-answer note on " + writtenPages + " page(s) with the no-Filipino line");
   if (id === "cb-euact") for (var SL = 0; SL < 2; SL++) {
     var slang = SL ? "en" : "fil";
@@ -378,7 +446,7 @@ async function filNotice(base) { /* FIL on: lessons with no Filipino content sho
 }
 server.listen(0, "127.0.0.1", async function () {
   var base = "http://127.0.0.1:" + server.address().port;
-  try { await lessons(base); await capstone(base); await simBoxes(base); await unit(base); await sim(base, false); await sim(base, true); await filNotice(base); await page(base); }
+  try { await lessons(base); await capstone(base); await simBoxes(base); await crisis(base); await unit(base); if (!COMING) { await sim(base, false); await sim(base, true); } await filNotice(base); await page(base); }
   catch (e) { fails.push("crash: " + (e && e.stack || e)); }
   server.close();
   if (fails.length) { console.log("browser test: " + fails.length + " failure(s), " + passes + " passed"); fails.forEach(function (f) { console.log(" - " + f); }); process.exit(1); }

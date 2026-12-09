@@ -100,15 +100,15 @@ window.RA2Learn=function(m,A){
  
  var BX=/*BRIDGE*/{"groups":6,"courses":23,"built":7,"lessons":138,"sims":23}/*END*/;
  var BRT=["Red Arrow College Bridge","College-level AI courses that prepare you for AI programs at Philippine colleges. Best after Level 2 of the AI track.","Mga kursong pang-kolehiyo sa AI na maghahanda sa iyo para sa mga AI program sa mga kolehiyo sa Pilipinas. Pinakamainam pagkatapos ng Level 2 ng AI track.",BX.groups+" "+T("groups","grupo")+" · "+BX.courses+" "+T("courses","kurso")+" · "+BX.lessons+" "+T("lessons","aralin")+" · "+BX.sims+" "+T("sims","sim")];
- var CT=/*CERT*/{"built":3,"s":"3 courses · 27 lessons · 3 sims"}/*END*/;
- var CRT=["Certification","The EU AI Act, NIST AI RMF and ISO/IEC 42001.",0,CT.s];CRT[2]=CRT[1];
+ var CT=/*CERT*/{"built":4,"s":"4 courses · 39 lessons · 3 sims"}/*END*/;
+ var CRT=["Certification","AI rules, standards and SecAI+ exam prep.",0,CT.s];CRT[2]=CRT[1];
  function brHref(it){return it[0]==="lesson"?"lesson.html?id="+it[1]:it[0]==="sim"?"sim.html?id="+it[1]:"practice.html?id="+it[1]}
  function brKind(k){return {lesson:T("Lesson","Aralin"),sim:T("Simulation","Simulasyon"),project:T("Capstone","Capstone"),unit:T("Unit test","Unit test")}[k[0]]}
  function brDone(it){return (st.m[it[1]]||0)>=2}
  function brRow(it,n,cur){var d=brDone(it),c=it===cur,k=brKind(it),t=it[2],lab=(t===k||t.indexOf(k+": ")===0)?t:k+": "+t,stt=d?T("Done","Tapos na"):c?T("Up next","Susunod"):T("Not started yet","Hindi pa nasisimulan");
   return h("li",{class:"lstep"+(d?" is-done":"")+(c?" is-cur":"")},[h("a",{class:"mrow "+(it[0]==="project"?"project":it[0]),href:brHref(it),"aria-label":n+". "+lab+" · "+stt},[h("span",{class:"pn","aria-hidden":"true"},d?[ico("check","")]:[String(n)]),h("span",{class:"t"},[h("strong",{text:it[2]}),h("small",{text:brKind(it)+" · ~"+it[3]+" min"}),d||c?h("span",{class:"pst",text:stt}):null])])])}
  function brPath(c){return c.path?h("span",{class:"lbadge cb-path-b",text:c.path}):null}
- function brCourse(c,on){if(location.hash==="#"+c.id)on=true;if(!c.built)return h("li",{id:c.id,tabindex:"-1"},[c.title+" · ",brPath(c)||"",c.path?" ":"",soon()]);
+ function brCourse(c,on){if(location.hash==="#"+c.id)on=true;if(!c.built)return h("li",{id:c.id,tabindex:"-1"},[c.title+" · ",brPath(c)||"",c.path?" ":"",soon(),c.blurb&&h("p",{class:"muted",text:c.blurb})]);
   var its=c.items||[],n=its.length,dn=its.filter(brDone).length,cur=null,a={class:"lbr-open"};its.forEach(function(it){if(!cur&&!brDone(it))cur=it});if(on)a.open="";
   return h("li",{id:c.id,tabindex:"-1"},[h("details",a,[h("summary",{},[brPath(c),h("strong",{text:c.title}),h("p",{class:"muted",text:c.blurb}),h("div",{class:"lbar"},[h("div",{class:"bar",role:"progressbar","aria-valuemin":"0","aria-valuemax":String(n),"aria-valuenow":String(dn),"aria-label":c.title+" · "+dn+" / "+n+" "+T("done","tapos")},[h("span",{style:"width:"+(n?Math.round(100*dn/n):0)+"%"})]),h("small",{text:dn+" / "+n+" "+T("done","tapos")})])]),h("ol",{class:"lpath lbr-i"},its.map(function(it,i){return brRow(it,i+1,cur)}))])])}
  function soon(){return h("span",{class:"lbadge lsoon",text:T("Coming soon","Malapit na")})}

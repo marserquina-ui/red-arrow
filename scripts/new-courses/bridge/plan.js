@@ -57,11 +57,16 @@ module.exports = {
      Course ids stay cb-* so saved progress and sessionStorage keys keep working. */
   certification: {
     id: "certification", name: "Certification", fil: "",
-    blurb: ["AI rules and standards courses: the EU AI Act, the NIST AI Risk Management Framework and ISO/IEC 42001.", ""],
+    blurb: ["AI rules and standards courses (the EU AI Act, the NIST AI Risk Management Framework and ISO/IEC 42001), plus SecAI+ Foundations exam prep.", ""],
     courses: [
       { id: "cb-euact", title: "The EU AI Act", status: "built", lessons: 8, path: 1 },
       { id: "cb-nist", title: "NIST AI Risk Management Framework", status: "built", lessons: 10, path: 2 },
-      { id: "cb-iso", title: "AI management systems (ISO/IEC 42001)", status: "built", lessons: 9, path: 3 }
+      { id: "cb-iso", title: "AI management systems (ISO/IEC 42001)", status: "built", lessons: 9, path: 3 },
+      /* SecAI+ Foundations: the Coach's source in red-arrow-content/secai/ (scripts/new-courses/secai-from-md.js). Not on the AI rules path,
+         so the three path cards keep "AI rules · Course N of 3". Card label and lines come from the source README (cardLabel, card); label/card here are the fallback while planned.
+         sims: 0 until "Guard the Chatbot" (Domain 2) is specced and built; the lessons show "Sim coming" boxes. */
+      { id: "cb-secaiplus", title: "SecAI+ Foundations", status: "built", lessons: 12, sims: 0, label: "Exam prep · 12 lessons",
+        card: "Best after Courses 1–3 (EU, NIST, ISO). Prepares you for SecAI+. For Grade 11–12 students and teachers. Not affiliated with CompTIA; not an official course or certificate. CompTIA recommends IT and security work experience before the exam. Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. This site never registers anyone or collects your details." }
     ]
   },
   /* Every course has 6 lessons (or the lessons count set on the course, e.g. cb-iso has 9), a capstone, a 10-question unit test and one 8-step sim. */

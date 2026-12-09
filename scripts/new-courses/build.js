@@ -69,7 +69,7 @@ function buildCourse(c) {
   var id = c.id, r = rng(seedOf(id)), out = { id: id, files: {}, view: { id: id, title: c.title, group: c.group, lessons: [], unit: null, sim: null, capstone: null } };
   var lq = [], dq = [];
   c.lessons.forEach(function (L) { L.qs.forEach(function (q) { lq.push(q); }); dq.push(L.deeper.q); });
-  var pl = positions(lq.length, 4, r), pd = positions(dq.length, 4, r), pu = positions(c.unit.qs.length, 4, r), ps = positions(c.sim.steps.length, 3, r);
+  var pl = positions(lq.length, 4, r), pd = positions(dq.length, 4, r), pu = positions(c.unit.qs.length, 4, r), ps = c.sim.coming ? [] : positions(c.sim.steps.length, 3, r);
   /* q.pos (0-3): the source fixes where the right answer sits (cb-euact keeps the Coach's answer keys) */
   function fix(qs, ps) { return qs.map(function (q, i) { return q.pos != null ? q.pos : ps[i]; }); }
   pl = fix(lq, pl); pd = fix(dq, pd); pu = fix(c.unit.qs, pu);
@@ -78,6 +78,8 @@ function buildCourse(c) {
   /* N lessons (6 by default; plan.js may set lessons: 8), then the sim, capstone and unit test */
   var N = c.lessons.length;
   function href(n) { return n <= N ? "lesson.html?id=" + id + "-l" + n : n === N + 1 ? "sim.html?id=" + id + "-sim" : n === N + 2 ? "practice.html?id=" + id + "-cap" : n === N + 3 ? "practice.html?id=" + id + "-unit" : modFor(c.group).href; }
+  /* sim.coming (cb-secaiplus): no sim page yet, so the last lesson leads straight to the capstone */
+  var A1 = c.sim.coming ? N + 2 : N + 1;
   var nextLabel = {}; nextLabel[N + 1] = "Try the sim"; nextLabel[N + 2] = "Capstone"; nextLabel[N + 3] = "Unit test"; nextLabel[N + 4] = "Back to " + modFor(c.group).name;
   c.lessons.forEach(function (L, k) {
     var n = k + 1, lid = id + "-l" + n;
@@ -88,7 +90,7 @@ function buildCourse(c) {
       steps: L.steps.map(function (s) { var o = { icon: s.icon, h: s.h, t: E(s.t) }; if (s.demo) o.demo = s.demo; if (s.box) o.box = { h: s.box.h, t: E(s.box.t), sim: s.box.sim }; return o; }),
       qs: qs, written: { p: E(L.written.p), ck: [L.written.ck, []] },
       deeper: { concept: { h: L.deeper.concept.h, t: E(L.deeper.concept.t) }, qs: [mcq(L.deeper.q, pd[k])], hands: { h: L.deeper.hands.h, t: E(L.deeper.hands.t), ck: [L.deeper.hands.ck, []] } },
-      safety: L.safety ? E(L.safety) : null, teacher: true, next: { href: href(n + 1), label: n < N ? "Next lesson" : nextLabel[N + 1] } };
+      safety: L.safety ? E(L.safety) : null, teacher: true, next: { href: href(n < N ? n + 1 : A1), label: n < N ? "Next lesson" : nextLabel[A1] } };
     d.of = N; if (pathOf(id)) d.path = pathOf(id);
     out.files[lid + ".js"] = d; out.view.lessons.push(d);
   });
@@ -112,6 +114,11 @@ function buildCourse(c) {
       outS.ev = { q: s.ev.q, choices: pe.ch, a: pe.a, explain: s.ev.explain, why: pe.no.map(function (x) { return x === null ? "" : x; }) };
     }
     return outS;
+  }
+  if (c.sim.coming) { /* no sim yet: "Sim coming" boxes sit in the lessons (written by the source generator); nothing is built */
+    out.teacher = { title: c.title, lessons: c.lessons.map(function (L) { return L.teacher; }), capstone: c.capstone.guide };
+    out.view.teacher = out.teacher;
+    return out;
   }
   if (c.sim.external) { /* sim built by ai-rules-sims.js (slot-draw format): load it, don't rewrite it */
     out.sim = loadExt(id); out.view.sim = out.sim;
@@ -138,31 +145,36 @@ function write(f, s) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wr
 
 var only = process.argv.slice(2);
 var catalog = { groups: [] }, built = 0, builtLessons = 0, plannedLessons = 0;
-var cert = { name: CERT.name, fil: CERT.fil, blurb: CERT.blurb, courses: [] }, cBuilt = 0, cLessons = 0, cPlanned = 0;
+var cert = { name: CERT.name, fil: CERT.fil, blurb: CERT.blurb, courses: [] }, cBuilt = 0, cLessons = 0, cPlanned = 0, cSims = 0, cBuiltSims = 0;
 fs.mkdirSync(path.join(OUT, "demos"), { recursive: true });
 plan.groups.concat([CERT]).forEach(function (g) {
   var isCert = g === CERT, G = isCert ? cert : { name: g.name, fil: g.fil, blurb: g.blurb, courses: [] };
   g.courses.forEach(function (pc) {
     var entry = { id: pc.id, title: pc.title, built: false };
     if (pc.path) { var po = pathOf(pc.id); entry.path = po.label + " · Course " + po.n + " of " + po.of; }
+    else if (pc.label) entry.path = pc.label; /* e.g. cb-secaiplus: "Exam prep · 12 lessons" (not part of the AI rules path, which stays "Course N of 3") */
+    if (pc.card) entry.blurb = pc.card; /* card lines shown even before the course is built */
+    var nSims = pc.sims != null ? pc.sims : plan.perCourse.sims;
     if (pc.status === "built") {
       var c = require(path.join(SRC, pc.id + ".js"));
       if (c.sim.external) { var xs = loadExt(c.id); c.sim.title = xs.title; c.sim.steps = xs.steps; }
+      if (c.cardLabel && !pc.path) entry.path = c.cardLabel; /* card label from the course source (cb-secaiplus README) */
       if (c.id !== pc.id || c.group !== g.name) throw new Error(pc.id + ": id or group doesn't match plan.js");
       if (!only.length || only.indexOf(pc.id) >= 0) {
         var b = buildCourse(c);
         Object.keys(b.files).forEach(function (f) { var d = b.files[f];
           write(path.join(OUT, f), "(window.RA2DeepData=window.RA2DeepData||{})[" + JSON.stringify(d.id) + "]=" + js(d) + ";\n"); });
-        if (!c.sim.external) write(path.join(OUT, c.id + "-sim.js"), "(window.RA2BridgeSims=window.RA2BridgeSims||{})[" + JSON.stringify(c.id + "-sim") + "]=" + js(b.sim) + ";\n" + (c.sim.pool ? fs.readFileSync(path.join(__dirname, "sim-prep-snippet.js"), "utf8").replace(/__ID__/g, c.id + "-sim") : ""));
+        if (!c.sim.external && !c.sim.coming) write(path.join(OUT, c.id + "-sim.js"), "(window.RA2BridgeSims=window.RA2BridgeSims||{})[" + JSON.stringify(c.id + "-sim") + "]=" + js(b.sim) + ";\n" + (c.sim.pool ? fs.readFileSync(path.join(__dirname, "sim-prep-snippet.js"), "utf8").replace(/__ID__/g, c.id + "-sim") : ""));
         write(path.join(OUT, c.id + "-teacher.js"), "(window.RA2BridgeTeacher=window.RA2BridgeTeacher||{})[" + JSON.stringify(c.id) + "]=" + js(b.teacher) + ";\n");
         (c.demos || []).forEach(function (dm) { fs.copyFileSync(path.join(__dirname, "demos", dm + ".js"), path.join(OUT, "demos", dm + ".js")); });
         write(path.join(SRC, "out", c.id + ".json"), JSON.stringify(b.view, null, 1) + "\n");
-        console.log("built " + c.id + ": " + Object.keys(b.files).length + " pages, sim, teacher" + ((c.demos || []).length ? ", " + c.demos.length + " demo" : ""));
+        console.log("built " + c.id + ": " + Object.keys(b.files).length + " pages, " + (c.sim.coming ? "no sim (Sim coming)" : "sim") + ", teacher" + ((c.demos || []).length ? ", " + c.demos.length + " demo" : ""));
       }
-      entry.built = true; entry.blurb = c.blurb; if (isCert) { cBuilt++; cLessons += c.lessons.length; } else { built++; builtLessons += c.lessons.length; }
+      entry.built = true; entry.blurb = c.card || pc.card || c.blurb; if (isCert) { cBuilt++; cLessons += c.lessons.length; cBuiltSims += nSims; } else { built++; builtLessons += c.lessons.length; }
       entry.items = c.lessons.map(function (L, k) { return ["lesson", c.id + "-l" + (k + 1), L.title, +L.min]; })
-        .concat([["sim", c.id + "-sim", c.sim.title, 2 * c.sim.steps.length], ["project", c.id + "-cap", c.capstone.title, c.capstone.min || 60], ["unit", c.id + "-unit", "Unit test", 20]]);
+        .concat(c.sim.coming ? [] : [["sim", c.id + "-sim", c.sim.title, 2 * c.sim.steps.length]]).concat([["project", c.id + "-cap", c.capstone.title, c.capstone.min || 60], ["unit", c.id + "-unit", "Unit test", 20]]);
     }
+    if (isCert) cSims += nSims;
     if (!entry.built) { if (isCert) cPlanned += pc.lessons || plan.perCourse.lessons; else plannedLessons += pc.lessons || plan.perCourse.lessons; }
     G.courses.push(entry);
   });
@@ -172,7 +184,7 @@ var nc = catalog.groups.reduce(function (a, g) { return a + g.courses.length; },
 catalog.totals = { groups: catalog.groups.length, courses: nc, built: built, lessons: builtLessons + plannedLessons, sims: nc * plan.perCourse.sims };
 write(path.join(OUT, "catalog.js"), "window.RA2Bridge=" + js(catalog) + ";\n");
 /* Certification catalog: its own file, lazy-loaded on the Certification page (and by Learn search) */
-cert.totals = { courses: cert.courses.length, built: cBuilt, lessons: cLessons + cPlanned, sims: cert.courses.length * plan.perCourse.sims };
+cert.totals = { courses: cert.courses.length, built: cBuilt, lessons: cLessons + cPlanned, sims: cSims }; /* plan.js sims: 0 for a course whose sim is still "Sim coming" */
 write(path.join(OUT, "certification.js"), "window.RA2Cert=" + js({ groups: [cert], totals: cert.totals }) + ";\n");
 var lf = path.join(ROOT, "learn.js"), src = fs.readFileSync(lf, "utf8"), re = /\/\*BRIDGE\*\/[\s\S]*?\/\*END\*\//;
 if (!re.test(src)) { console.error("learn.js is missing the /*BRIDGE*/…/*END*/ markers"); process.exit(1); }
@@ -182,6 +194,6 @@ fs.writeFileSync(lf, src.replace(re, function () { return "/*BRIDGE*/" + js(cata
 var hf = path.join(ROOT, "home.js"), hs = fs.readFileSync(hf, "utf8");
 if (!re.test(hs)) { console.error("home.js is missing the /*BRIDGE*/…/*END*/ markers"); process.exit(1); }
 if (!reC.test(hs)) { console.error("home.js is missing the /*CERT*/…/*END*/ markers"); process.exit(1); }
-fs.writeFileSync(hf, hs.replace(re, function () { return "/*BRIDGE*/" + js({ built: built, lessons: builtLessons, sims: built * plan.perCourse.sims }) + "/*END*/"; }).replace(reC, function () { return "/*CERT*/" + js({ built: cBuilt, lessons: cLessons, sims: cBuilt * plan.perCourse.sims }) + "/*END*/"; }));
+fs.writeFileSync(hf, hs.replace(re, function () { return "/*BRIDGE*/" + js({ built: built, lessons: builtLessons, sims: built * plan.perCourse.sims }) + "/*END*/"; }).replace(reC, function () { return "/*CERT*/" + js({ built: cBuilt, lessons: cLessons, sims: cBuiltSims }) + "/*END*/"; }));
 console.log("College Bridge catalog: " + built + " of " + nc + " courses built (bridge/catalog.js; totals in learn.js)");
 console.log("Certification catalog: " + cBuilt + " of " + cert.courses.length + " courses built (bridge/certification.js; totals in learn.js and home.js)");

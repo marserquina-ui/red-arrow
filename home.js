@@ -15,7 +15,7 @@ function render(m,A){var h=A.h,T=A.T,teacherCard=A.teacherCard,D=A.D,fil=A.fil;
  function pill(kind,text){return h("span",{class:"hm-pill"},[h("i",{class:"hm-pi "+kind,"aria-hidden":"true"}),text])}
  var lesson1="lesson.html?id="+encodeURIComponent(first("ai","ai1"));
  /* College Bridge totals (built courses only; written by scripts/new-courses/build.js) */
-var CE=/*CERT*/{"built":3,"lessons":27,"sims":3}/*END*/;
+var CE=/*CERT*/{"built":4,"lessons":39,"sims":3}/*END*/;
 var CB=/*BRIDGE*/{"built":7,"lessons":42,"sims":7}/*END*/;
 /* returning student: progress is read from this phone only (same ra2 key v2.js uses) */
 var S={};try{S=JSON.parse(localStorage.getItem("ra2"))||{}}catch(e){S={}}
@@ -72,7 +72,7 @@ function startBtn(){return go?h("a",{class:"btn hm-go",href:hrefOf(go),text:T("C
  cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-bridge"),h("h3",{text:"College Bridge"}),h("p",{text:T("College-level AI courses: probability, statistics, vectors, Python and more, to prepare you for AI programs at Philippine colleges.","Mga kursong pang-kolehiyo sa AI: probability, statistics, vectors, Python at iba pa, para maghanda sa mga AI program sa kolehiyo sa Pilipinas.")}),
   h("a",{class:"btn btn-outline",href:"learn.html?course=college-bridge",text:T("Explore College Bridge","Tuklasin ang College Bridge")}),
   h("a",{class:"hm-try",href:"sim.html?id=cb-prob-sim",text:T("Try it: fix a scam-text filter","Subukan: ayusin ang scam-text filter")})]));
- cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-certification"),h("h3",{text:"Certification"}),h("p",{text:"Courses on the rules and standards that govern AI: the EU AI Act, the NIST AI Risk Management Framework and ISO/IEC 42001."}),
+ cards.appendChild(h("div",{class:"hm-ccard"},[svg("hm-ci","hmC-certification"),h("h3",{text:"Certification"}),h("p",{text:"Courses on the rules and standards that govern AI (the EU AI Act, the NIST AI Risk Management Framework and ISO/IEC 42001), plus CompTIA SecAI+ exam prep."}),
   h("a",{class:"btn btn-outline",href:"learn.html?course=certification",text:"Explore Certification"}),
   h("a",{class:"hm-try",href:"sim.html?id=cb-euact-sim",text:"Try it: sort an AI by risk level"})]));
  /* ---- how it works + badges ---- */
