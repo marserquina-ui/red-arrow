@@ -335,7 +335,7 @@ async function page(base) {
       ok(chip && summ.querySelector("strong") && (chip.compareDocumentPosition(summ.querySelector("strong")) & 4), "SecAI+ chip comes before the title");
       ok(txt(summ.querySelector("p.muted")) === "Best after Courses 1–3. For Grade 11–12 and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you.", "SecAI+ card text: " + txt(summ.querySelector("p.muted")));
       ok(!!ex && !ex.open && !ex.closest("summary"), "SecAI+ 'Before the real exam' expander exists, closed by default, outside the course summary");
-      ok(ex && txt(ex.querySelector("summary")) === "Before the real exam · under 18? Read this", "expander label: " + (ex && txt(ex.querySelector("summary"))));
+      ok(ex && ex.querySelector("summary").textContent.trim() === "Before the real exam · under\u00a018? Read this" && ex.querySelector("summary").textContent.indexOf("under\u00a018") >= 0, "expander label: " + (ex && txt(ex.querySelector("summary"))));
       var xl = ex ? [].map.call(ex.querySelectorAll("p"), function (p) { return txt(p); }) : [];
       ok(xl.join(" | ") === "Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. | CompTIA recommends IT and security work experience before the real exam. | Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.", "expander lines in order consent, work experience, not affiliated: " + xl.join(" | "));
       ok(txt(summ).indexOf("consent") < 0 && txt(summ).indexOf("affiliated") < 0, "consent and not-affiliated lines are not on the card itself");

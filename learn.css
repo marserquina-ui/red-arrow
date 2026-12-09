@@ -66,14 +66,19 @@ html[data-theme="dark"] .mrow img.ui-ic{filter:invert(1) brightness(1.15)}
 /* College Bridge group/course dropdowns */
 .lbr-g>summary,.lbr-open>summary{list-style:none;cursor:pointer;display:block;min-height:48px;padding:.4rem 1.8rem .4rem 0;position:relative}
 .lbr-g>summary::-webkit-details-marker,.lbr-open>summary::-webkit-details-marker,.lbr-g>summary::marker,.lbr-open>summary::marker{display:none;content:""}
-.lbr-g>summary::after,.lbr-open>summary::after{content:"";position:absolute;right:.2rem;top:50%;width:.5rem;height:.5rem;margin-top:-.35rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
-.lbr-g[open]>summary::after,.lbr-open[open]>summary::after{margin-top:-.1rem;transform:rotate(225deg)}
+.lbr-head{display:block;position:relative}
+.lbr-g>summary::after,.lbr-head::after{content:"";position:absolute;right:.2rem;top:50%;width:.5rem;height:.5rem;margin-top:-.35rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.lbr-head::after{right:-1.6rem;top:.85rem}
+.lbr-g[open]>summary::after,.lbr-open[open] .lbr-head::after{margin-top:-.1rem;transform:rotate(225deg)}
 .lbr-g>summary:focus-visible,.lbr-open>summary:focus-visible{outline:2px solid var(--kicker);outline-offset:3px;border-radius:8px}
 .lbr-g>summary h3{margin:0;font-size:1.05rem}
 .lbr-st{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin:.15rem 0 0}
 .lbr-open>summary .lbar{margin:.35rem 0 0}
 .cb-chip-top{display:block;width:max-content;margin:0 0 .35rem}
 .cb-exam{margin:.4rem 0 .2rem;border:1px solid var(--line);border-radius:10px}
-.cb-exam>summary{min-height:48px;display:flex;align-items:center;padding:.4rem .8rem;cursor:pointer;font-weight:700}
+.cb-exam>summary{min-height:48px;display:flex;align-items:center;position:relative;padding:.4rem 2.2rem .4rem .8rem;cursor:pointer;font-weight:700;list-style:none}
+.cb-exam>summary::-webkit-details-marker,.cb-exam>summary::marker{display:none;content:""}
+.cb-exam>summary::after{content:"";position:absolute;right:.9rem;top:50%;width:.5rem;height:.5rem;margin-top:-.35rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.cb-exam[open]>summary::after{margin-top:-.1rem;transform:rotate(225deg)}
 .cb-exam>summary:focus-visible{outline:2px solid var(--kicker);outline-offset:2px}
 .cb-exam p{margin:.2rem .8rem .6rem}

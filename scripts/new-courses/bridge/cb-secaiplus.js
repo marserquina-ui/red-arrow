@@ -9,7 +9,7 @@ module.exports = {
  "cardLabel": "Exam prep · 12 lessons",
  "cardShort": "Best after Courses 1–3. For Grade 11–12 and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you.",
  "exam": {
-  "label": "Before the real exam · under 18? Read this",
+  "label": "Before the real exam · under 18? Read this",
   "lines": [
    "Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does.",
    "CompTIA recommends IT and security work experience before the real exam.",
