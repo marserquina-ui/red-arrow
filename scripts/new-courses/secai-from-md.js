@@ -149,6 +149,9 @@ var WORK = "CompTIA recommends IT and security work experience before the real e
 var card = [CARD["Line under the label"], CARD["Audience line"], CARD["Work-experience line"] || WORK, CARD["Consent line"], CARD.Disclaimer].join(" ");
 var course = { id: "cb-secaiplus", group: "Certification", title: "SecAI+ Foundations",
   blurb: card, card: card, cardLabel: CARD.Label,
+  /* Room card spec (Dec 8, UX + Child Safety): short card text, and a closed "Before the real exam" expander with the consent line first */
+  cardShort: "Best after Courses 1\u20133. For Grade 11\u201312 and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you.",
+  exam: { label: "Before the real exam \u00b7 under 18? Read this", lines: [CARD["Consent line"], CARD["Work-experience line"] || WORK, CARD.Disclaimer] },
   noteTail: lessons[0].noteTail, fixedKeys: true, sim: { coming: true, slots: simSlots }, lessons: lessons, capstone: cap,
   unit: { intro: "<p>Pass with 8 of 10. " + inl(uintro[1]) + "</p>", qs: uq, lessons: ul } };
 delete lessons[0].noteTail;

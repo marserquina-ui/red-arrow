@@ -250,6 +250,10 @@ async function unit(base) {
     var h2b = await until(dom, function (D) { return [].filter.call(D.querySelectorAll("h2"), function (x) { return /\/10/.test(x.textContent); })[0]; });
     ok(txt(h2b) === "5/10 · Not yet: " + (view.unit.pass - 5) + " to pass", "unit test 5/10 result: " + txt(h2b));
     ok([].some.call(doc.querySelectorAll(".quiz-actions button"), function (b) { return /Try again/.test(b.textContent); }), "unit not-yet screen keeps Try again");
+    var ra = doc.querySelector(".deep-result-actions"), rb = ra ? [].filter.call(ra.children, function (x) { return /btn/.test(x.className); }) : [];
+    ok(rb.length === 2 && /Try again/.test(rb[0].textContent) && /btn-solid/.test(rb[0].className) && /Back to courses/.test(rb[1].textContent) && /btn-outline/.test(rb[1].className), "failed unit test: Try again is the primary button, Back to courses the outline below (" + rb.map(function (x) { return txt(x) + ":" + x.className; }).join(", ") + ")");
+    var nv = [].filter.call(doc.querySelectorAll("main > .quiz-actions"), function (x) { return x !== ra; });
+    ok(nv.length >= 1 && nv.every(function (x) { return x.hidden; }), "failed unit test: the empty question nav (its bottom padding made the gap) is hidden");
   } catch (e) { ok(false, "unit not-yet run failed: " + e.message); }
   ok(dom._errs.length === 0, "unit (not yet) console errors: " + dom._errs.join(" | ")); dom.window.close();
 }
@@ -304,7 +308,8 @@ async function page(base) {
     ok(links.indexOf("lesson.html?id=" + id + "-l1") >= 0 && (COMING ? links.indexOf("sim.html?id=" + id + "-sim") < 0 : links.indexOf("sim.html?id=" + id + "-sim") >= 0) && links.indexOf("practice.html?id=" + id + "-unit") >= 0, MOD.name + " page links the course: " + links.length + " links");
     var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar")), NI = view.lessons.length + (COMING ? 2 : 3);
     ok(steps.length === NI, "built course lists " + NI + " numbered items, found " + steps.length);
-    ok(new RegExp("0\\s*/\\s*" + NI).test(bar), "fresh course shows 0 / " + NI + " done: " + bar);
+    var brk = COMING ? "12 lessons, capstone, test" : view.lessons.length + " lessons, sim, capstone, test";
+    ok(new RegExp("0 of " + NI + " done · " + brk).test(bar), "fresh course shows 0 of " + NI + " done · " + brk + ": " + bar);
     ok(steps[0].className.indexOf("is-cur") >= 0 && steps[0].className.indexOf("is-done") < 0, "item 1 is up next when nothing is done");
     ok(txt(steps[0].querySelector(".pn")) === "1" && txt(steps[NI - 1].querySelector(".pn")) === String(NI), "items are numbered 1 through " + NI);
     var all = txt(list);
@@ -324,11 +329,18 @@ async function page(base) {
       ok(certLis.length === 4, "Certification page lists 4 courses");
       ok(txt(doc.querySelector(".lpv-stats")).replace(/\s+/g, " ").indexOf("4 courses") >= 0, "Certification stats: " + txt(doc.querySelector(".lpv-stats")));
       ok([0, 1, 2].every(function (k) { return new RegExp("AI rules · Course " + (k + 1) + " of 3").test(txt(certLis[k])); }), "EU, NIST, ISO cards keep 'AI rules · Course N of 3'");
-      var sc = txt(certLis[3]);
-      ["SecAI+ Foundations", "Exam prep · 12 lessons", "Best after Courses 1–3 (EU, NIST, ISO).", "For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. CompTIA recommends IT and security work experience before the real exam. Sitting",
-        "Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does.",
-        "Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark."].forEach(function (x) { ok(sc.indexOf(x) >= 0, "SecAI+ card shows: " + x); });
-      ok(!/Course \d of/.test(sc), "SecAI+ card has no Course N of 3 label");
+      var sli = certLis[3], ex = sli.querySelector("details.cb-exam");
+      var summ = sli.querySelector("details.lbr-open > summary"), chip = summ.querySelector(".cb-path-b");
+      ok(chip && /cb-chip-top/.test(chip.className) && txt(chip) === "Exam prep · 12 lessons", "SecAI+ chip 'Exam prep · 12 lessons' has its own line above the title");
+      ok(chip && summ.querySelector("strong") && (chip.compareDocumentPosition(summ.querySelector("strong")) & 4), "SecAI+ chip comes before the title");
+      ok(txt(summ.querySelector("p.muted")) === "Best after Courses 1–3. For Grade 11–12 and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you.", "SecAI+ card text: " + txt(summ.querySelector("p.muted")));
+      ok(!!ex && !ex.open && !ex.closest("summary"), "SecAI+ 'Before the real exam' expander exists, closed by default, outside the course summary");
+      ok(ex && txt(ex.querySelector("summary")) === "Before the real exam · under 18? Read this", "expander label: " + (ex && txt(ex.querySelector("summary"))));
+      var xl = ex ? [].map.call(ex.querySelectorAll("p"), function (p) { return txt(p); }) : [];
+      ok(xl.join(" | ") === "Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. | CompTIA recommends IT and security work experience before the real exam. | Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.", "expander lines in order consent, work experience, not affiliated: " + xl.join(" | "));
+      ok(txt(summ).indexOf("consent") < 0 && txt(summ).indexOf("affiliated") < 0, "consent and not-affiliated lines are not on the card itself");
+      ok(doc.querySelectorAll("details.cb-exam").length === 1, "only SecAI+ has the expander");
+      ok(!/Course \d of/.test(txt(sli)), "SecAI+ card has no Course N of 3 label");
     } else {
     ok(groups.length === 6, "six group dropdowns, found " + groups.length);
     var openG = [].filter.call(groups, function (g) { return g.hasAttribute("open"); });
@@ -359,7 +371,7 @@ async function page(base) {
     var list = courseList(doc);
     var steps = list.querySelectorAll(".lstep"), bar = txt(list.querySelector(".lbar"));
     var doneN = list.querySelectorAll(".lstep.is-done").length;
-    ok(new RegExp("3\\s*/\\s*" + (view.lessons.length + (COMING ? 2 : 3))).test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
+    ok(new RegExp("3 of " + (view.lessons.length + (COMING ? 2 : 3)) + " done").test(bar) && doneN === 3, "progress after 3 lessons: " + bar + ", done=" + doneN);
     ok(steps[0].className.indexOf("is-done") >= 0 && steps[2].className.indexOf("is-done") >= 0 && steps[3].className.indexOf("is-cur") >= 0, "lessons 1-3 done, item 4 is up next");
     ok(/Done/.test(steps[0].querySelector("a").getAttribute("aria-label") || ""), "done item aria-label says Done");
     ok(/Up next/.test(steps[3].querySelector("a").getAttribute("aria-label") || ""), "next item aria-label says Up next");

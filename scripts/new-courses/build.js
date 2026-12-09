@@ -170,7 +170,7 @@ plan.groups.concat([CERT]).forEach(function (g) {
         write(path.join(SRC, "out", c.id + ".json"), JSON.stringify(b.view, null, 1) + "\n");
         console.log("built " + c.id + ": " + Object.keys(b.files).length + " pages, " + (c.sim.coming ? "no sim (Sim coming)" : "sim") + ", teacher" + ((c.demos || []).length ? ", " + c.demos.length + " demo" : ""));
       }
-      entry.built = true; entry.blurb = c.card || pc.card || c.blurb; if (isCert) { cBuilt++; cLessons += c.lessons.length; cBuiltSims += nSims; } else { built++; builtLessons += c.lessons.length; }
+      entry.built = true; entry.blurb = c.cardShort || c.card || pc.card || c.blurb; if (c.exam) entry.exam = c.exam; /* short card text + "Before the real exam" expander (cb-secaiplus) */ if (isCert) { cBuilt++; cLessons += c.lessons.length; cBuiltSims += nSims; } else { built++; builtLessons += c.lessons.length; }
       entry.items = c.lessons.map(function (L, k) { return ["lesson", c.id + "-l" + (k + 1), L.title, +L.min]; })
         .concat(c.sim.coming ? [] : [["sim", c.id + "-sim", c.sim.title, 2 * c.sim.steps.length]]).concat([["project", c.id + "-cap", c.capstone.title, c.capstone.min || 60], ["unit", c.id + "-unit", "Unit test", 20]]);
     }

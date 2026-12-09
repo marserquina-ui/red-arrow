@@ -7,6 +7,15 @@ module.exports = {
  "blurb": "Best after Courses 1–3 (EU, NIST, ISO). For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. CompTIA recommends IT and security work experience before the real exam. Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.",
  "card": "Best after Courses 1–3 (EU, NIST, ISO). For Grade 11–12 students and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you. CompTIA recommends IT and security work experience before the real exam. Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark.",
  "cardLabel": "Exam prep · 12 lessons",
+ "cardShort": "Best after Courses 1–3. For Grade 11–12 and teachers. Prepares you for CompTIA SecAI+; it doesn't certify you.",
+ "exam": {
+  "label": "Before the real exam · under 18? Read this",
+  "lines": [
+   "Sitting the real exam at 17 or under needs a parent's or guardian's consent through CompTIA. The school and family handle registration; this site never does.",
+   "CompTIA recommends IT and security work experience before the real exam.",
+   "Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark."
+  ]
+ },
  "noteTail": "every lesson works with a notebook. This course prepares you for the ideas on CompTIA's SecAI+ exam (CY0-001). It assumes no machine learning background. Read slowly, and say each new term in your own words before you go on. Not affiliated with or endorsed by CompTIA. SecAI+ is a CompTIA trademark. This course is exam prep, not a guarantee of passing.",
  "fixedKeys": true,
  "sim": {

@@ -128,3 +128,5 @@ html:not([data-theme="dark"]) :is(.cb-sit,.deep-clear,.ra-toast .btn,.cb-sit-bac
 .choice.selected:not(.wrong):not(.correct)::before{visibility:visible}
 .quiz-actions .check-wait{display:none;flex-basis:100%;width:100%;margin:0;font-weight:600;color:var(--muted)}
 .quiz-actions:has(.btn.is-wait) .check-wait{display:block}
+body[data-page="practice"] .deep-result-actions{flex-direction:column}
+body[data-page="practice"] .deep-result-actions .btn{width:100%}

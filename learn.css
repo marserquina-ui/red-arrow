@@ -72,3 +72,8 @@ html[data-theme="dark"] .mrow img.ui-ic{filter:invert(1) brightness(1.15)}
 .lbr-g>summary h3{margin:0;font-size:1.05rem}
 .lbr-st{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin:.15rem 0 0}
 .lbr-open>summary .lbar{margin:.35rem 0 0}
+.cb-chip-top{display:block;width:max-content;margin:0 0 .35rem}
+.cb-exam{margin:.4rem 0 .2rem;border:1px solid var(--line);border-radius:10px}
+.cb-exam>summary{min-height:48px;display:flex;align-items:center;padding:.4rem .8rem;cursor:pointer;font-weight:700}
+.cb-exam>summary:focus-visible{outline:2px solid var(--kicker);outline-offset:2px}
+.cb-exam p{margin:.2rem .8rem .6rem}
